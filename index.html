@@ -1790,6 +1790,126 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-header-logout-and-expanded-techzone-v5">
+@media(max-width:680px){
+  /* Logout sits on the same top row as the brand title and stays fully visible. */
+  #menuPanel>.menu-toolbar{
+    position:fixed!important;
+    top:max(5px,env(safe-area-inset-top))!important;
+    right:max(12px,env(safe-area-inset-right))!important;
+    left:auto!important;
+    z-index:1000!important;
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    width:auto!important;height:36px!important;min-height:36px!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+    pointer-events:auto!important;
+  }
+  #menuPanel>.menu-toolbar .lock-btn{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:34px!important;height:34px!important;padding:4px 12px!important;
+    gap:6px!important;border-radius:12px!important;
+    background:rgba(3,35,91,.94)!important;
+    border:1px solid rgba(71,197,255,.8)!important;
+    color:#f2faff!important;font-size:12px!important;font-weight:800!important;
+    box-shadow:0 4px 14px rgba(0,10,45,.28)!important;
+  }
+  #menuPanel>.menu-toolbar .lock-btn svg{display:block!important;width:16px!important;height:16px!important}
+  #menuPanel>.menu-toolbar .lock-btn svg *{stroke:#ff454f!important}
+
+  /* Keep the five main menu cards uniform and give Tech Zone the remaining screen height. */
+  body.app-menu-view>#menuPanel{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    min-height:0!important;height:auto!important;max-height:none!important;
+    overflow:hidden!important;width:100%!important;
+  }
+  #menuPanel>.menu{
+    flex:0 0 auto!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-rows:clamp(70px,8.25svh,84px)!important;
+    gap:clamp(6px,.75svh,8px)!important;
+  }
+  #menuPanel>.menu>.module{
+    height:100%!important;min-height:0!important;
+    grid-template-columns:58px minmax(0,1fr) 18px!important;
+    column-gap:12px!important;padding:6px 12px!important;
+    border-radius:19px!important;
+  }
+  #menuPanel>.menu>.module .symbol,
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol{
+    width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;
+    margin:0!important;border-radius:16px!important;
+  }
+  #menuPanel>.menu>.module .symbol svg,
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol svg{
+    width:45px!important;height:45px!important;max-width:45px!important;max-height:45px!important;
+  }
+  #menuPanel>.menu>.module h2{font-size:clamp(16px,4.35vw,19px)!important;line-height:1.12!important}
+  #menuPanel>.menu>.module::after{font-size:29px!important}
+
+  #techZone{
+    display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+    width:100%!important;min-height:0!important;height:auto!important;
+    margin:clamp(8px,1.1svh,13px) auto 0!important;padding:0!important;
+  }
+  #techZone .tz-shell{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    justify-content:flex-start!important;gap:10px!important;
+    min-height:0!important;height:100%!important;
+    padding:12px 11px!important;border-radius:20px!important;
+  }
+  #techZone .tz-heading{flex:0 0 auto!important;margin:0!important;gap:8px!important}
+  #techZone .tz-game-icon{width:44px!important;height:42px!important;flex:0 0 44px!important;font-size:26px!important}
+  #techZone .tz-kicker{font-size:7px!important;letter-spacing:.13em!important}
+  #techZone .tz-heading h2{font-size:22px!important;line-height:1.02!important}
+  #techZone .tz-heading p{font-size:10px!important;line-height:1.2!important;margin-top:3px!important}
+  #techZone .tz-new{padding:6px 9px!important;font-size:9px!important}
+
+  #techZone .tz-grid{
+    display:grid!important;flex:1 1 auto!important;min-height:0!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    align-content:stretch!important;gap:9px!important;
+  }
+  #techZone .tz-card{
+    display:grid!important;grid-template-columns:40px minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) auto!important;
+    align-content:center!important;align-items:center!important;
+    min-height:0!important;height:100%!important;
+    padding:10px!important;column-gap:9px!important;row-gap:5px!important;
+    border-radius:16px!important;text-align:left!important;
+  }
+  #techZone .tz-card-art{
+    grid-column:1!important;grid-row:1 / span 2!important;
+    width:40px!important;height:40px!important;margin:0!important;
+    font-size:30px!important;
+  }
+  #techZone .tz-card h3{
+    grid-column:2!important;grid-row:1!important;
+    align-self:end!important;font-size:clamp(12px,3.45vw,15px)!important;
+    line-height:1.12!important;white-space:normal!important;
+  }
+  #techZone .tz-card p{display:none!important}
+  #techZone .tz-card button,#techZone .tz-card .tz-action{
+    grid-column:2!important;grid-row:2!important;justify-self:start!important;
+    min-height:28px!important;height:28px!important;margin:0!important;
+    padding:4px 9px!important;font-size:10px!important;border-radius:9px!important;
+  }
+  #techZone .tz-panel{grid-column:1 / -1!important;grid-row:auto!important}
+  #techZone .tz-achievement{
+    flex:0 0 auto!important;min-height:52px!important;max-height:58px!important;
+    margin:0!important;padding:7px 9px!important;gap:9px!important;
+  }
+  #techZone .tz-trophy{width:32px!important;flex:0 0 32px!important;font-size:26px!important}
+  #techZone .tz-achievement-copy h3{font-size:11px!important;line-height:1.05!important}
+  #techZone .tz-achievement-copy strong{font-size:18px!important;line-height:1!important}
+  #techZone .tz-achievement-copy span{font-size:8px!important}
+  #techZone .tz-progress{height:6px!important}
+  #techZone .tz-achievement-progress small{font-size:7px!important;line-height:1.1!important}
+  #techZone .tz-achievement-arrow{font-size:23px!important}
+  #techZone .tz-note{display:none!important}
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
