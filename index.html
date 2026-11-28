@@ -2269,6 +2269,16 @@ body.login-view main>.welcome-brand .welcome-info{grid-area:info!important;width
 body.login-view main>.welcome-brand #welcomeDateTime{display:block!important;width:100%!important;margin:0!important;padding:0!important;text-align:left!important;white-space:nowrap!important}
 @media(max-width:680px){body.login-view main>.welcome-brand{grid-template-columns:58px minmax(0,1fr)!important;grid-template-areas:"logo brand-title" "logo brand-subtitle" "logo info"!important}body.login-view main>.welcome-brand .welcome-info{margin-top:2px!important}}
 </style>
+<style id="copy-computer-hide-dashboard-date-time-v1">
+/* Sembunyikan tanggal dan jam di menu utama tanpa mengubah ruang/header yang sudah ada. */
+body.app-menu-view main>.welcome-brand #welcomeDateTime{
+  visibility:hidden!important;
+  opacity:0!important;
+}
+body.app-menu-view main>.welcome-brand .date-time-row{
+  visibility:hidden!important;
+}
+</style>
 </head>
 <body class="login-view">
 <main>
