@@ -703,6 +703,70 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-blue-glass-menu">
+/* Kartu menu biru glass: senada dengan panel waktu/tanggal. Tidak mengubah markup atau fungsi tautan. */
+.app-menu-view .module{
+  position:relative!important;
+  overflow:hidden!important;
+  border:1px solid rgba(28,174,255,.82)!important;
+  border-radius:23px!important;
+  background:linear-gradient(112deg,rgba(3,47,119,.91) 0%,rgba(3,37,99,.84) 58%,rgba(2,26,76,.88) 100%)!important;
+  box-shadow:0 9px 24px rgba(0,18,72,.30),inset 0 1px 0 rgba(154,224,255,.15),inset 0 0 24px rgba(0,111,255,.12)!important;
+  backdrop-filter:blur(13px) saturate(135%)!important;
+  -webkit-backdrop-filter:blur(13px) saturate(135%)!important;
+}
+.app-menu-view .module:before{
+  content:""!important;position:absolute!important;inset:0!important;
+  pointer-events:none!important;border-radius:inherit!important;
+  background:linear-gradient(125deg,rgba(34,157,255,.13),transparent 42%,rgba(0,10,48,.10))!important;
+  opacity:1!important;
+}
+.app-menu-view .module .symbol{
+  position:relative!important;z-index:1!important;
+  background:linear-gradient(145deg,rgba(0,117,255,.48),rgba(3,47,119,.58))!important;
+  border:1px solid rgba(64,184,255,.25)!important;
+  box-shadow:0 0 20px rgba(0,137,255,.18),inset 0 1px 0 rgba(180,231,255,.12)!important;
+}
+.app-menu-view .module .symbol svg,
+.app-menu-view .module .symbol img{
+  filter:drop-shadow(0 2px 5px rgba(0,15,60,.32))!important;
+}
+.app-menu-view .module h2{
+  position:relative!important;z-index:1!important;
+  color:#f4f9ff!important;
+  text-shadow:0 1px 8px rgba(0,15,55,.28)!important;
+}
+.app-menu-view .module h2 span{
+  color:#19baff!important;
+}
+.app-menu-view .module:after{
+  color:#48caff!important;
+  text-shadow:0 0 10px rgba(0,181,255,.48)!important;
+}
+.app-menu-view .module:hover{
+  border-color:rgba(95,218,255,.98)!important;
+  background:linear-gradient(112deg,rgba(4,61,145,.95),rgba(3,43,112,.91) 58%,rgba(2,31,91,.94))!important;
+  box-shadow:0 12px 28px rgba(0,20,80,.36),0 0 17px rgba(0,157,255,.18),inset 0 1px 0 rgba(190,239,255,.2)!important;
+}
+@media(max-width:680px){
+  .app-menu-view .module{
+    min-height:104px!important;padding:12px 13px!important;
+    border-radius:21px!important;
+  }
+  .app-menu-view .module .symbol{
+    width:66px!important;height:66px!important;
+    border-radius:18px!important;
+  }
+  .app-menu-view .module h2{
+    font-size:clamp(18px,4.7vw,21px)!important;
+  }
+  .app-menu-view .module:after{
+    color:#48caff!important;font-size:34px!important;
+  }
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
