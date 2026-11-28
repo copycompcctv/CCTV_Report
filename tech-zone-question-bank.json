@@ -1,0 +1,6308 @@
+{
+  "version": "2026.11.29.1",
+  "updatedAt": "2026-11-29",
+  "tts": [
+    {
+      "id": "tts-001",
+      "q": "Apa nama atau istilah untuk Perangkat yang mengarahkan lalu lintas data antarjaringan.?",
+      "a": "router",
+      "aliases": [
+        "router",
+        "router"
+      ]
+    },
+    {
+      "id": "tts-002",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang mengarahkan lalu lintas data antarjaringan.. Istilah teknis apa yang tepat?",
+      "a": "router",
+      "aliases": [
+        "router",
+        "router"
+      ]
+    },
+    {
+      "id": "tts-003",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang mengarahkan lalu lintas data antarjaringan.?",
+      "a": "router",
+      "aliases": [
+        "router",
+        "router"
+      ]
+    },
+    {
+      "id": "tts-004",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang mengarahkan lalu lintas data antarjaringan.",
+      "a": "router",
+      "aliases": [
+        "router",
+        "router"
+      ]
+    },
+    {
+      "id": "tts-005",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang mengarahkan lalu lintas data antarjaringan.",
+      "a": "router",
+      "aliases": [
+        "router",
+        "router"
+      ]
+    },
+    {
+      "id": "tts-006",
+      "q": "Apa nama atau istilah untuk Perangkat yang menghubungkan banyak perangkat dalam satu LAN.?",
+      "a": "switch",
+      "aliases": [
+        "switch",
+        "switch"
+      ]
+    },
+    {
+      "id": "tts-007",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang menghubungkan banyak perangkat dalam satu LAN.. Istilah teknis apa yang tepat?",
+      "a": "switch",
+      "aliases": [
+        "switch",
+        "switch"
+      ]
+    },
+    {
+      "id": "tts-008",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang menghubungkan banyak perangkat dalam satu LAN.?",
+      "a": "switch",
+      "aliases": [
+        "switch",
+        "switch"
+      ]
+    },
+    {
+      "id": "tts-009",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang menghubungkan banyak perangkat dalam satu LAN.",
+      "a": "switch",
+      "aliases": [
+        "switch",
+        "switch"
+      ]
+    },
+    {
+      "id": "tts-010",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang menghubungkan banyak perangkat dalam satu LAN.",
+      "a": "switch",
+      "aliases": [
+        "switch",
+        "switch"
+      ]
+    },
+    {
+      "id": "tts-011",
+      "q": "Apa nama atau istilah untuk Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.?",
+      "a": "modem",
+      "aliases": [
+        "modem",
+        "modem"
+      ]
+    },
+    {
+      "id": "tts-012",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.. Istilah teknis apa yang tepat?",
+      "a": "modem",
+      "aliases": [
+        "modem",
+        "modem"
+      ]
+    },
+    {
+      "id": "tts-013",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.?",
+      "a": "modem",
+      "aliases": [
+        "modem",
+        "modem"
+      ]
+    },
+    {
+      "id": "tts-014",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.",
+      "a": "modem",
+      "aliases": [
+        "modem",
+        "modem"
+      ]
+    },
+    {
+      "id": "tts-015",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.",
+      "a": "modem",
+      "aliases": [
+        "modem",
+        "modem"
+      ]
+    },
+    {
+      "id": "tts-016",
+      "q": "Apa nama atau istilah untuk Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.?",
+      "a": "access point",
+      "aliases": [
+        "access point",
+        "access point"
+      ]
+    },
+    {
+      "id": "tts-017",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.. Istilah teknis apa yang tepat?",
+      "a": "access point",
+      "aliases": [
+        "access point",
+        "access point"
+      ]
+    },
+    {
+      "id": "tts-018",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.?",
+      "a": "access point",
+      "aliases": [
+        "access point",
+        "access point"
+      ]
+    },
+    {
+      "id": "tts-019",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.",
+      "a": "access point",
+      "aliases": [
+        "access point",
+        "access point"
+      ]
+    },
+    {
+      "id": "tts-020",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.",
+      "a": "access point",
+      "aliases": [
+        "access point",
+        "access point"
+      ]
+    },
+    {
+      "id": "tts-021",
+      "q": "Apa nama atau istilah untuk Perangkat yang memperluas jangkauan sinyal jaringan.?",
+      "a": "repeater",
+      "aliases": [
+        "repeater",
+        "repeater"
+      ]
+    },
+    {
+      "id": "tts-022",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang memperluas jangkauan sinyal jaringan.. Istilah teknis apa yang tepat?",
+      "a": "repeater",
+      "aliases": [
+        "repeater",
+        "repeater"
+      ]
+    },
+    {
+      "id": "tts-023",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang memperluas jangkauan sinyal jaringan.?",
+      "a": "repeater",
+      "aliases": [
+        "repeater",
+        "repeater"
+      ]
+    },
+    {
+      "id": "tts-024",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang memperluas jangkauan sinyal jaringan.",
+      "a": "repeater",
+      "aliases": [
+        "repeater",
+        "repeater"
+      ]
+    },
+    {
+      "id": "tts-025",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang memperluas jangkauan sinyal jaringan.",
+      "a": "repeater",
+      "aliases": [
+        "repeater",
+        "repeater"
+      ]
+    },
+    {
+      "id": "tts-026",
+      "q": "Apa nama atau istilah untuk Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.?",
+      "a": "firewall",
+      "aliases": [
+        "firewall",
+        "firewall"
+      ]
+    },
+    {
+      "id": "tts-027",
+      "q": "Teknisi menemukan kebutuhan berikut: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.. Istilah teknis apa yang tepat?",
+      "a": "firewall",
+      "aliases": [
+        "firewall",
+        "firewall"
+      ]
+    },
+    {
+      "id": "tts-028",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.?",
+      "a": "firewall",
+      "aliases": [
+        "firewall",
+        "firewall"
+      ]
+    },
+    {
+      "id": "tts-029",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.",
+      "a": "firewall",
+      "aliases": [
+        "firewall",
+        "firewall"
+      ]
+    },
+    {
+      "id": "tts-030",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.",
+      "a": "firewall",
+      "aliases": [
+        "firewall",
+        "firewall"
+      ]
+    },
+    {
+      "id": "tts-031",
+      "q": "Apa nama atau istilah untuk Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.?",
+      "a": "ip address",
+      "aliases": [
+        "ip address",
+        "ip address"
+      ]
+    },
+    {
+      "id": "tts-032",
+      "q": "Teknisi menemukan kebutuhan berikut: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.. Istilah teknis apa yang tepat?",
+      "a": "ip address",
+      "aliases": [
+        "ip address",
+        "ip address"
+      ]
+    },
+    {
+      "id": "tts-033",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.?",
+      "a": "ip address",
+      "aliases": [
+        "ip address",
+        "ip address"
+      ]
+    },
+    {
+      "id": "tts-034",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.",
+      "a": "ip address",
+      "aliases": [
+        "ip address",
+        "ip address"
+      ]
+    },
+    {
+      "id": "tts-035",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.",
+      "a": "ip address",
+      "aliases": [
+        "ip address",
+        "ip address"
+      ]
+    },
+    {
+      "id": "tts-036",
+      "q": "Apa nama atau istilah untuk Nilai yang memisahkan bagian network dan host pada alamat IPv4.?",
+      "a": "subnet mask",
+      "aliases": [
+        "subnet mask",
+        "subnet mask"
+      ]
+    },
+    {
+      "id": "tts-037",
+      "q": "Teknisi menemukan kebutuhan berikut: Nilai yang memisahkan bagian network dan host pada alamat IPv4.. Istilah teknis apa yang tepat?",
+      "a": "subnet mask",
+      "aliases": [
+        "subnet mask",
+        "subnet mask"
+      ]
+    },
+    {
+      "id": "tts-038",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Nilai yang memisahkan bagian network dan host pada alamat IPv4.?",
+      "a": "subnet mask",
+      "aliases": [
+        "subnet mask",
+        "subnet mask"
+      ]
+    },
+    {
+      "id": "tts-039",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Nilai yang memisahkan bagian network dan host pada alamat IPv4.",
+      "a": "subnet mask",
+      "aliases": [
+        "subnet mask",
+        "subnet mask"
+      ]
+    },
+    {
+      "id": "tts-040",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Nilai yang memisahkan bagian network dan host pada alamat IPv4.",
+      "a": "subnet mask",
+      "aliases": [
+        "subnet mask",
+        "subnet mask"
+      ]
+    },
+    {
+      "id": "tts-041",
+      "q": "Apa nama atau istilah untuk Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.?",
+      "a": "gateway",
+      "aliases": [
+        "gateway",
+        "gateway"
+      ]
+    },
+    {
+      "id": "tts-042",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.. Istilah teknis apa yang tepat?",
+      "a": "gateway",
+      "aliases": [
+        "gateway",
+        "gateway"
+      ]
+    },
+    {
+      "id": "tts-043",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.?",
+      "a": "gateway",
+      "aliases": [
+        "gateway",
+        "gateway"
+      ]
+    },
+    {
+      "id": "tts-044",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.",
+      "a": "gateway",
+      "aliases": [
+        "gateway",
+        "gateway"
+      ]
+    },
+    {
+      "id": "tts-045",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.",
+      "a": "gateway",
+      "aliases": [
+        "gateway",
+        "gateway"
+      ]
+    },
+    {
+      "id": "tts-046",
+      "q": "Apa nama atau istilah untuk Layanan yang menerjemahkan nama domain menjadi alamat IP.?",
+      "a": "DNS",
+      "aliases": [
+        "dns",
+        "dns"
+      ]
+    },
+    {
+      "id": "tts-047",
+      "q": "Teknisi menemukan kebutuhan berikut: Layanan yang menerjemahkan nama domain menjadi alamat IP.. Istilah teknis apa yang tepat?",
+      "a": "DNS",
+      "aliases": [
+        "dns",
+        "dns"
+      ]
+    },
+    {
+      "id": "tts-048",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Layanan yang menerjemahkan nama domain menjadi alamat IP.?",
+      "a": "DNS",
+      "aliases": [
+        "dns",
+        "dns"
+      ]
+    },
+    {
+      "id": "tts-049",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Layanan yang menerjemahkan nama domain menjadi alamat IP.",
+      "a": "DNS",
+      "aliases": [
+        "dns",
+        "dns"
+      ]
+    },
+    {
+      "id": "tts-050",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Layanan yang menerjemahkan nama domain menjadi alamat IP.",
+      "a": "DNS",
+      "aliases": [
+        "dns",
+        "dns"
+      ]
+    },
+    {
+      "id": "tts-051",
+      "q": "Apa nama atau istilah untuk Layanan yang membagikan konfigurasi IP secara otomatis.?",
+      "a": "DHCP",
+      "aliases": [
+        "dhcp",
+        "dhcp"
+      ]
+    },
+    {
+      "id": "tts-052",
+      "q": "Teknisi menemukan kebutuhan berikut: Layanan yang membagikan konfigurasi IP secara otomatis.. Istilah teknis apa yang tepat?",
+      "a": "DHCP",
+      "aliases": [
+        "dhcp",
+        "dhcp"
+      ]
+    },
+    {
+      "id": "tts-053",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Layanan yang membagikan konfigurasi IP secara otomatis.?",
+      "a": "DHCP",
+      "aliases": [
+        "dhcp",
+        "dhcp"
+      ]
+    },
+    {
+      "id": "tts-054",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Layanan yang membagikan konfigurasi IP secara otomatis.",
+      "a": "DHCP",
+      "aliases": [
+        "dhcp",
+        "dhcp"
+      ]
+    },
+    {
+      "id": "tts-055",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Layanan yang membagikan konfigurasi IP secara otomatis.",
+      "a": "DHCP",
+      "aliases": [
+        "dhcp",
+        "dhcp"
+      ]
+    },
+    {
+      "id": "tts-056",
+      "q": "Apa nama atau istilah untuk Alamat fisik antarmuka jaringan pada lapisan data link.?",
+      "a": "MAC address",
+      "aliases": [
+        "mac address",
+        "mac address"
+      ]
+    },
+    {
+      "id": "tts-057",
+      "q": "Teknisi menemukan kebutuhan berikut: Alamat fisik antarmuka jaringan pada lapisan data link.. Istilah teknis apa yang tepat?",
+      "a": "MAC address",
+      "aliases": [
+        "mac address",
+        "mac address"
+      ]
+    },
+    {
+      "id": "tts-058",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Alamat fisik antarmuka jaringan pada lapisan data link.?",
+      "a": "MAC address",
+      "aliases": [
+        "mac address",
+        "mac address"
+      ]
+    },
+    {
+      "id": "tts-059",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Alamat fisik antarmuka jaringan pada lapisan data link.",
+      "a": "MAC address",
+      "aliases": [
+        "mac address",
+        "mac address"
+      ]
+    },
+    {
+      "id": "tts-060",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Alamat fisik antarmuka jaringan pada lapisan data link.",
+      "a": "MAC address",
+      "aliases": [
+        "mac address",
+        "mac address"
+      ]
+    },
+    {
+      "id": "tts-061",
+      "q": "Apa nama atau istilah untuk Nama yang digunakan untuk mengenali jaringan Wi-Fi.?",
+      "a": "SSID",
+      "aliases": [
+        "ssid",
+        "ssid"
+      ]
+    },
+    {
+      "id": "tts-062",
+      "q": "Teknisi menemukan kebutuhan berikut: Nama yang digunakan untuk mengenali jaringan Wi-Fi.. Istilah teknis apa yang tepat?",
+      "a": "SSID",
+      "aliases": [
+        "ssid",
+        "ssid"
+      ]
+    },
+    {
+      "id": "tts-063",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Nama yang digunakan untuk mengenali jaringan Wi-Fi.?",
+      "a": "SSID",
+      "aliases": [
+        "ssid",
+        "ssid"
+      ]
+    },
+    {
+      "id": "tts-064",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Nama yang digunakan untuk mengenali jaringan Wi-Fi.",
+      "a": "SSID",
+      "aliases": [
+        "ssid",
+        "ssid"
+      ]
+    },
+    {
+      "id": "tts-065",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Nama yang digunakan untuk mengenali jaringan Wi-Fi.",
+      "a": "SSID",
+      "aliases": [
+        "ssid",
+        "ssid"
+      ]
+    },
+    {
+      "id": "tts-066",
+      "q": "Apa nama atau istilah untuk Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.?",
+      "a": "VLAN",
+      "aliases": [
+        "vlan",
+        "vlan"
+      ]
+    },
+    {
+      "id": "tts-067",
+      "q": "Teknisi menemukan kebutuhan berikut: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.. Istilah teknis apa yang tepat?",
+      "a": "VLAN",
+      "aliases": [
+        "vlan",
+        "vlan"
+      ]
+    },
+    {
+      "id": "tts-068",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.?",
+      "a": "VLAN",
+      "aliases": [
+        "vlan",
+        "vlan"
+      ]
+    },
+    {
+      "id": "tts-069",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.",
+      "a": "VLAN",
+      "aliases": [
+        "vlan",
+        "vlan"
+      ]
+    },
+    {
+      "id": "tts-070",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.",
+      "a": "VLAN",
+      "aliases": [
+        "vlan",
+        "vlan"
+      ]
+    },
+    {
+      "id": "tts-071",
+      "q": "Apa nama atau istilah untuk Teknologi yang membuat koneksi privat melalui jaringan publik.?",
+      "a": "VPN",
+      "aliases": [
+        "vpn",
+        "vpn"
+      ]
+    },
+    {
+      "id": "tts-072",
+      "q": "Teknisi menemukan kebutuhan berikut: Teknologi yang membuat koneksi privat melalui jaringan publik.. Istilah teknis apa yang tepat?",
+      "a": "VPN",
+      "aliases": [
+        "vpn",
+        "vpn"
+      ]
+    },
+    {
+      "id": "tts-073",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Teknologi yang membuat koneksi privat melalui jaringan publik.?",
+      "a": "VPN",
+      "aliases": [
+        "vpn",
+        "vpn"
+      ]
+    },
+    {
+      "id": "tts-074",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Teknologi yang membuat koneksi privat melalui jaringan publik.",
+      "a": "VPN",
+      "aliases": [
+        "vpn",
+        "vpn"
+      ]
+    },
+    {
+      "id": "tts-075",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Teknologi yang membuat koneksi privat melalui jaringan publik.",
+      "a": "VPN",
+      "aliases": [
+        "vpn",
+        "vpn"
+      ]
+    },
+    {
+      "id": "tts-076",
+      "q": "Apa nama atau istilah untuk Teknologi untuk mengirim daya listrik melalui kabel Ethernet.?",
+      "a": "PoE",
+      "aliases": [
+        "poe",
+        "poe"
+      ]
+    },
+    {
+      "id": "tts-077",
+      "q": "Teknisi menemukan kebutuhan berikut: Teknologi untuk mengirim daya listrik melalui kabel Ethernet.. Istilah teknis apa yang tepat?",
+      "a": "PoE",
+      "aliases": [
+        "poe",
+        "poe"
+      ]
+    },
+    {
+      "id": "tts-078",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Teknologi untuk mengirim daya listrik melalui kabel Ethernet.?",
+      "a": "PoE",
+      "aliases": [
+        "poe",
+        "poe"
+      ]
+    },
+    {
+      "id": "tts-079",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Teknologi untuk mengirim daya listrik melalui kabel Ethernet.",
+      "a": "PoE",
+      "aliases": [
+        "poe",
+        "poe"
+      ]
+    },
+    {
+      "id": "tts-080",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Teknologi untuk mengirim daya listrik melalui kabel Ethernet.",
+      "a": "PoE",
+      "aliases": [
+        "poe",
+        "poe"
+      ]
+    },
+    {
+      "id": "tts-081",
+      "q": "Apa nama atau istilah untuk Perangkat yang merekam video dari kamera IP melalui jaringan.?",
+      "a": "NVR",
+      "aliases": [
+        "nvr",
+        "nvr"
+      ]
+    },
+    {
+      "id": "tts-082",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang merekam video dari kamera IP melalui jaringan.. Istilah teknis apa yang tepat?",
+      "a": "NVR",
+      "aliases": [
+        "nvr",
+        "nvr"
+      ]
+    },
+    {
+      "id": "tts-083",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang merekam video dari kamera IP melalui jaringan.?",
+      "a": "NVR",
+      "aliases": [
+        "nvr",
+        "nvr"
+      ]
+    },
+    {
+      "id": "tts-084",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang merekam video dari kamera IP melalui jaringan.",
+      "a": "NVR",
+      "aliases": [
+        "nvr",
+        "nvr"
+      ]
+    },
+    {
+      "id": "tts-085",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang merekam video dari kamera IP melalui jaringan.",
+      "a": "NVR",
+      "aliases": [
+        "nvr",
+        "nvr"
+      ]
+    },
+    {
+      "id": "tts-086",
+      "q": "Apa nama atau istilah untuk Perangkat yang merekam video dari kamera CCTV analog.?",
+      "a": "DVR",
+      "aliases": [
+        "dvr",
+        "dvr"
+      ]
+    },
+    {
+      "id": "tts-087",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang merekam video dari kamera CCTV analog.. Istilah teknis apa yang tepat?",
+      "a": "DVR",
+      "aliases": [
+        "dvr",
+        "dvr"
+      ]
+    },
+    {
+      "id": "tts-088",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang merekam video dari kamera CCTV analog.?",
+      "a": "DVR",
+      "aliases": [
+        "dvr",
+        "dvr"
+      ]
+    },
+    {
+      "id": "tts-089",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang merekam video dari kamera CCTV analog.",
+      "a": "DVR",
+      "aliases": [
+        "dvr",
+        "dvr"
+      ]
+    },
+    {
+      "id": "tts-090",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang merekam video dari kamera CCTV analog.",
+      "a": "DVR",
+      "aliases": [
+        "dvr",
+        "dvr"
+      ]
+    },
+    {
+      "id": "tts-091",
+      "q": "Apa nama atau istilah untuk Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.?",
+      "a": "XVR",
+      "aliases": [
+        "xvr",
+        "xvr"
+      ]
+    },
+    {
+      "id": "tts-092",
+      "q": "Teknisi menemukan kebutuhan berikut: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.. Istilah teknis apa yang tepat?",
+      "a": "XVR",
+      "aliases": [
+        "xvr",
+        "xvr"
+      ]
+    },
+    {
+      "id": "tts-093",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.?",
+      "a": "XVR",
+      "aliases": [
+        "xvr",
+        "xvr"
+      ]
+    },
+    {
+      "id": "tts-094",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.",
+      "a": "XVR",
+      "aliases": [
+        "xvr",
+        "xvr"
+      ]
+    },
+    {
+      "id": "tts-095",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.",
+      "a": "XVR",
+      "aliases": [
+        "xvr",
+        "xvr"
+      ]
+    },
+    {
+      "id": "tts-096",
+      "q": "Apa nama atau istilah untuk Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.?",
+      "a": "PTZ",
+      "aliases": [
+        "ptz",
+        "ptz"
+      ]
+    },
+    {
+      "id": "tts-097",
+      "q": "Teknisi menemukan kebutuhan berikut: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.. Istilah teknis apa yang tepat?",
+      "a": "PTZ",
+      "aliases": [
+        "ptz",
+        "ptz"
+      ]
+    },
+    {
+      "id": "tts-098",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.?",
+      "a": "PTZ",
+      "aliases": [
+        "ptz",
+        "ptz"
+      ]
+    },
+    {
+      "id": "tts-099",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.",
+      "a": "PTZ",
+      "aliases": [
+        "ptz",
+        "ptz"
+      ]
+    },
+    {
+      "id": "tts-100",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.",
+      "a": "PTZ",
+      "aliases": [
+        "ptz",
+        "ptz"
+      ]
+    },
+    {
+      "id": "tts-101",
+      "q": "Apa nama atau istilah untuk Singkatan umum untuk kamera IP atau Internet Protocol Camera.?",
+      "a": "IPC",
+      "aliases": [
+        "ipc",
+        "ipc"
+      ]
+    },
+    {
+      "id": "tts-102",
+      "q": "Teknisi menemukan kebutuhan berikut: Singkatan umum untuk kamera IP atau Internet Protocol Camera.. Istilah teknis apa yang tepat?",
+      "a": "IPC",
+      "aliases": [
+        "ipc",
+        "ipc"
+      ]
+    },
+    {
+      "id": "tts-103",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Singkatan umum untuk kamera IP atau Internet Protocol Camera.?",
+      "a": "IPC",
+      "aliases": [
+        "ipc",
+        "ipc"
+      ]
+    },
+    {
+      "id": "tts-104",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Singkatan umum untuk kamera IP atau Internet Protocol Camera.",
+      "a": "IPC",
+      "aliases": [
+        "ipc",
+        "ipc"
+      ]
+    },
+    {
+      "id": "tts-105",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Singkatan umum untuk kamera IP atau Internet Protocol Camera.",
+      "a": "IPC",
+      "aliases": [
+        "ipc",
+        "ipc"
+      ]
+    },
+    {
+      "id": "tts-106",
+      "q": "Apa nama atau istilah untuk Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.?",
+      "a": "IR",
+      "aliases": [
+        "ir",
+        "ir"
+      ]
+    },
+    {
+      "id": "tts-107",
+      "q": "Teknisi menemukan kebutuhan berikut: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.. Istilah teknis apa yang tepat?",
+      "a": "IR",
+      "aliases": [
+        "ir",
+        "ir"
+      ]
+    },
+    {
+      "id": "tts-108",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.?",
+      "a": "IR",
+      "aliases": [
+        "ir",
+        "ir"
+      ]
+    },
+    {
+      "id": "tts-109",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.",
+      "a": "IR",
+      "aliases": [
+        "ir",
+        "ir"
+      ]
+    },
+    {
+      "id": "tts-110",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.",
+      "a": "IR",
+      "aliases": [
+        "ir",
+        "ir"
+      ]
+    },
+    {
+      "id": "tts-111",
+      "q": "Apa nama atau istilah untuk Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.?",
+      "a": "WDR",
+      "aliases": [
+        "wdr",
+        "wdr"
+      ]
+    },
+    {
+      "id": "tts-112",
+      "q": "Teknisi menemukan kebutuhan berikut: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.. Istilah teknis apa yang tepat?",
+      "a": "WDR",
+      "aliases": [
+        "wdr",
+        "wdr"
+      ]
+    },
+    {
+      "id": "tts-113",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.?",
+      "a": "WDR",
+      "aliases": [
+        "wdr",
+        "wdr"
+      ]
+    },
+    {
+      "id": "tts-114",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.",
+      "a": "WDR",
+      "aliases": [
+        "wdr",
+        "wdr"
+      ]
+    },
+    {
+      "id": "tts-115",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.",
+      "a": "WDR",
+      "aliases": [
+        "wdr",
+        "wdr"
+      ]
+    },
+    {
+      "id": "tts-116",
+      "q": "Apa nama atau istilah untuk Satuan jumlah frame video yang ditampilkan setiap detik.?",
+      "a": "FPS",
+      "aliases": [
+        "fps",
+        "fps"
+      ]
+    },
+    {
+      "id": "tts-117",
+      "q": "Teknisi menemukan kebutuhan berikut: Satuan jumlah frame video yang ditampilkan setiap detik.. Istilah teknis apa yang tepat?",
+      "a": "FPS",
+      "aliases": [
+        "fps",
+        "fps"
+      ]
+    },
+    {
+      "id": "tts-118",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Satuan jumlah frame video yang ditampilkan setiap detik.?",
+      "a": "FPS",
+      "aliases": [
+        "fps",
+        "fps"
+      ]
+    },
+    {
+      "id": "tts-119",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Satuan jumlah frame video yang ditampilkan setiap detik.",
+      "a": "FPS",
+      "aliases": [
+        "fps",
+        "fps"
+      ]
+    },
+    {
+      "id": "tts-120",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Satuan jumlah frame video yang ditampilkan setiap detik.",
+      "a": "FPS",
+      "aliases": [
+        "fps",
+        "fps"
+      ]
+    },
+    {
+      "id": "tts-121",
+      "q": "Apa nama atau istilah untuk Metode untuk mengompresi dan mendekompresi data video atau audio.?",
+      "a": "codec",
+      "aliases": [
+        "codec",
+        "codec"
+      ]
+    },
+    {
+      "id": "tts-122",
+      "q": "Teknisi menemukan kebutuhan berikut: Metode untuk mengompresi dan mendekompresi data video atau audio.. Istilah teknis apa yang tepat?",
+      "a": "codec",
+      "aliases": [
+        "codec",
+        "codec"
+      ]
+    },
+    {
+      "id": "tts-123",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Metode untuk mengompresi dan mendekompresi data video atau audio.?",
+      "a": "codec",
+      "aliases": [
+        "codec",
+        "codec"
+      ]
+    },
+    {
+      "id": "tts-124",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Metode untuk mengompresi dan mendekompresi data video atau audio.",
+      "a": "codec",
+      "aliases": [
+        "codec",
+        "codec"
+      ]
+    },
+    {
+      "id": "tts-125",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Metode untuk mengompresi dan mendekompresi data video atau audio.",
+      "a": "codec",
+      "aliases": [
+        "codec",
+        "codec"
+      ]
+    },
+    {
+      "id": "tts-126",
+      "q": "Apa nama atau istilah untuk Standar kompresi video yang juga dikenal sebagai AVC.?",
+      "a": "H.264",
+      "aliases": [
+        "h.264",
+        "h.264"
+      ]
+    },
+    {
+      "id": "tts-127",
+      "q": "Teknisi menemukan kebutuhan berikut: Standar kompresi video yang juga dikenal sebagai AVC.. Istilah teknis apa yang tepat?",
+      "a": "H.264",
+      "aliases": [
+        "h.264",
+        "h.264"
+      ]
+    },
+    {
+      "id": "tts-128",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Standar kompresi video yang juga dikenal sebagai AVC.?",
+      "a": "H.264",
+      "aliases": [
+        "h.264",
+        "h.264"
+      ]
+    },
+    {
+      "id": "tts-129",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Standar kompresi video yang juga dikenal sebagai AVC.",
+      "a": "H.264",
+      "aliases": [
+        "h.264",
+        "h.264"
+      ]
+    },
+    {
+      "id": "tts-130",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Standar kompresi video yang juga dikenal sebagai AVC.",
+      "a": "H.264",
+      "aliases": [
+        "h.264",
+        "h.264"
+      ]
+    },
+    {
+      "id": "tts-131",
+      "q": "Apa nama atau istilah untuk Standar kompresi video yang dikenal sebagai HEVC.?",
+      "a": "H.265",
+      "aliases": [
+        "h.265",
+        "h.265"
+      ]
+    },
+    {
+      "id": "tts-132",
+      "q": "Teknisi menemukan kebutuhan berikut: Standar kompresi video yang dikenal sebagai HEVC.. Istilah teknis apa yang tepat?",
+      "a": "H.265",
+      "aliases": [
+        "h.265",
+        "h.265"
+      ]
+    },
+    {
+      "id": "tts-133",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Standar kompresi video yang dikenal sebagai HEVC.?",
+      "a": "H.265",
+      "aliases": [
+        "h.265",
+        "h.265"
+      ]
+    },
+    {
+      "id": "tts-134",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Standar kompresi video yang dikenal sebagai HEVC.",
+      "a": "H.265",
+      "aliases": [
+        "h.265",
+        "h.265"
+      ]
+    },
+    {
+      "id": "tts-135",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Standar kompresi video yang dikenal sebagai HEVC.",
+      "a": "H.265",
+      "aliases": [
+        "h.265",
+        "h.265"
+      ]
+    },
+    {
+      "id": "tts-136",
+      "q": "Apa nama atau istilah untuk Jumlah data yang diproses atau dikirim setiap satuan waktu.?",
+      "a": "bitrate",
+      "aliases": [
+        "bitrate",
+        "bitrate"
+      ]
+    },
+    {
+      "id": "tts-137",
+      "q": "Teknisi menemukan kebutuhan berikut: Jumlah data yang diproses atau dikirim setiap satuan waktu.. Istilah teknis apa yang tepat?",
+      "a": "bitrate",
+      "aliases": [
+        "bitrate",
+        "bitrate"
+      ]
+    },
+    {
+      "id": "tts-138",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jumlah data yang diproses atau dikirim setiap satuan waktu.?",
+      "a": "bitrate",
+      "aliases": [
+        "bitrate",
+        "bitrate"
+      ]
+    },
+    {
+      "id": "tts-139",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jumlah data yang diproses atau dikirim setiap satuan waktu.",
+      "a": "bitrate",
+      "aliases": [
+        "bitrate",
+        "bitrate"
+      ]
+    },
+    {
+      "id": "tts-140",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jumlah data yang diproses atau dikirim setiap satuan waktu.",
+      "a": "bitrate",
+      "aliases": [
+        "bitrate",
+        "bitrate"
+      ]
+    },
+    {
+      "id": "tts-141",
+      "q": "Apa nama atau istilah untuk Ukuran detail gambar yang dinyatakan dalam jumlah piksel.?",
+      "a": "resolusi",
+      "aliases": [
+        "resolution",
+        "resolusi"
+      ]
+    },
+    {
+      "id": "tts-142",
+      "q": "Teknisi menemukan kebutuhan berikut: Ukuran detail gambar yang dinyatakan dalam jumlah piksel.. Istilah teknis apa yang tepat?",
+      "a": "resolusi",
+      "aliases": [
+        "resolution",
+        "resolusi"
+      ]
+    },
+    {
+      "id": "tts-143",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Ukuran detail gambar yang dinyatakan dalam jumlah piksel.?",
+      "a": "resolusi",
+      "aliases": [
+        "resolution",
+        "resolusi"
+      ]
+    },
+    {
+      "id": "tts-144",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Ukuran detail gambar yang dinyatakan dalam jumlah piksel.",
+      "a": "resolusi",
+      "aliases": [
+        "resolution",
+        "resolusi"
+      ]
+    },
+    {
+      "id": "tts-145",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Ukuran detail gambar yang dinyatakan dalam jumlah piksel.",
+      "a": "resolusi",
+      "aliases": [
+        "resolution",
+        "resolusi"
+      ]
+    },
+    {
+      "id": "tts-146",
+      "q": "Apa nama atau istilah untuk Media penyimpanan data yang menggunakan piringan magnetik berputar.?",
+      "a": "HDD",
+      "aliases": [
+        "hdd",
+        "hdd"
+      ]
+    },
+    {
+      "id": "tts-147",
+      "q": "Teknisi menemukan kebutuhan berikut: Media penyimpanan data yang menggunakan piringan magnetik berputar.. Istilah teknis apa yang tepat?",
+      "a": "HDD",
+      "aliases": [
+        "hdd",
+        "hdd"
+      ]
+    },
+    {
+      "id": "tts-148",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Media penyimpanan data yang menggunakan piringan magnetik berputar.?",
+      "a": "HDD",
+      "aliases": [
+        "hdd",
+        "hdd"
+      ]
+    },
+    {
+      "id": "tts-149",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Media penyimpanan data yang menggunakan piringan magnetik berputar.",
+      "a": "HDD",
+      "aliases": [
+        "hdd",
+        "hdd"
+      ]
+    },
+    {
+      "id": "tts-150",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Media penyimpanan data yang menggunakan piringan magnetik berputar.",
+      "a": "HDD",
+      "aliases": [
+        "hdd",
+        "hdd"
+      ]
+    },
+    {
+      "id": "tts-151",
+      "q": "Apa nama atau istilah untuk Media penyimpanan berbasis memori flash tanpa komponen bergerak.?",
+      "a": "SSD",
+      "aliases": [
+        "ssd",
+        "ssd"
+      ]
+    },
+    {
+      "id": "tts-152",
+      "q": "Teknisi menemukan kebutuhan berikut: Media penyimpanan berbasis memori flash tanpa komponen bergerak.. Istilah teknis apa yang tepat?",
+      "a": "SSD",
+      "aliases": [
+        "ssd",
+        "ssd"
+      ]
+    },
+    {
+      "id": "tts-153",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Media penyimpanan berbasis memori flash tanpa komponen bergerak.?",
+      "a": "SSD",
+      "aliases": [
+        "ssd",
+        "ssd"
+      ]
+    },
+    {
+      "id": "tts-154",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Media penyimpanan berbasis memori flash tanpa komponen bergerak.",
+      "a": "SSD",
+      "aliases": [
+        "ssd",
+        "ssd"
+      ]
+    },
+    {
+      "id": "tts-155",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Media penyimpanan berbasis memori flash tanpa komponen bergerak.",
+      "a": "SSD",
+      "aliases": [
+        "ssd",
+        "ssd"
+      ]
+    },
+    {
+      "id": "tts-156",
+      "q": "Apa nama atau istilah untuk Memori sementara untuk data dan instruksi yang sedang digunakan.?",
+      "a": "RAM",
+      "aliases": [
+        "ram",
+        "ram"
+      ]
+    },
+    {
+      "id": "tts-157",
+      "q": "Teknisi menemukan kebutuhan berikut: Memori sementara untuk data dan instruksi yang sedang digunakan.. Istilah teknis apa yang tepat?",
+      "a": "RAM",
+      "aliases": [
+        "ram",
+        "ram"
+      ]
+    },
+    {
+      "id": "tts-158",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Memori sementara untuk data dan instruksi yang sedang digunakan.?",
+      "a": "RAM",
+      "aliases": [
+        "ram",
+        "ram"
+      ]
+    },
+    {
+      "id": "tts-159",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Memori sementara untuk data dan instruksi yang sedang digunakan.",
+      "a": "RAM",
+      "aliases": [
+        "ram",
+        "ram"
+      ]
+    },
+    {
+      "id": "tts-160",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Memori sementara untuk data dan instruksi yang sedang digunakan.",
+      "a": "RAM",
+      "aliases": [
+        "ram",
+        "ram"
+      ]
+    },
+    {
+      "id": "tts-161",
+      "q": "Apa nama atau istilah untuk Komponen utama yang mengeksekusi instruksi program komputer.?",
+      "a": "CPU",
+      "aliases": [
+        "cpu",
+        "cpu"
+      ]
+    },
+    {
+      "id": "tts-162",
+      "q": "Teknisi menemukan kebutuhan berikut: Komponen utama yang mengeksekusi instruksi program komputer.. Istilah teknis apa yang tepat?",
+      "a": "CPU",
+      "aliases": [
+        "cpu",
+        "cpu"
+      ]
+    },
+    {
+      "id": "tts-163",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Komponen utama yang mengeksekusi instruksi program komputer.?",
+      "a": "CPU",
+      "aliases": [
+        "cpu",
+        "cpu"
+      ]
+    },
+    {
+      "id": "tts-164",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Komponen utama yang mengeksekusi instruksi program komputer.",
+      "a": "CPU",
+      "aliases": [
+        "cpu",
+        "cpu"
+      ]
+    },
+    {
+      "id": "tts-165",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Komponen utama yang mengeksekusi instruksi program komputer.",
+      "a": "CPU",
+      "aliases": [
+        "cpu",
+        "cpu"
+      ]
+    },
+    {
+      "id": "tts-166",
+      "q": "Apa nama atau istilah untuk Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.?",
+      "a": "GPU",
+      "aliases": [
+        "gpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "tts-167",
+      "q": "Teknisi menemukan kebutuhan berikut: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.. Istilah teknis apa yang tepat?",
+      "a": "GPU",
+      "aliases": [
+        "gpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "tts-168",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.?",
+      "a": "GPU",
+      "aliases": [
+        "gpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "tts-169",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.",
+      "a": "GPU",
+      "aliases": [
+        "gpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "tts-170",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.",
+      "a": "GPU",
+      "aliases": [
+        "gpu",
+        "gpu"
+      ]
+    },
+    {
+      "id": "tts-171",
+      "q": "Apa nama atau istilah untuk Papan sirkuit utama yang menghubungkan komponen komputer.?",
+      "a": "motherboard",
+      "aliases": [
+        "motherboard",
+        "motherboard"
+      ]
+    },
+    {
+      "id": "tts-172",
+      "q": "Teknisi menemukan kebutuhan berikut: Papan sirkuit utama yang menghubungkan komponen komputer.. Istilah teknis apa yang tepat?",
+      "a": "motherboard",
+      "aliases": [
+        "motherboard",
+        "motherboard"
+      ]
+    },
+    {
+      "id": "tts-173",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Papan sirkuit utama yang menghubungkan komponen komputer.?",
+      "a": "motherboard",
+      "aliases": [
+        "motherboard",
+        "motherboard"
+      ]
+    },
+    {
+      "id": "tts-174",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Papan sirkuit utama yang menghubungkan komponen komputer.",
+      "a": "motherboard",
+      "aliases": [
+        "motherboard",
+        "motherboard"
+      ]
+    },
+    {
+      "id": "tts-175",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Papan sirkuit utama yang menghubungkan komponen komputer.",
+      "a": "motherboard",
+      "aliases": [
+        "motherboard",
+        "motherboard"
+      ]
+    },
+    {
+      "id": "tts-176",
+      "q": "Apa nama atau istilah untuk Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.?",
+      "a": "power supply",
+      "aliases": [
+        "psu",
+        "power supply"
+      ]
+    },
+    {
+      "id": "tts-177",
+      "q": "Teknisi menemukan kebutuhan berikut: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.. Istilah teknis apa yang tepat?",
+      "a": "power supply",
+      "aliases": [
+        "psu",
+        "power supply"
+      ]
+    },
+    {
+      "id": "tts-178",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.?",
+      "a": "power supply",
+      "aliases": [
+        "psu",
+        "power supply"
+      ]
+    },
+    {
+      "id": "tts-179",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.",
+      "a": "power supply",
+      "aliases": [
+        "psu",
+        "power supply"
+      ]
+    },
+    {
+      "id": "tts-180",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.",
+      "a": "power supply",
+      "aliases": [
+        "psu",
+        "power supply"
+      ]
+    },
+    {
+      "id": "tts-181",
+      "q": "Apa nama atau istilah untuk Perangkat penyedia daya cadangan sementara saat listrik utama padam.?",
+      "a": "UPS",
+      "aliases": [
+        "ups",
+        "ups"
+      ]
+    },
+    {
+      "id": "tts-182",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat penyedia daya cadangan sementara saat listrik utama padam.. Istilah teknis apa yang tepat?",
+      "a": "UPS",
+      "aliases": [
+        "ups",
+        "ups"
+      ]
+    },
+    {
+      "id": "tts-183",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat penyedia daya cadangan sementara saat listrik utama padam.?",
+      "a": "UPS",
+      "aliases": [
+        "ups",
+        "ups"
+      ]
+    },
+    {
+      "id": "tts-184",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat penyedia daya cadangan sementara saat listrik utama padam.",
+      "a": "UPS",
+      "aliases": [
+        "ups",
+        "ups"
+      ]
+    },
+    {
+      "id": "tts-185",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat penyedia daya cadangan sementara saat listrik utama padam.",
+      "a": "UPS",
+      "aliases": [
+        "ups",
+        "ups"
+      ]
+    },
+    {
+      "id": "tts-186",
+      "q": "Apa nama atau istilah untuk Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.?",
+      "a": "BIOS",
+      "aliases": [
+        "bios",
+        "bios"
+      ]
+    },
+    {
+      "id": "tts-187",
+      "q": "Teknisi menemukan kebutuhan berikut: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.. Istilah teknis apa yang tepat?",
+      "a": "BIOS",
+      "aliases": [
+        "bios",
+        "bios"
+      ]
+    },
+    {
+      "id": "tts-188",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.?",
+      "a": "BIOS",
+      "aliases": [
+        "bios",
+        "bios"
+      ]
+    },
+    {
+      "id": "tts-189",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.",
+      "a": "BIOS",
+      "aliases": [
+        "bios",
+        "bios"
+      ]
+    },
+    {
+      "id": "tts-190",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.",
+      "a": "BIOS",
+      "aliases": [
+        "bios",
+        "bios"
+      ]
+    },
+    {
+      "id": "tts-191",
+      "q": "Apa nama atau istilah untuk Antarmuka firmware modern yang menggantikan BIOS tradisional.?",
+      "a": "UEFI",
+      "aliases": [
+        "uefi",
+        "uefi"
+      ]
+    },
+    {
+      "id": "tts-192",
+      "q": "Teknisi menemukan kebutuhan berikut: Antarmuka firmware modern yang menggantikan BIOS tradisional.. Istilah teknis apa yang tepat?",
+      "a": "UEFI",
+      "aliases": [
+        "uefi",
+        "uefi"
+      ]
+    },
+    {
+      "id": "tts-193",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Antarmuka firmware modern yang menggantikan BIOS tradisional.?",
+      "a": "UEFI",
+      "aliases": [
+        "uefi",
+        "uefi"
+      ]
+    },
+    {
+      "id": "tts-194",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Antarmuka firmware modern yang menggantikan BIOS tradisional.",
+      "a": "UEFI",
+      "aliases": [
+        "uefi",
+        "uefi"
+      ]
+    },
+    {
+      "id": "tts-195",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Antarmuka firmware modern yang menggantikan BIOS tradisional.",
+      "a": "UEFI",
+      "aliases": [
+        "uefi",
+        "uefi"
+      ]
+    },
+    {
+      "id": "tts-196",
+      "q": "Apa nama atau istilah untuk Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.?",
+      "a": "POST",
+      "aliases": [
+        "post",
+        "post"
+      ]
+    },
+    {
+      "id": "tts-197",
+      "q": "Teknisi menemukan kebutuhan berikut: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.. Istilah teknis apa yang tepat?",
+      "a": "POST",
+      "aliases": [
+        "post",
+        "post"
+      ]
+    },
+    {
+      "id": "tts-198",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.?",
+      "a": "POST",
+      "aliases": [
+        "post",
+        "post"
+      ]
+    },
+    {
+      "id": "tts-199",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.",
+      "a": "POST",
+      "aliases": [
+        "post",
+        "post"
+      ]
+    },
+    {
+      "id": "tts-200",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.",
+      "a": "POST",
+      "aliases": [
+        "post",
+        "post"
+      ]
+    },
+    {
+      "id": "tts-201",
+      "q": "Apa nama atau istilah untuk Bahan penghantar panas antara prosesor dan heatsink.?",
+      "a": "thermal paste",
+      "aliases": [
+        "thermal paste",
+        "thermal paste"
+      ]
+    },
+    {
+      "id": "tts-202",
+      "q": "Teknisi menemukan kebutuhan berikut: Bahan penghantar panas antara prosesor dan heatsink.. Istilah teknis apa yang tepat?",
+      "a": "thermal paste",
+      "aliases": [
+        "thermal paste",
+        "thermal paste"
+      ]
+    },
+    {
+      "id": "tts-203",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Bahan penghantar panas antara prosesor dan heatsink.?",
+      "a": "thermal paste",
+      "aliases": [
+        "thermal paste",
+        "thermal paste"
+      ]
+    },
+    {
+      "id": "tts-204",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Bahan penghantar panas antara prosesor dan heatsink.",
+      "a": "thermal paste",
+      "aliases": [
+        "thermal paste",
+        "thermal paste"
+      ]
+    },
+    {
+      "id": "tts-205",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Bahan penghantar panas antara prosesor dan heatsink.",
+      "a": "thermal paste",
+      "aliases": [
+        "thermal paste",
+        "thermal paste"
+      ]
+    },
+    {
+      "id": "tts-206",
+      "q": "Apa nama atau istilah untuk Komponen logam yang membuang panas dari perangkat elektronik.?",
+      "a": "heatsink",
+      "aliases": [
+        "heatsink",
+        "heatsink"
+      ]
+    },
+    {
+      "id": "tts-207",
+      "q": "Teknisi menemukan kebutuhan berikut: Komponen logam yang membuang panas dari perangkat elektronik.. Istilah teknis apa yang tepat?",
+      "a": "heatsink",
+      "aliases": [
+        "heatsink",
+        "heatsink"
+      ]
+    },
+    {
+      "id": "tts-208",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Komponen logam yang membuang panas dari perangkat elektronik.?",
+      "a": "heatsink",
+      "aliases": [
+        "heatsink",
+        "heatsink"
+      ]
+    },
+    {
+      "id": "tts-209",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Komponen logam yang membuang panas dari perangkat elektronik.",
+      "a": "heatsink",
+      "aliases": [
+        "heatsink",
+        "heatsink"
+      ]
+    },
+    {
+      "id": "tts-210",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Komponen logam yang membuang panas dari perangkat elektronik.",
+      "a": "heatsink",
+      "aliases": [
+        "heatsink",
+        "heatsink"
+      ]
+    },
+    {
+      "id": "tts-211",
+      "q": "Apa nama atau istilah untuk Kipas yang membantu sirkulasi udara dan pendinginan perangkat.?",
+      "a": "fan",
+      "aliases": [
+        "fan",
+        "fan"
+      ]
+    },
+    {
+      "id": "tts-212",
+      "q": "Teknisi menemukan kebutuhan berikut: Kipas yang membantu sirkulasi udara dan pendinginan perangkat.. Istilah teknis apa yang tepat?",
+      "a": "fan",
+      "aliases": [
+        "fan",
+        "fan"
+      ]
+    },
+    {
+      "id": "tts-213",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Kipas yang membantu sirkulasi udara dan pendinginan perangkat.?",
+      "a": "fan",
+      "aliases": [
+        "fan",
+        "fan"
+      ]
+    },
+    {
+      "id": "tts-214",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Kipas yang membantu sirkulasi udara dan pendinginan perangkat.",
+      "a": "fan",
+      "aliases": [
+        "fan",
+        "fan"
+      ]
+    },
+    {
+      "id": "tts-215",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Kipas yang membantu sirkulasi udara dan pendinginan perangkat.",
+      "a": "fan",
+      "aliases": [
+        "fan",
+        "fan"
+      ]
+    },
+    {
+      "id": "tts-216",
+      "q": "Apa nama atau istilah untuk Jenis konektor modular yang umum digunakan pada kabel Ethernet.?",
+      "a": "RJ45",
+      "aliases": [
+        "rj45",
+        "rj45"
+      ]
+    },
+    {
+      "id": "tts-217",
+      "q": "Teknisi menemukan kebutuhan berikut: Jenis konektor modular yang umum digunakan pada kabel Ethernet.. Istilah teknis apa yang tepat?",
+      "a": "RJ45",
+      "aliases": [
+        "rj45",
+        "rj45"
+      ]
+    },
+    {
+      "id": "tts-218",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jenis konektor modular yang umum digunakan pada kabel Ethernet.?",
+      "a": "RJ45",
+      "aliases": [
+        "rj45",
+        "rj45"
+      ]
+    },
+    {
+      "id": "tts-219",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jenis konektor modular yang umum digunakan pada kabel Ethernet.",
+      "a": "RJ45",
+      "aliases": [
+        "rj45",
+        "rj45"
+      ]
+    },
+    {
+      "id": "tts-220",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jenis konektor modular yang umum digunakan pada kabel Ethernet.",
+      "a": "RJ45",
+      "aliases": [
+        "rj45",
+        "rj45"
+      ]
+    },
+    {
+      "id": "tts-221",
+      "q": "Apa nama atau istilah untuk Jenis kabel twisted pair tanpa pelindung tambahan.?",
+      "a": "UTP",
+      "aliases": [
+        "utp",
+        "utp"
+      ]
+    },
+    {
+      "id": "tts-222",
+      "q": "Teknisi menemukan kebutuhan berikut: Jenis kabel twisted pair tanpa pelindung tambahan.. Istilah teknis apa yang tepat?",
+      "a": "UTP",
+      "aliases": [
+        "utp",
+        "utp"
+      ]
+    },
+    {
+      "id": "tts-223",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jenis kabel twisted pair tanpa pelindung tambahan.?",
+      "a": "UTP",
+      "aliases": [
+        "utp",
+        "utp"
+      ]
+    },
+    {
+      "id": "tts-224",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jenis kabel twisted pair tanpa pelindung tambahan.",
+      "a": "UTP",
+      "aliases": [
+        "utp",
+        "utp"
+      ]
+    },
+    {
+      "id": "tts-225",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jenis kabel twisted pair tanpa pelindung tambahan.",
+      "a": "UTP",
+      "aliases": [
+        "utp",
+        "utp"
+      ]
+    },
+    {
+      "id": "tts-226",
+      "q": "Apa nama atau istilah untuk Media transmisi data yang menggunakan cahaya pada serat optik.?",
+      "a": "fiber optic",
+      "aliases": [
+        "fiber optic",
+        "fiber optic"
+      ]
+    },
+    {
+      "id": "tts-227",
+      "q": "Teknisi menemukan kebutuhan berikut: Media transmisi data yang menggunakan cahaya pada serat optik.. Istilah teknis apa yang tepat?",
+      "a": "fiber optic",
+      "aliases": [
+        "fiber optic",
+        "fiber optic"
+      ]
+    },
+    {
+      "id": "tts-228",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Media transmisi data yang menggunakan cahaya pada serat optik.?",
+      "a": "fiber optic",
+      "aliases": [
+        "fiber optic",
+        "fiber optic"
+      ]
+    },
+    {
+      "id": "tts-229",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Media transmisi data yang menggunakan cahaya pada serat optik.",
+      "a": "fiber optic",
+      "aliases": [
+        "fiber optic",
+        "fiber optic"
+      ]
+    },
+    {
+      "id": "tts-230",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Media transmisi data yang menggunakan cahaya pada serat optik.",
+      "a": "fiber optic",
+      "aliases": [
+        "fiber optic",
+        "fiber optic"
+      ]
+    },
+    {
+      "id": "tts-231",
+      "q": "Apa nama atau istilah untuk Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.?",
+      "a": "BNC",
+      "aliases": [
+        "bnc",
+        "bnc"
+      ]
+    },
+    {
+      "id": "tts-232",
+      "q": "Teknisi menemukan kebutuhan berikut: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.. Istilah teknis apa yang tepat?",
+      "a": "BNC",
+      "aliases": [
+        "bnc",
+        "bnc"
+      ]
+    },
+    {
+      "id": "tts-233",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.?",
+      "a": "BNC",
+      "aliases": [
+        "bnc",
+        "bnc"
+      ]
+    },
+    {
+      "id": "tts-234",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.",
+      "a": "BNC",
+      "aliases": [
+        "bnc",
+        "bnc"
+      ]
+    },
+    {
+      "id": "tts-235",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.",
+      "a": "BNC",
+      "aliases": [
+        "bnc",
+        "bnc"
+      ]
+    },
+    {
+      "id": "tts-236",
+      "q": "Apa nama atau istilah untuk Proses memasang konektor pada ujung kabel menggunakan tang khusus.?",
+      "a": "crimping",
+      "aliases": [
+        "crimping",
+        "crimping"
+      ]
+    },
+    {
+      "id": "tts-237",
+      "q": "Teknisi menemukan kebutuhan berikut: Proses memasang konektor pada ujung kabel menggunakan tang khusus.. Istilah teknis apa yang tepat?",
+      "a": "crimping",
+      "aliases": [
+        "crimping",
+        "crimping"
+      ]
+    },
+    {
+      "id": "tts-238",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Proses memasang konektor pada ujung kabel menggunakan tang khusus.?",
+      "a": "crimping",
+      "aliases": [
+        "crimping",
+        "crimping"
+      ]
+    },
+    {
+      "id": "tts-239",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Proses memasang konektor pada ujung kabel menggunakan tang khusus.",
+      "a": "crimping",
+      "aliases": [
+        "crimping",
+        "crimping"
+      ]
+    },
+    {
+      "id": "tts-240",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Proses memasang konektor pada ujung kabel menggunakan tang khusus.",
+      "a": "crimping",
+      "aliases": [
+        "crimping",
+        "crimping"
+      ]
+    },
+    {
+      "id": "tts-241",
+      "q": "Apa nama atau istilah untuk Utilitas untuk menguji keterjangkauan host melalui jaringan IP.?",
+      "a": "ping",
+      "aliases": [
+        "ping",
+        "ping"
+      ]
+    },
+    {
+      "id": "tts-242",
+      "q": "Teknisi menemukan kebutuhan berikut: Utilitas untuk menguji keterjangkauan host melalui jaringan IP.. Istilah teknis apa yang tepat?",
+      "a": "ping",
+      "aliases": [
+        "ping",
+        "ping"
+      ]
+    },
+    {
+      "id": "tts-243",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Utilitas untuk menguji keterjangkauan host melalui jaringan IP.?",
+      "a": "ping",
+      "aliases": [
+        "ping",
+        "ping"
+      ]
+    },
+    {
+      "id": "tts-244",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Utilitas untuk menguji keterjangkauan host melalui jaringan IP.",
+      "a": "ping",
+      "aliases": [
+        "ping",
+        "ping"
+      ]
+    },
+    {
+      "id": "tts-245",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Utilitas untuk menguji keterjangkauan host melalui jaringan IP.",
+      "a": "ping",
+      "aliases": [
+        "ping",
+        "ping"
+      ]
+    },
+    {
+      "id": "tts-246",
+      "q": "Apa nama atau istilah untuk Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.?",
+      "a": "traceroute",
+      "aliases": [
+        "traceroute",
+        "traceroute"
+      ]
+    },
+    {
+      "id": "tts-247",
+      "q": "Teknisi menemukan kebutuhan berikut: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.. Istilah teknis apa yang tepat?",
+      "a": "traceroute",
+      "aliases": [
+        "traceroute",
+        "traceroute"
+      ]
+    },
+    {
+      "id": "tts-248",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.?",
+      "a": "traceroute",
+      "aliases": [
+        "traceroute",
+        "traceroute"
+      ]
+    },
+    {
+      "id": "tts-249",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.",
+      "a": "traceroute",
+      "aliases": [
+        "traceroute",
+        "traceroute"
+      ]
+    },
+    {
+      "id": "tts-250",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.",
+      "a": "traceroute",
+      "aliases": [
+        "traceroute",
+        "traceroute"
+      ]
+    },
+    {
+      "id": "tts-251",
+      "q": "Apa nama atau istilah untuk Perintah Windows untuk melihat konfigurasi jaringan IP.?",
+      "a": "ipconfig",
+      "aliases": [
+        "ipconfig",
+        "ipconfig"
+      ]
+    },
+    {
+      "id": "tts-252",
+      "q": "Teknisi menemukan kebutuhan berikut: Perintah Windows untuk melihat konfigurasi jaringan IP.. Istilah teknis apa yang tepat?",
+      "a": "ipconfig",
+      "aliases": [
+        "ipconfig",
+        "ipconfig"
+      ]
+    },
+    {
+      "id": "tts-253",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perintah Windows untuk melihat konfigurasi jaringan IP.?",
+      "a": "ipconfig",
+      "aliases": [
+        "ipconfig",
+        "ipconfig"
+      ]
+    },
+    {
+      "id": "tts-254",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perintah Windows untuk melihat konfigurasi jaringan IP.",
+      "a": "ipconfig",
+      "aliases": [
+        "ipconfig",
+        "ipconfig"
+      ]
+    },
+    {
+      "id": "tts-255",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perintah Windows untuk melihat konfigurasi jaringan IP.",
+      "a": "ipconfig",
+      "aliases": [
+        "ipconfig",
+        "ipconfig"
+      ]
+    },
+    {
+      "id": "tts-256",
+      "q": "Apa nama atau istilah untuk Perintah Windows untuk menghapus cache resolver DNS.?",
+      "a": "ipconfig /flushdns",
+      "aliases": [
+        "ipconfig /flushdns",
+        "ipconfig /flushdns"
+      ]
+    },
+    {
+      "id": "tts-257",
+      "q": "Teknisi menemukan kebutuhan berikut: Perintah Windows untuk menghapus cache resolver DNS.. Istilah teknis apa yang tepat?",
+      "a": "ipconfig /flushdns",
+      "aliases": [
+        "ipconfig /flushdns",
+        "ipconfig /flushdns"
+      ]
+    },
+    {
+      "id": "tts-258",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perintah Windows untuk menghapus cache resolver DNS.?",
+      "a": "ipconfig /flushdns",
+      "aliases": [
+        "ipconfig /flushdns",
+        "ipconfig /flushdns"
+      ]
+    },
+    {
+      "id": "tts-259",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perintah Windows untuk menghapus cache resolver DNS.",
+      "a": "ipconfig /flushdns",
+      "aliases": [
+        "ipconfig /flushdns",
+        "ipconfig /flushdns"
+      ]
+    },
+    {
+      "id": "tts-260",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perintah Windows untuk menghapus cache resolver DNS.",
+      "a": "ipconfig /flushdns",
+      "aliases": [
+        "ipconfig /flushdns",
+        "ipconfig /flushdns"
+      ]
+    },
+    {
+      "id": "tts-261",
+      "q": "Apa nama atau istilah untuk Utilitas Windows untuk memantau proses dan penggunaan sumber daya.?",
+      "a": "task manager",
+      "aliases": [
+        "task manager",
+        "task manager"
+      ]
+    },
+    {
+      "id": "tts-262",
+      "q": "Teknisi menemukan kebutuhan berikut: Utilitas Windows untuk memantau proses dan penggunaan sumber daya.. Istilah teknis apa yang tepat?",
+      "a": "task manager",
+      "aliases": [
+        "task manager",
+        "task manager"
+      ]
+    },
+    {
+      "id": "tts-263",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Utilitas Windows untuk memantau proses dan penggunaan sumber daya.?",
+      "a": "task manager",
+      "aliases": [
+        "task manager",
+        "task manager"
+      ]
+    },
+    {
+      "id": "tts-264",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Utilitas Windows untuk memantau proses dan penggunaan sumber daya.",
+      "a": "task manager",
+      "aliases": [
+        "task manager",
+        "task manager"
+      ]
+    },
+    {
+      "id": "tts-265",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Utilitas Windows untuk memantau proses dan penggunaan sumber daya.",
+      "a": "task manager",
+      "aliases": [
+        "task manager",
+        "task manager"
+      ]
+    },
+    {
+      "id": "tts-266",
+      "q": "Apa nama atau istilah untuk Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.?",
+      "a": "device manager",
+      "aliases": [
+        "device manager",
+        "device manager"
+      ]
+    },
+    {
+      "id": "tts-267",
+      "q": "Teknisi menemukan kebutuhan berikut: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.. Istilah teknis apa yang tepat?",
+      "a": "device manager",
+      "aliases": [
+        "device manager",
+        "device manager"
+      ]
+    },
+    {
+      "id": "tts-268",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.?",
+      "a": "device manager",
+      "aliases": [
+        "device manager",
+        "device manager"
+      ]
+    },
+    {
+      "id": "tts-269",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.",
+      "a": "device manager",
+      "aliases": [
+        "device manager",
+        "device manager"
+      ]
+    },
+    {
+      "id": "tts-270",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.",
+      "a": "device manager",
+      "aliases": [
+        "device manager",
+        "device manager"
+      ]
+    },
+    {
+      "id": "tts-271",
+      "q": "Apa nama atau istilah untuk Mode diagnostik Windows yang memuat komponen sistem secara minimal.?",
+      "a": "safe mode",
+      "aliases": [
+        "safe mode",
+        "safe mode"
+      ]
+    },
+    {
+      "id": "tts-272",
+      "q": "Teknisi menemukan kebutuhan berikut: Mode diagnostik Windows yang memuat komponen sistem secara minimal.. Istilah teknis apa yang tepat?",
+      "a": "safe mode",
+      "aliases": [
+        "safe mode",
+        "safe mode"
+      ]
+    },
+    {
+      "id": "tts-273",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Mode diagnostik Windows yang memuat komponen sistem secara minimal.?",
+      "a": "safe mode",
+      "aliases": [
+        "safe mode",
+        "safe mode"
+      ]
+    },
+    {
+      "id": "tts-274",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Mode diagnostik Windows yang memuat komponen sistem secara minimal.",
+      "a": "safe mode",
+      "aliases": [
+        "safe mode",
+        "safe mode"
+      ]
+    },
+    {
+      "id": "tts-275",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Mode diagnostik Windows yang memuat komponen sistem secara minimal.",
+      "a": "safe mode",
+      "aliases": [
+        "safe mode",
+        "safe mode"
+      ]
+    },
+    {
+      "id": "tts-276",
+      "q": "Apa nama atau istilah untuk Sistem file Windows yang mendukung permission dan fitur jurnal.?",
+      "a": "NTFS",
+      "aliases": [
+        "ntfs",
+        "ntfs"
+      ]
+    },
+    {
+      "id": "tts-277",
+      "q": "Teknisi menemukan kebutuhan berikut: Sistem file Windows yang mendukung permission dan fitur jurnal.. Istilah teknis apa yang tepat?",
+      "a": "NTFS",
+      "aliases": [
+        "ntfs",
+        "ntfs"
+      ]
+    },
+    {
+      "id": "tts-278",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Sistem file Windows yang mendukung permission dan fitur jurnal.?",
+      "a": "NTFS",
+      "aliases": [
+        "ntfs",
+        "ntfs"
+      ]
+    },
+    {
+      "id": "tts-279",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Sistem file Windows yang mendukung permission dan fitur jurnal.",
+      "a": "NTFS",
+      "aliases": [
+        "ntfs",
+        "ntfs"
+      ]
+    },
+    {
+      "id": "tts-280",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Sistem file Windows yang mendukung permission dan fitur jurnal.",
+      "a": "NTFS",
+      "aliases": [
+        "ntfs",
+        "ntfs"
+      ]
+    },
+    {
+      "id": "tts-281",
+      "q": "Apa nama atau istilah untuk Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.?",
+      "a": "FAT32",
+      "aliases": [
+        "fat32",
+        "fat32"
+      ]
+    },
+    {
+      "id": "tts-282",
+      "q": "Teknisi menemukan kebutuhan berikut: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.. Istilah teknis apa yang tepat?",
+      "a": "FAT32",
+      "aliases": [
+        "fat32",
+        "fat32"
+      ]
+    },
+    {
+      "id": "tts-283",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.?",
+      "a": "FAT32",
+      "aliases": [
+        "fat32",
+        "fat32"
+      ]
+    },
+    {
+      "id": "tts-284",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.",
+      "a": "FAT32",
+      "aliases": [
+        "fat32",
+        "fat32"
+      ]
+    },
+    {
+      "id": "tts-285",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.",
+      "a": "FAT32",
+      "aliases": [
+        "fat32",
+        "fat32"
+      ]
+    },
+    {
+      "id": "tts-286",
+      "q": "Apa nama atau istilah untuk Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.?",
+      "a": "CMOS battery",
+      "aliases": [
+        "bios battery",
+        "cmos battery"
+      ]
+    },
+    {
+      "id": "tts-287",
+      "q": "Teknisi menemukan kebutuhan berikut: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.. Istilah teknis apa yang tepat?",
+      "a": "CMOS battery",
+      "aliases": [
+        "bios battery",
+        "cmos battery"
+      ]
+    },
+    {
+      "id": "tts-288",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.?",
+      "a": "CMOS battery",
+      "aliases": [
+        "bios battery",
+        "cmos battery"
+      ]
+    },
+    {
+      "id": "tts-289",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.",
+      "a": "CMOS battery",
+      "aliases": [
+        "bios battery",
+        "cmos battery"
+      ]
+    },
+    {
+      "id": "tts-290",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.",
+      "a": "CMOS battery",
+      "aliases": [
+        "bios battery",
+        "cmos battery"
+      ]
+    },
+    {
+      "id": "tts-291",
+      "q": "Apa nama atau istilah untuk Penurunan performa otomatis untuk mengendalikan suhu komponen.?",
+      "a": "thermal throttling",
+      "aliases": [
+        "thermal throttling",
+        "thermal throttling"
+      ]
+    },
+    {
+      "id": "tts-292",
+      "q": "Teknisi menemukan kebutuhan berikut: Penurunan performa otomatis untuk mengendalikan suhu komponen.. Istilah teknis apa yang tepat?",
+      "a": "thermal throttling",
+      "aliases": [
+        "thermal throttling",
+        "thermal throttling"
+      ]
+    },
+    {
+      "id": "tts-293",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Penurunan performa otomatis untuk mengendalikan suhu komponen.?",
+      "a": "thermal throttling",
+      "aliases": [
+        "thermal throttling",
+        "thermal throttling"
+      ]
+    },
+    {
+      "id": "tts-294",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Penurunan performa otomatis untuk mengendalikan suhu komponen.",
+      "a": "thermal throttling",
+      "aliases": [
+        "thermal throttling",
+        "thermal throttling"
+      ]
+    },
+    {
+      "id": "tts-295",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Penurunan performa otomatis untuk mengendalikan suhu komponen.",
+      "a": "thermal throttling",
+      "aliases": [
+        "thermal throttling",
+        "thermal throttling"
+      ]
+    },
+    {
+      "id": "tts-296",
+      "q": "Apa nama atau istilah untuk Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.?",
+      "a": "RAID 1",
+      "aliases": [
+        "raid 1",
+        "raid 1"
+      ]
+    },
+    {
+      "id": "tts-297",
+      "q": "Teknisi menemukan kebutuhan berikut: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.. Istilah teknis apa yang tepat?",
+      "a": "RAID 1",
+      "aliases": [
+        "raid 1",
+        "raid 1"
+      ]
+    },
+    {
+      "id": "tts-298",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.?",
+      "a": "RAID 1",
+      "aliases": [
+        "raid 1",
+        "raid 1"
+      ]
+    },
+    {
+      "id": "tts-299",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.",
+      "a": "RAID 1",
+      "aliases": [
+        "raid 1",
+        "raid 1"
+      ]
+    },
+    {
+      "id": "tts-300",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.",
+      "a": "RAID 1",
+      "aliases": [
+        "raid 1",
+        "raid 1"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "quiz-001",
+      "q": "Apa nama atau istilah untuk Perangkat yang mengarahkan lalu lintas data antarjaringan.?",
+      "a": [
+        "Router",
+        "Switch",
+        "modem",
+        "hub"
+      ],
+      "c": 0,
+      "why": "Router: Perangkat yang mengarahkan lalu lintas data antarjaringan."
+    },
+    {
+      "id": "quiz-002",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang mengarahkan lalu lintas data antarjaringan.. Istilah teknis apa yang tepat?",
+      "a": [
+        "Switch",
+        "modem",
+        "hub",
+        "Router"
+      ],
+      "c": 3,
+      "why": "Router: Perangkat yang mengarahkan lalu lintas data antarjaringan."
+    },
+    {
+      "id": "quiz-003",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang mengarahkan lalu lintas data antarjaringan.?",
+      "a": [
+        "modem",
+        "hub",
+        "Router",
+        "Switch"
+      ],
+      "c": 2,
+      "why": "Router: Perangkat yang mengarahkan lalu lintas data antarjaringan."
+    },
+    {
+      "id": "quiz-004",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang mengarahkan lalu lintas data antarjaringan.",
+      "a": [
+        "hub",
+        "Router",
+        "Switch",
+        "modem"
+      ],
+      "c": 1,
+      "why": "Router: Perangkat yang mengarahkan lalu lintas data antarjaringan."
+    },
+    {
+      "id": "quiz-005",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang mengarahkan lalu lintas data antarjaringan.",
+      "a": [
+        "Router",
+        "Switch",
+        "modem",
+        "hub"
+      ],
+      "c": 0,
+      "why": "Router: Perangkat yang mengarahkan lalu lintas data antarjaringan."
+    },
+    {
+      "id": "quiz-006",
+      "q": "Apa nama atau istilah untuk Perangkat yang menghubungkan banyak perangkat dalam satu LAN.?",
+      "a": [
+        "router",
+        "repeater",
+        "bridge",
+        "Switch"
+      ],
+      "c": 3,
+      "why": "Switch: Perangkat yang menghubungkan banyak perangkat dalam satu LAN."
+    },
+    {
+      "id": "quiz-007",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang menghubungkan banyak perangkat dalam satu LAN.. Istilah teknis apa yang tepat?",
+      "a": [
+        "repeater",
+        "bridge",
+        "Switch",
+        "router"
+      ],
+      "c": 2,
+      "why": "Switch: Perangkat yang menghubungkan banyak perangkat dalam satu LAN."
+    },
+    {
+      "id": "quiz-008",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang menghubungkan banyak perangkat dalam satu LAN.?",
+      "a": [
+        "bridge",
+        "Switch",
+        "router",
+        "repeater"
+      ],
+      "c": 1,
+      "why": "Switch: Perangkat yang menghubungkan banyak perangkat dalam satu LAN."
+    },
+    {
+      "id": "quiz-009",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang menghubungkan banyak perangkat dalam satu LAN.",
+      "a": [
+        "Switch",
+        "router",
+        "repeater",
+        "bridge"
+      ],
+      "c": 0,
+      "why": "Switch: Perangkat yang menghubungkan banyak perangkat dalam satu LAN."
+    },
+    {
+      "id": "quiz-010",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang menghubungkan banyak perangkat dalam satu LAN.",
+      "a": [
+        "router",
+        "repeater",
+        "bridge",
+        "Switch"
+      ],
+      "c": 3,
+      "why": "Switch: Perangkat yang menghubungkan banyak perangkat dalam satu LAN."
+    },
+    {
+      "id": "quiz-011",
+      "q": "Apa nama atau istilah untuk Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.?",
+      "a": [
+        "switch",
+        "access point",
+        "Modem",
+        "router"
+      ],
+      "c": 2,
+      "why": "Modem: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet."
+    },
+    {
+      "id": "quiz-012",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.. Istilah teknis apa yang tepat?",
+      "a": [
+        "access point",
+        "Modem",
+        "router",
+        "switch"
+      ],
+      "c": 1,
+      "why": "Modem: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet."
+    },
+    {
+      "id": "quiz-013",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.?",
+      "a": [
+        "Modem",
+        "router",
+        "switch",
+        "access point"
+      ],
+      "c": 0,
+      "why": "Modem: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet."
+    },
+    {
+      "id": "quiz-014",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.",
+      "a": [
+        "router",
+        "switch",
+        "access point",
+        "Modem"
+      ],
+      "c": 3,
+      "why": "Modem: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet."
+    },
+    {
+      "id": "quiz-015",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet.",
+      "a": [
+        "switch",
+        "access point",
+        "Modem",
+        "router"
+      ],
+      "c": 2,
+      "why": "Modem: Perangkat yang memodulasi dan demodulasi sinyal untuk akses internet."
+    },
+    {
+      "id": "quiz-016",
+      "q": "Apa nama atau istilah untuk Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.?",
+      "a": [
+        "switch",
+        "Access Point",
+        "router",
+        "repeater"
+      ],
+      "c": 1,
+      "why": "Access Point: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi."
+    },
+    {
+      "id": "quiz-017",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.. Istilah teknis apa yang tepat?",
+      "a": [
+        "Access Point",
+        "router",
+        "repeater",
+        "switch"
+      ],
+      "c": 0,
+      "why": "Access Point: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi."
+    },
+    {
+      "id": "quiz-018",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.?",
+      "a": [
+        "router",
+        "repeater",
+        "switch",
+        "Access Point"
+      ],
+      "c": 3,
+      "why": "Access Point: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi."
+    },
+    {
+      "id": "quiz-019",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.",
+      "a": [
+        "repeater",
+        "switch",
+        "Access Point",
+        "router"
+      ],
+      "c": 2,
+      "why": "Access Point: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi."
+    },
+    {
+      "id": "quiz-020",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi.",
+      "a": [
+        "switch",
+        "Access Point",
+        "router",
+        "repeater"
+      ],
+      "c": 1,
+      "why": "Access Point: Perangkat yang menyediakan koneksi jaringan nirkabel Wi-Fi."
+    },
+    {
+      "id": "quiz-021",
+      "q": "Apa nama atau istilah untuk Perangkat yang memperluas jangkauan sinyal jaringan.?",
+      "a": [
+        "Repeater",
+        "switch",
+        "firewall",
+        "modem"
+      ],
+      "c": 0,
+      "why": "Repeater: Perangkat yang memperluas jangkauan sinyal jaringan."
+    },
+    {
+      "id": "quiz-022",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang memperluas jangkauan sinyal jaringan.. Istilah teknis apa yang tepat?",
+      "a": [
+        "switch",
+        "firewall",
+        "modem",
+        "Repeater"
+      ],
+      "c": 3,
+      "why": "Repeater: Perangkat yang memperluas jangkauan sinyal jaringan."
+    },
+    {
+      "id": "quiz-023",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang memperluas jangkauan sinyal jaringan.?",
+      "a": [
+        "firewall",
+        "modem",
+        "Repeater",
+        "switch"
+      ],
+      "c": 2,
+      "why": "Repeater: Perangkat yang memperluas jangkauan sinyal jaringan."
+    },
+    {
+      "id": "quiz-024",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang memperluas jangkauan sinyal jaringan.",
+      "a": [
+        "modem",
+        "Repeater",
+        "switch",
+        "firewall"
+      ],
+      "c": 1,
+      "why": "Repeater: Perangkat yang memperluas jangkauan sinyal jaringan."
+    },
+    {
+      "id": "quiz-025",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang memperluas jangkauan sinyal jaringan.",
+      "a": [
+        "Repeater",
+        "switch",
+        "firewall",
+        "modem"
+      ],
+      "c": 0,
+      "why": "Repeater: Perangkat yang memperluas jangkauan sinyal jaringan."
+    },
+    {
+      "id": "quiz-026",
+      "q": "Apa nama atau istilah untuk Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.?",
+      "a": [
+        "router",
+        "proxy",
+        "gateway",
+        "Firewall"
+      ],
+      "c": 3,
+      "why": "Firewall: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan."
+    },
+    {
+      "id": "quiz-027",
+      "q": "Teknisi menemukan kebutuhan berikut: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.. Istilah teknis apa yang tepat?",
+      "a": [
+        "proxy",
+        "gateway",
+        "Firewall",
+        "router"
+      ],
+      "c": 2,
+      "why": "Firewall: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan."
+    },
+    {
+      "id": "quiz-028",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.?",
+      "a": [
+        "gateway",
+        "Firewall",
+        "router",
+        "proxy"
+      ],
+      "c": 1,
+      "why": "Firewall: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan."
+    },
+    {
+      "id": "quiz-029",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.",
+      "a": [
+        "Firewall",
+        "router",
+        "proxy",
+        "gateway"
+      ],
+      "c": 0,
+      "why": "Firewall: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan."
+    },
+    {
+      "id": "quiz-030",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan.",
+      "a": [
+        "router",
+        "proxy",
+        "gateway",
+        "Firewall"
+      ],
+      "c": 3,
+      "why": "Firewall: Sistem yang memfilter lalu lintas jaringan berdasarkan aturan keamanan."
+    },
+    {
+      "id": "quiz-031",
+      "q": "Apa nama atau istilah untuk Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.?",
+      "a": [
+        "hostname",
+        "subnet mask",
+        "IP Address",
+        "MAC address"
+      ],
+      "c": 2,
+      "why": "IP Address: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP."
+    },
+    {
+      "id": "quiz-032",
+      "q": "Teknisi menemukan kebutuhan berikut: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.. Istilah teknis apa yang tepat?",
+      "a": [
+        "subnet mask",
+        "IP Address",
+        "MAC address",
+        "hostname"
+      ],
+      "c": 1,
+      "why": "IP Address: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP."
+    },
+    {
+      "id": "quiz-033",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.?",
+      "a": [
+        "IP Address",
+        "MAC address",
+        "hostname",
+        "subnet mask"
+      ],
+      "c": 0,
+      "why": "IP Address: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP."
+    },
+    {
+      "id": "quiz-034",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.",
+      "a": [
+        "MAC address",
+        "hostname",
+        "subnet mask",
+        "IP Address"
+      ],
+      "c": 3,
+      "why": "IP Address: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP."
+    },
+    {
+      "id": "quiz-035",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP.",
+      "a": [
+        "hostname",
+        "subnet mask",
+        "IP Address",
+        "MAC address"
+      ],
+      "c": 2,
+      "why": "IP Address: Alamat logis untuk mengidentifikasi perangkat pada jaringan IP."
+    },
+    {
+      "id": "quiz-036",
+      "q": "Apa nama atau istilah untuk Nilai yang memisahkan bagian network dan host pada alamat IPv4.?",
+      "a": [
+        "IP address",
+        "Subnet Mask",
+        "gateway",
+        "DNS"
+      ],
+      "c": 1,
+      "why": "Subnet Mask: Nilai yang memisahkan bagian network dan host pada alamat IPv4."
+    },
+    {
+      "id": "quiz-037",
+      "q": "Teknisi menemukan kebutuhan berikut: Nilai yang memisahkan bagian network dan host pada alamat IPv4.. Istilah teknis apa yang tepat?",
+      "a": [
+        "Subnet Mask",
+        "gateway",
+        "DNS",
+        "IP address"
+      ],
+      "c": 0,
+      "why": "Subnet Mask: Nilai yang memisahkan bagian network dan host pada alamat IPv4."
+    },
+    {
+      "id": "quiz-038",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Nilai yang memisahkan bagian network dan host pada alamat IPv4.?",
+      "a": [
+        "gateway",
+        "DNS",
+        "IP address",
+        "Subnet Mask"
+      ],
+      "c": 3,
+      "why": "Subnet Mask: Nilai yang memisahkan bagian network dan host pada alamat IPv4."
+    },
+    {
+      "id": "quiz-039",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Nilai yang memisahkan bagian network dan host pada alamat IPv4.",
+      "a": [
+        "DNS",
+        "IP address",
+        "Subnet Mask",
+        "gateway"
+      ],
+      "c": 2,
+      "why": "Subnet Mask: Nilai yang memisahkan bagian network dan host pada alamat IPv4."
+    },
+    {
+      "id": "quiz-040",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Nilai yang memisahkan bagian network dan host pada alamat IPv4.",
+      "a": [
+        "IP address",
+        "Subnet Mask",
+        "gateway",
+        "DNS"
+      ],
+      "c": 1,
+      "why": "Subnet Mask: Nilai yang memisahkan bagian network dan host pada alamat IPv4."
+    },
+    {
+      "id": "quiz-041",
+      "q": "Apa nama atau istilah untuk Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.?",
+      "a": [
+        "Gateway",
+        "DNS",
+        "switch",
+        "repeater"
+      ],
+      "c": 0,
+      "why": "Gateway: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain."
+    },
+    {
+      "id": "quiz-042",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.. Istilah teknis apa yang tepat?",
+      "a": [
+        "DNS",
+        "switch",
+        "repeater",
+        "Gateway"
+      ],
+      "c": 3,
+      "why": "Gateway: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain."
+    },
+    {
+      "id": "quiz-043",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.?",
+      "a": [
+        "switch",
+        "repeater",
+        "Gateway",
+        "DNS"
+      ],
+      "c": 2,
+      "why": "Gateway: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain."
+    },
+    {
+      "id": "quiz-044",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.",
+      "a": [
+        "repeater",
+        "Gateway",
+        "DNS",
+        "switch"
+      ],
+      "c": 1,
+      "why": "Gateway: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain."
+    },
+    {
+      "id": "quiz-045",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain.",
+      "a": [
+        "Gateway",
+        "DNS",
+        "switch",
+        "repeater"
+      ],
+      "c": 0,
+      "why": "Gateway: Perangkat atau alamat yang menjadi pintu keluar menuju jaringan lain."
+    },
+    {
+      "id": "quiz-046",
+      "q": "Apa nama atau istilah untuk Layanan yang menerjemahkan nama domain menjadi alamat IP.?",
+      "a": [
+        "DHCP",
+        "FTP",
+        "HTTP",
+        "DNS"
+      ],
+      "c": 3,
+      "why": "DNS: Layanan yang menerjemahkan nama domain menjadi alamat IP."
+    },
+    {
+      "id": "quiz-047",
+      "q": "Teknisi menemukan kebutuhan berikut: Layanan yang menerjemahkan nama domain menjadi alamat IP.. Istilah teknis apa yang tepat?",
+      "a": [
+        "FTP",
+        "HTTP",
+        "DNS",
+        "DHCP"
+      ],
+      "c": 2,
+      "why": "DNS: Layanan yang menerjemahkan nama domain menjadi alamat IP."
+    },
+    {
+      "id": "quiz-048",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Layanan yang menerjemahkan nama domain menjadi alamat IP.?",
+      "a": [
+        "HTTP",
+        "DNS",
+        "DHCP",
+        "FTP"
+      ],
+      "c": 1,
+      "why": "DNS: Layanan yang menerjemahkan nama domain menjadi alamat IP."
+    },
+    {
+      "id": "quiz-049",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Layanan yang menerjemahkan nama domain menjadi alamat IP.",
+      "a": [
+        "DNS",
+        "DHCP",
+        "FTP",
+        "HTTP"
+      ],
+      "c": 0,
+      "why": "DNS: Layanan yang menerjemahkan nama domain menjadi alamat IP."
+    },
+    {
+      "id": "quiz-050",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Layanan yang menerjemahkan nama domain menjadi alamat IP.",
+      "a": [
+        "DHCP",
+        "FTP",
+        "HTTP",
+        "DNS"
+      ],
+      "c": 3,
+      "why": "DNS: Layanan yang menerjemahkan nama domain menjadi alamat IP."
+    },
+    {
+      "id": "quiz-051",
+      "q": "Apa nama atau istilah untuk Layanan yang membagikan konfigurasi IP secara otomatis.?",
+      "a": [
+        "NTP",
+        "SNMP",
+        "DHCP",
+        "DNS"
+      ],
+      "c": 2,
+      "why": "DHCP: Layanan yang membagikan konfigurasi IP secara otomatis."
+    },
+    {
+      "id": "quiz-052",
+      "q": "Teknisi menemukan kebutuhan berikut: Layanan yang membagikan konfigurasi IP secara otomatis.. Istilah teknis apa yang tepat?",
+      "a": [
+        "SNMP",
+        "DHCP",
+        "DNS",
+        "NTP"
+      ],
+      "c": 1,
+      "why": "DHCP: Layanan yang membagikan konfigurasi IP secara otomatis."
+    },
+    {
+      "id": "quiz-053",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Layanan yang membagikan konfigurasi IP secara otomatis.?",
+      "a": [
+        "DHCP",
+        "DNS",
+        "NTP",
+        "SNMP"
+      ],
+      "c": 0,
+      "why": "DHCP: Layanan yang membagikan konfigurasi IP secara otomatis."
+    },
+    {
+      "id": "quiz-054",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Layanan yang membagikan konfigurasi IP secara otomatis.",
+      "a": [
+        "DNS",
+        "NTP",
+        "SNMP",
+        "DHCP"
+      ],
+      "c": 3,
+      "why": "DHCP: Layanan yang membagikan konfigurasi IP secara otomatis."
+    },
+    {
+      "id": "quiz-055",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Layanan yang membagikan konfigurasi IP secara otomatis.",
+      "a": [
+        "NTP",
+        "SNMP",
+        "DHCP",
+        "DNS"
+      ],
+      "c": 2,
+      "why": "DHCP: Layanan yang membagikan konfigurasi IP secara otomatis."
+    },
+    {
+      "id": "quiz-056",
+      "q": "Apa nama atau istilah untuk Alamat fisik antarmuka jaringan pada lapisan data link.?",
+      "a": [
+        "URL",
+        "MAC Address",
+        "IP address",
+        "SSID"
+      ],
+      "c": 1,
+      "why": "MAC Address: Alamat fisik antarmuka jaringan pada lapisan data link."
+    },
+    {
+      "id": "quiz-057",
+      "q": "Teknisi menemukan kebutuhan berikut: Alamat fisik antarmuka jaringan pada lapisan data link.. Istilah teknis apa yang tepat?",
+      "a": [
+        "MAC Address",
+        "IP address",
+        "SSID",
+        "URL"
+      ],
+      "c": 0,
+      "why": "MAC Address: Alamat fisik antarmuka jaringan pada lapisan data link."
+    },
+    {
+      "id": "quiz-058",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Alamat fisik antarmuka jaringan pada lapisan data link.?",
+      "a": [
+        "IP address",
+        "SSID",
+        "URL",
+        "MAC Address"
+      ],
+      "c": 3,
+      "why": "MAC Address: Alamat fisik antarmuka jaringan pada lapisan data link."
+    },
+    {
+      "id": "quiz-059",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Alamat fisik antarmuka jaringan pada lapisan data link.",
+      "a": [
+        "SSID",
+        "URL",
+        "MAC Address",
+        "IP address"
+      ],
+      "c": 2,
+      "why": "MAC Address: Alamat fisik antarmuka jaringan pada lapisan data link."
+    },
+    {
+      "id": "quiz-060",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Alamat fisik antarmuka jaringan pada lapisan data link.",
+      "a": [
+        "URL",
+        "MAC Address",
+        "IP address",
+        "SSID"
+      ],
+      "c": 1,
+      "why": "MAC Address: Alamat fisik antarmuka jaringan pada lapisan data link."
+    },
+    {
+      "id": "quiz-061",
+      "q": "Apa nama atau istilah untuk Nama yang digunakan untuk mengenali jaringan Wi-Fi.?",
+      "a": [
+        "SSID",
+        "BSSID",
+        "password",
+        "VLAN"
+      ],
+      "c": 0,
+      "why": "SSID: Nama yang digunakan untuk mengenali jaringan Wi-Fi."
+    },
+    {
+      "id": "quiz-062",
+      "q": "Teknisi menemukan kebutuhan berikut: Nama yang digunakan untuk mengenali jaringan Wi-Fi.. Istilah teknis apa yang tepat?",
+      "a": [
+        "BSSID",
+        "password",
+        "VLAN",
+        "SSID"
+      ],
+      "c": 3,
+      "why": "SSID: Nama yang digunakan untuk mengenali jaringan Wi-Fi."
+    },
+    {
+      "id": "quiz-063",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Nama yang digunakan untuk mengenali jaringan Wi-Fi.?",
+      "a": [
+        "password",
+        "VLAN",
+        "SSID",
+        "BSSID"
+      ],
+      "c": 2,
+      "why": "SSID: Nama yang digunakan untuk mengenali jaringan Wi-Fi."
+    },
+    {
+      "id": "quiz-064",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Nama yang digunakan untuk mengenali jaringan Wi-Fi.",
+      "a": [
+        "VLAN",
+        "SSID",
+        "BSSID",
+        "password"
+      ],
+      "c": 1,
+      "why": "SSID: Nama yang digunakan untuk mengenali jaringan Wi-Fi."
+    },
+    {
+      "id": "quiz-065",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Nama yang digunakan untuk mengenali jaringan Wi-Fi.",
+      "a": [
+        "SSID",
+        "BSSID",
+        "password",
+        "VLAN"
+      ],
+      "c": 0,
+      "why": "SSID: Nama yang digunakan untuk mengenali jaringan Wi-Fi."
+    },
+    {
+      "id": "quiz-066",
+      "q": "Apa nama atau istilah untuk Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.?",
+      "a": [
+        "VPN",
+        "WAN",
+        "NAT",
+        "VLAN"
+      ],
+      "c": 3,
+      "why": "VLAN: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen."
+    },
+    {
+      "id": "quiz-067",
+      "q": "Teknisi menemukan kebutuhan berikut: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.. Istilah teknis apa yang tepat?",
+      "a": [
+        "WAN",
+        "NAT",
+        "VLAN",
+        "VPN"
+      ],
+      "c": 2,
+      "why": "VLAN: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen."
+    },
+    {
+      "id": "quiz-068",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.?",
+      "a": [
+        "NAT",
+        "VLAN",
+        "VPN",
+        "WAN"
+      ],
+      "c": 1,
+      "why": "VLAN: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen."
+    },
+    {
+      "id": "quiz-069",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.",
+      "a": [
+        "VLAN",
+        "VPN",
+        "WAN",
+        "NAT"
+      ],
+      "c": 0,
+      "why": "VLAN: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen."
+    },
+    {
+      "id": "quiz-070",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen.",
+      "a": [
+        "VPN",
+        "WAN",
+        "NAT",
+        "VLAN"
+      ],
+      "c": 3,
+      "why": "VLAN: Teknik membagi jaringan LAN secara logis menjadi beberapa segmen."
+    },
+    {
+      "id": "quiz-071",
+      "q": "Apa nama atau istilah untuk Teknologi yang membuat koneksi privat melalui jaringan publik.?",
+      "a": [
+        "LAN",
+        "DNS",
+        "VPN",
+        "VLAN"
+      ],
+      "c": 2,
+      "why": "VPN: Teknologi yang membuat koneksi privat melalui jaringan publik."
+    },
+    {
+      "id": "quiz-072",
+      "q": "Teknisi menemukan kebutuhan berikut: Teknologi yang membuat koneksi privat melalui jaringan publik.. Istilah teknis apa yang tepat?",
+      "a": [
+        "DNS",
+        "VPN",
+        "VLAN",
+        "LAN"
+      ],
+      "c": 1,
+      "why": "VPN: Teknologi yang membuat koneksi privat melalui jaringan publik."
+    },
+    {
+      "id": "quiz-073",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Teknologi yang membuat koneksi privat melalui jaringan publik.?",
+      "a": [
+        "VPN",
+        "VLAN",
+        "LAN",
+        "DNS"
+      ],
+      "c": 0,
+      "why": "VPN: Teknologi yang membuat koneksi privat melalui jaringan publik."
+    },
+    {
+      "id": "quiz-074",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Teknologi yang membuat koneksi privat melalui jaringan publik.",
+      "a": [
+        "VLAN",
+        "LAN",
+        "DNS",
+        "VPN"
+      ],
+      "c": 3,
+      "why": "VPN: Teknologi yang membuat koneksi privat melalui jaringan publik."
+    },
+    {
+      "id": "quiz-075",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Teknologi yang membuat koneksi privat melalui jaringan publik.",
+      "a": [
+        "LAN",
+        "DNS",
+        "VPN",
+        "VLAN"
+      ],
+      "c": 2,
+      "why": "VPN: Teknologi yang membuat koneksi privat melalui jaringan publik."
+    },
+    {
+      "id": "quiz-076",
+      "q": "Apa nama atau istilah untuk Teknologi untuk mengirim daya listrik melalui kabel Ethernet.?",
+      "a": [
+        "USB",
+        "PoE",
+        "UPS",
+        "PDU"
+      ],
+      "c": 1,
+      "why": "PoE: Teknologi untuk mengirim daya listrik melalui kabel Ethernet."
+    },
+    {
+      "id": "quiz-077",
+      "q": "Teknisi menemukan kebutuhan berikut: Teknologi untuk mengirim daya listrik melalui kabel Ethernet.. Istilah teknis apa yang tepat?",
+      "a": [
+        "PoE",
+        "UPS",
+        "PDU",
+        "USB"
+      ],
+      "c": 0,
+      "why": "PoE: Teknologi untuk mengirim daya listrik melalui kabel Ethernet."
+    },
+    {
+      "id": "quiz-078",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Teknologi untuk mengirim daya listrik melalui kabel Ethernet.?",
+      "a": [
+        "UPS",
+        "PDU",
+        "USB",
+        "PoE"
+      ],
+      "c": 3,
+      "why": "PoE: Teknologi untuk mengirim daya listrik melalui kabel Ethernet."
+    },
+    {
+      "id": "quiz-079",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Teknologi untuk mengirim daya listrik melalui kabel Ethernet.",
+      "a": [
+        "PDU",
+        "USB",
+        "PoE",
+        "UPS"
+      ],
+      "c": 2,
+      "why": "PoE: Teknologi untuk mengirim daya listrik melalui kabel Ethernet."
+    },
+    {
+      "id": "quiz-080",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Teknologi untuk mengirim daya listrik melalui kabel Ethernet.",
+      "a": [
+        "USB",
+        "PoE",
+        "UPS",
+        "PDU"
+      ],
+      "c": 1,
+      "why": "PoE: Teknologi untuk mengirim daya listrik melalui kabel Ethernet."
+    },
+    {
+      "id": "quiz-081",
+      "q": "Apa nama atau istilah untuk Perangkat yang merekam video dari kamera IP melalui jaringan.?",
+      "a": [
+        "NVR",
+        "DVR",
+        "XVR",
+        "VMS"
+      ],
+      "c": 0,
+      "why": "NVR: Perangkat yang merekam video dari kamera IP melalui jaringan."
+    },
+    {
+      "id": "quiz-082",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang merekam video dari kamera IP melalui jaringan.. Istilah teknis apa yang tepat?",
+      "a": [
+        "DVR",
+        "XVR",
+        "VMS",
+        "NVR"
+      ],
+      "c": 3,
+      "why": "NVR: Perangkat yang merekam video dari kamera IP melalui jaringan."
+    },
+    {
+      "id": "quiz-083",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang merekam video dari kamera IP melalui jaringan.?",
+      "a": [
+        "XVR",
+        "VMS",
+        "NVR",
+        "DVR"
+      ],
+      "c": 2,
+      "why": "NVR: Perangkat yang merekam video dari kamera IP melalui jaringan."
+    },
+    {
+      "id": "quiz-084",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang merekam video dari kamera IP melalui jaringan.",
+      "a": [
+        "VMS",
+        "NVR",
+        "DVR",
+        "XVR"
+      ],
+      "c": 1,
+      "why": "NVR: Perangkat yang merekam video dari kamera IP melalui jaringan."
+    },
+    {
+      "id": "quiz-085",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang merekam video dari kamera IP melalui jaringan.",
+      "a": [
+        "NVR",
+        "DVR",
+        "XVR",
+        "VMS"
+      ],
+      "c": 0,
+      "why": "NVR: Perangkat yang merekam video dari kamera IP melalui jaringan."
+    },
+    {
+      "id": "quiz-086",
+      "q": "Apa nama atau istilah untuk Perangkat yang merekam video dari kamera CCTV analog.?",
+      "a": [
+        "NVR",
+        "NAS",
+        "NVR",
+        "DVR"
+      ],
+      "c": 3,
+      "why": "DVR: Perangkat yang merekam video dari kamera CCTV analog."
+    },
+    {
+      "id": "quiz-087",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat yang merekam video dari kamera CCTV analog.. Istilah teknis apa yang tepat?",
+      "a": [
+        "NAS",
+        "NVR",
+        "DVR",
+        "NVR"
+      ],
+      "c": 2,
+      "why": "DVR: Perangkat yang merekam video dari kamera CCTV analog."
+    },
+    {
+      "id": "quiz-088",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat yang merekam video dari kamera CCTV analog.?",
+      "a": [
+        "NVR",
+        "DVR",
+        "NVR",
+        "NAS"
+      ],
+      "c": 1,
+      "why": "DVR: Perangkat yang merekam video dari kamera CCTV analog."
+    },
+    {
+      "id": "quiz-089",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat yang merekam video dari kamera CCTV analog.",
+      "a": [
+        "DVR",
+        "NVR",
+        "NAS",
+        "NVR"
+      ],
+      "c": 0,
+      "why": "DVR: Perangkat yang merekam video dari kamera CCTV analog."
+    },
+    {
+      "id": "quiz-090",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat yang merekam video dari kamera CCTV analog.",
+      "a": [
+        "NVR",
+        "NAS",
+        "NVR",
+        "DVR"
+      ],
+      "c": 3,
+      "why": "DVR: Perangkat yang merekam video dari kamera CCTV analog."
+    },
+    {
+      "id": "quiz-091",
+      "q": "Apa nama atau istilah untuk Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.?",
+      "a": [
+        "DVR",
+        "PoE",
+        "XVR",
+        "NVR"
+      ],
+      "c": 2,
+      "why": "XVR: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog."
+    },
+    {
+      "id": "quiz-092",
+      "q": "Teknisi menemukan kebutuhan berikut: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.. Istilah teknis apa yang tepat?",
+      "a": [
+        "PoE",
+        "XVR",
+        "NVR",
+        "DVR"
+      ],
+      "c": 1,
+      "why": "XVR: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog."
+    },
+    {
+      "id": "quiz-093",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.?",
+      "a": [
+        "XVR",
+        "NVR",
+        "DVR",
+        "PoE"
+      ],
+      "c": 0,
+      "why": "XVR: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog."
+    },
+    {
+      "id": "quiz-094",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.",
+      "a": [
+        "NVR",
+        "DVR",
+        "PoE",
+        "XVR"
+      ],
+      "c": 3,
+      "why": "XVR: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog."
+    },
+    {
+      "id": "quiz-095",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog.",
+      "a": [
+        "DVR",
+        "PoE",
+        "XVR",
+        "NVR"
+      ],
+      "c": 2,
+      "why": "XVR: Perekam CCTV yang mendukung beberapa jenis teknologi kamera analog."
+    },
+    {
+      "id": "quiz-096",
+      "q": "Apa nama atau istilah untuk Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.?",
+      "a": [
+        "PoE",
+        "PTZ",
+        "IR",
+        "WDR"
+      ],
+      "c": 1,
+      "why": "PTZ: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom."
+    },
+    {
+      "id": "quiz-097",
+      "q": "Teknisi menemukan kebutuhan berikut: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.. Istilah teknis apa yang tepat?",
+      "a": [
+        "PTZ",
+        "IR",
+        "WDR",
+        "PoE"
+      ],
+      "c": 0,
+      "why": "PTZ: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom."
+    },
+    {
+      "id": "quiz-098",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.?",
+      "a": [
+        "IR",
+        "WDR",
+        "PoE",
+        "PTZ"
+      ],
+      "c": 3,
+      "why": "PTZ: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom."
+    },
+    {
+      "id": "quiz-099",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.",
+      "a": [
+        "WDR",
+        "PoE",
+        "PTZ",
+        "IR"
+      ],
+      "c": 2,
+      "why": "PTZ: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom."
+    },
+    {
+      "id": "quiz-100",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom.",
+      "a": [
+        "PoE",
+        "PTZ",
+        "IR",
+        "WDR"
+      ],
+      "c": 1,
+      "why": "PTZ: Jenis kamera yang mendukung gerakan pan, tilt, dan zoom."
+    },
+    {
+      "id": "quiz-101",
+      "q": "Apa nama atau istilah untuk Singkatan umum untuk kamera IP atau Internet Protocol Camera.?",
+      "a": [
+        "IPC",
+        "DVR",
+        "NVR",
+        "PTZ"
+      ],
+      "c": 0,
+      "why": "IPC: Singkatan umum untuk kamera IP atau Internet Protocol Camera."
+    },
+    {
+      "id": "quiz-102",
+      "q": "Teknisi menemukan kebutuhan berikut: Singkatan umum untuk kamera IP atau Internet Protocol Camera.. Istilah teknis apa yang tepat?",
+      "a": [
+        "DVR",
+        "NVR",
+        "PTZ",
+        "IPC"
+      ],
+      "c": 3,
+      "why": "IPC: Singkatan umum untuk kamera IP atau Internet Protocol Camera."
+    },
+    {
+      "id": "quiz-103",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Singkatan umum untuk kamera IP atau Internet Protocol Camera.?",
+      "a": [
+        "NVR",
+        "PTZ",
+        "IPC",
+        "DVR"
+      ],
+      "c": 2,
+      "why": "IPC: Singkatan umum untuk kamera IP atau Internet Protocol Camera."
+    },
+    {
+      "id": "quiz-104",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Singkatan umum untuk kamera IP atau Internet Protocol Camera.",
+      "a": [
+        "PTZ",
+        "IPC",
+        "DVR",
+        "NVR"
+      ],
+      "c": 1,
+      "why": "IPC: Singkatan umum untuk kamera IP atau Internet Protocol Camera."
+    },
+    {
+      "id": "quiz-105",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Singkatan umum untuk kamera IP atau Internet Protocol Camera.",
+      "a": [
+        "IPC",
+        "DVR",
+        "NVR",
+        "PTZ"
+      ],
+      "c": 0,
+      "why": "IPC: Singkatan umum untuk kamera IP atau Internet Protocol Camera."
+    },
+    {
+      "id": "quiz-106",
+      "q": "Apa nama atau istilah untuk Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.?",
+      "a": [
+        "WDR",
+        "HDR",
+        "PTZ",
+        "IR"
+      ],
+      "c": 3,
+      "why": "IR: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap."
+    },
+    {
+      "id": "quiz-107",
+      "q": "Teknisi menemukan kebutuhan berikut: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.. Istilah teknis apa yang tepat?",
+      "a": [
+        "HDR",
+        "PTZ",
+        "IR",
+        "WDR"
+      ],
+      "c": 2,
+      "why": "IR: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap."
+    },
+    {
+      "id": "quiz-108",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.?",
+      "a": [
+        "PTZ",
+        "IR",
+        "WDR",
+        "HDR"
+      ],
+      "c": 1,
+      "why": "IR: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap."
+    },
+    {
+      "id": "quiz-109",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.",
+      "a": [
+        "IR",
+        "WDR",
+        "HDR",
+        "PTZ"
+      ],
+      "c": 0,
+      "why": "IR: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap."
+    },
+    {
+      "id": "quiz-110",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap.",
+      "a": [
+        "WDR",
+        "HDR",
+        "PTZ",
+        "IR"
+      ],
+      "c": 3,
+      "why": "IR: Teknologi inframerah yang membantu kamera melihat dalam kondisi gelap."
+    },
+    {
+      "id": "quiz-111",
+      "q": "Apa nama atau istilah untuk Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.?",
+      "a": [
+        "DNR",
+        "FPS",
+        "WDR",
+        "IR"
+      ],
+      "c": 2,
+      "why": "WDR: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem."
+    },
+    {
+      "id": "quiz-112",
+      "q": "Teknisi menemukan kebutuhan berikut: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.. Istilah teknis apa yang tepat?",
+      "a": [
+        "FPS",
+        "WDR",
+        "IR",
+        "DNR"
+      ],
+      "c": 1,
+      "why": "WDR: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem."
+    },
+    {
+      "id": "quiz-113",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.?",
+      "a": [
+        "WDR",
+        "IR",
+        "DNR",
+        "FPS"
+      ],
+      "c": 0,
+      "why": "WDR: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem."
+    },
+    {
+      "id": "quiz-114",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.",
+      "a": [
+        "IR",
+        "DNR",
+        "FPS",
+        "WDR"
+      ],
+      "c": 3,
+      "why": "WDR: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem."
+    },
+    {
+      "id": "quiz-115",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem.",
+      "a": [
+        "DNR",
+        "FPS",
+        "WDR",
+        "IR"
+      ],
+      "c": 2,
+      "why": "WDR: Fitur kamera untuk menangani area gambar dengan perbedaan cahaya ekstrem."
+    },
+    {
+      "id": "quiz-116",
+      "q": "Apa nama atau istilah untuk Satuan jumlah frame video yang ditampilkan setiap detik.?",
+      "a": [
+        "DPI",
+        "FPS",
+        "Mbps",
+        "GB"
+      ],
+      "c": 1,
+      "why": "FPS: Satuan jumlah frame video yang ditampilkan setiap detik."
+    },
+    {
+      "id": "quiz-117",
+      "q": "Teknisi menemukan kebutuhan berikut: Satuan jumlah frame video yang ditampilkan setiap detik.. Istilah teknis apa yang tepat?",
+      "a": [
+        "FPS",
+        "Mbps",
+        "GB",
+        "DPI"
+      ],
+      "c": 0,
+      "why": "FPS: Satuan jumlah frame video yang ditampilkan setiap detik."
+    },
+    {
+      "id": "quiz-118",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Satuan jumlah frame video yang ditampilkan setiap detik.?",
+      "a": [
+        "Mbps",
+        "GB",
+        "DPI",
+        "FPS"
+      ],
+      "c": 3,
+      "why": "FPS: Satuan jumlah frame video yang ditampilkan setiap detik."
+    },
+    {
+      "id": "quiz-119",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Satuan jumlah frame video yang ditampilkan setiap detik.",
+      "a": [
+        "GB",
+        "DPI",
+        "FPS",
+        "Mbps"
+      ],
+      "c": 2,
+      "why": "FPS: Satuan jumlah frame video yang ditampilkan setiap detik."
+    },
+    {
+      "id": "quiz-120",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Satuan jumlah frame video yang ditampilkan setiap detik.",
+      "a": [
+        "DPI",
+        "FPS",
+        "Mbps",
+        "GB"
+      ],
+      "c": 1,
+      "why": "FPS: Satuan jumlah frame video yang ditampilkan setiap detik."
+    },
+    {
+      "id": "quiz-121",
+      "q": "Apa nama atau istilah untuk Metode untuk mengompresi dan mendekompresi data video atau audio.?",
+      "a": [
+        "Codec",
+        "container",
+        "bitrate",
+        "protocol"
+      ],
+      "c": 0,
+      "why": "Codec: Metode untuk mengompresi dan mendekompresi data video atau audio."
+    },
+    {
+      "id": "quiz-122",
+      "q": "Teknisi menemukan kebutuhan berikut: Metode untuk mengompresi dan mendekompresi data video atau audio.. Istilah teknis apa yang tepat?",
+      "a": [
+        "container",
+        "bitrate",
+        "protocol",
+        "Codec"
+      ],
+      "c": 3,
+      "why": "Codec: Metode untuk mengompresi dan mendekompresi data video atau audio."
+    },
+    {
+      "id": "quiz-123",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Metode untuk mengompresi dan mendekompresi data video atau audio.?",
+      "a": [
+        "bitrate",
+        "protocol",
+        "Codec",
+        "container"
+      ],
+      "c": 2,
+      "why": "Codec: Metode untuk mengompresi dan mendekompresi data video atau audio."
+    },
+    {
+      "id": "quiz-124",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Metode untuk mengompresi dan mendekompresi data video atau audio.",
+      "a": [
+        "protocol",
+        "Codec",
+        "container",
+        "bitrate"
+      ],
+      "c": 1,
+      "why": "Codec: Metode untuk mengompresi dan mendekompresi data video atau audio."
+    },
+    {
+      "id": "quiz-125",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Metode untuk mengompresi dan mendekompresi data video atau audio.",
+      "a": [
+        "Codec",
+        "container",
+        "bitrate",
+        "protocol"
+      ],
+      "c": 0,
+      "why": "Codec: Metode untuk mengompresi dan mendekompresi data video atau audio."
+    },
+    {
+      "id": "quiz-126",
+      "q": "Apa nama atau istilah untuk Standar kompresi video yang juga dikenal sebagai AVC.?",
+      "a": [
+        "H.265",
+        "MJPEG",
+        "MPEG-2",
+        "H.264"
+      ],
+      "c": 3,
+      "why": "H.264: Standar kompresi video yang juga dikenal sebagai AVC."
+    },
+    {
+      "id": "quiz-127",
+      "q": "Teknisi menemukan kebutuhan berikut: Standar kompresi video yang juga dikenal sebagai AVC.. Istilah teknis apa yang tepat?",
+      "a": [
+        "MJPEG",
+        "MPEG-2",
+        "H.264",
+        "H.265"
+      ],
+      "c": 2,
+      "why": "H.264: Standar kompresi video yang juga dikenal sebagai AVC."
+    },
+    {
+      "id": "quiz-128",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Standar kompresi video yang juga dikenal sebagai AVC.?",
+      "a": [
+        "MPEG-2",
+        "H.264",
+        "H.265",
+        "MJPEG"
+      ],
+      "c": 1,
+      "why": "H.264: Standar kompresi video yang juga dikenal sebagai AVC."
+    },
+    {
+      "id": "quiz-129",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Standar kompresi video yang juga dikenal sebagai AVC.",
+      "a": [
+        "H.264",
+        "H.265",
+        "MJPEG",
+        "MPEG-2"
+      ],
+      "c": 0,
+      "why": "H.264: Standar kompresi video yang juga dikenal sebagai AVC."
+    },
+    {
+      "id": "quiz-130",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Standar kompresi video yang juga dikenal sebagai AVC.",
+      "a": [
+        "H.265",
+        "MJPEG",
+        "MPEG-2",
+        "H.264"
+      ],
+      "c": 3,
+      "why": "H.264: Standar kompresi video yang juga dikenal sebagai AVC."
+    },
+    {
+      "id": "quiz-131",
+      "q": "Apa nama atau istilah untuk Standar kompresi video yang dikenal sebagai HEVC.?",
+      "a": [
+        "AV1",
+        "MJPEG",
+        "H.265",
+        "H.264"
+      ],
+      "c": 2,
+      "why": "H.265: Standar kompresi video yang dikenal sebagai HEVC."
+    },
+    {
+      "id": "quiz-132",
+      "q": "Teknisi menemukan kebutuhan berikut: Standar kompresi video yang dikenal sebagai HEVC.. Istilah teknis apa yang tepat?",
+      "a": [
+        "MJPEG",
+        "H.265",
+        "H.264",
+        "AV1"
+      ],
+      "c": 1,
+      "why": "H.265: Standar kompresi video yang dikenal sebagai HEVC."
+    },
+    {
+      "id": "quiz-133",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Standar kompresi video yang dikenal sebagai HEVC.?",
+      "a": [
+        "H.265",
+        "H.264",
+        "AV1",
+        "MJPEG"
+      ],
+      "c": 0,
+      "why": "H.265: Standar kompresi video yang dikenal sebagai HEVC."
+    },
+    {
+      "id": "quiz-134",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Standar kompresi video yang dikenal sebagai HEVC.",
+      "a": [
+        "H.264",
+        "AV1",
+        "MJPEG",
+        "H.265"
+      ],
+      "c": 3,
+      "why": "H.265: Standar kompresi video yang dikenal sebagai HEVC."
+    },
+    {
+      "id": "quiz-135",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Standar kompresi video yang dikenal sebagai HEVC.",
+      "a": [
+        "AV1",
+        "MJPEG",
+        "H.265",
+        "H.264"
+      ],
+      "c": 2,
+      "why": "H.265: Standar kompresi video yang dikenal sebagai HEVC."
+    },
+    {
+      "id": "quiz-136",
+      "q": "Apa nama atau istilah untuk Jumlah data yang diproses atau dikirim setiap satuan waktu.?",
+      "a": [
+        "latensi",
+        "Bitrate",
+        "framerate",
+        "resolusi"
+      ],
+      "c": 1,
+      "why": "Bitrate: Jumlah data yang diproses atau dikirim setiap satuan waktu."
+    },
+    {
+      "id": "quiz-137",
+      "q": "Teknisi menemukan kebutuhan berikut: Jumlah data yang diproses atau dikirim setiap satuan waktu.. Istilah teknis apa yang tepat?",
+      "a": [
+        "Bitrate",
+        "framerate",
+        "resolusi",
+        "latensi"
+      ],
+      "c": 0,
+      "why": "Bitrate: Jumlah data yang diproses atau dikirim setiap satuan waktu."
+    },
+    {
+      "id": "quiz-138",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jumlah data yang diproses atau dikirim setiap satuan waktu.?",
+      "a": [
+        "framerate",
+        "resolusi",
+        "latensi",
+        "Bitrate"
+      ],
+      "c": 3,
+      "why": "Bitrate: Jumlah data yang diproses atau dikirim setiap satuan waktu."
+    },
+    {
+      "id": "quiz-139",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jumlah data yang diproses atau dikirim setiap satuan waktu.",
+      "a": [
+        "resolusi",
+        "latensi",
+        "Bitrate",
+        "framerate"
+      ],
+      "c": 2,
+      "why": "Bitrate: Jumlah data yang diproses atau dikirim setiap satuan waktu."
+    },
+    {
+      "id": "quiz-140",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jumlah data yang diproses atau dikirim setiap satuan waktu.",
+      "a": [
+        "latensi",
+        "Bitrate",
+        "framerate",
+        "resolusi"
+      ],
+      "c": 1,
+      "why": "Bitrate: Jumlah data yang diproses atau dikirim setiap satuan waktu."
+    },
+    {
+      "id": "quiz-141",
+      "q": "Apa nama atau istilah untuk Ukuran detail gambar yang dinyatakan dalam jumlah piksel.?",
+      "a": [
+        "Resolution",
+        "bitrate",
+        "framerate",
+        "aperture"
+      ],
+      "c": 0,
+      "why": "Resolution: Ukuran detail gambar yang dinyatakan dalam jumlah piksel."
+    },
+    {
+      "id": "quiz-142",
+      "q": "Teknisi menemukan kebutuhan berikut: Ukuran detail gambar yang dinyatakan dalam jumlah piksel.. Istilah teknis apa yang tepat?",
+      "a": [
+        "bitrate",
+        "framerate",
+        "aperture",
+        "Resolution"
+      ],
+      "c": 3,
+      "why": "Resolution: Ukuran detail gambar yang dinyatakan dalam jumlah piksel."
+    },
+    {
+      "id": "quiz-143",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Ukuran detail gambar yang dinyatakan dalam jumlah piksel.?",
+      "a": [
+        "framerate",
+        "aperture",
+        "Resolution",
+        "bitrate"
+      ],
+      "c": 2,
+      "why": "Resolution: Ukuran detail gambar yang dinyatakan dalam jumlah piksel."
+    },
+    {
+      "id": "quiz-144",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Ukuran detail gambar yang dinyatakan dalam jumlah piksel.",
+      "a": [
+        "aperture",
+        "Resolution",
+        "bitrate",
+        "framerate"
+      ],
+      "c": 1,
+      "why": "Resolution: Ukuran detail gambar yang dinyatakan dalam jumlah piksel."
+    },
+    {
+      "id": "quiz-145",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Ukuran detail gambar yang dinyatakan dalam jumlah piksel.",
+      "a": [
+        "Resolution",
+        "bitrate",
+        "framerate",
+        "aperture"
+      ],
+      "c": 0,
+      "why": "Resolution: Ukuran detail gambar yang dinyatakan dalam jumlah piksel."
+    },
+    {
+      "id": "quiz-146",
+      "q": "Apa nama atau istilah untuk Media penyimpanan data yang menggunakan piringan magnetik berputar.?",
+      "a": [
+        "SSD",
+        "RAM",
+        "ROM",
+        "HDD"
+      ],
+      "c": 3,
+      "why": "HDD: Media penyimpanan data yang menggunakan piringan magnetik berputar."
+    },
+    {
+      "id": "quiz-147",
+      "q": "Teknisi menemukan kebutuhan berikut: Media penyimpanan data yang menggunakan piringan magnetik berputar.. Istilah teknis apa yang tepat?",
+      "a": [
+        "RAM",
+        "ROM",
+        "HDD",
+        "SSD"
+      ],
+      "c": 2,
+      "why": "HDD: Media penyimpanan data yang menggunakan piringan magnetik berputar."
+    },
+    {
+      "id": "quiz-148",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Media penyimpanan data yang menggunakan piringan magnetik berputar.?",
+      "a": [
+        "ROM",
+        "HDD",
+        "SSD",
+        "RAM"
+      ],
+      "c": 1,
+      "why": "HDD: Media penyimpanan data yang menggunakan piringan magnetik berputar."
+    },
+    {
+      "id": "quiz-149",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Media penyimpanan data yang menggunakan piringan magnetik berputar.",
+      "a": [
+        "HDD",
+        "SSD",
+        "RAM",
+        "ROM"
+      ],
+      "c": 0,
+      "why": "HDD: Media penyimpanan data yang menggunakan piringan magnetik berputar."
+    },
+    {
+      "id": "quiz-150",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Media penyimpanan data yang menggunakan piringan magnetik berputar.",
+      "a": [
+        "SSD",
+        "RAM",
+        "ROM",
+        "HDD"
+      ],
+      "c": 3,
+      "why": "HDD: Media penyimpanan data yang menggunakan piringan magnetik berputar."
+    },
+    {
+      "id": "quiz-151",
+      "q": "Apa nama atau istilah untuk Media penyimpanan berbasis memori flash tanpa komponen bergerak.?",
+      "a": [
+        "RAM",
+        "DVD",
+        "SSD",
+        "HDD"
+      ],
+      "c": 2,
+      "why": "SSD: Media penyimpanan berbasis memori flash tanpa komponen bergerak."
+    },
+    {
+      "id": "quiz-152",
+      "q": "Teknisi menemukan kebutuhan berikut: Media penyimpanan berbasis memori flash tanpa komponen bergerak.. Istilah teknis apa yang tepat?",
+      "a": [
+        "DVD",
+        "SSD",
+        "HDD",
+        "RAM"
+      ],
+      "c": 1,
+      "why": "SSD: Media penyimpanan berbasis memori flash tanpa komponen bergerak."
+    },
+    {
+      "id": "quiz-153",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Media penyimpanan berbasis memori flash tanpa komponen bergerak.?",
+      "a": [
+        "SSD",
+        "HDD",
+        "RAM",
+        "DVD"
+      ],
+      "c": 0,
+      "why": "SSD: Media penyimpanan berbasis memori flash tanpa komponen bergerak."
+    },
+    {
+      "id": "quiz-154",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Media penyimpanan berbasis memori flash tanpa komponen bergerak.",
+      "a": [
+        "HDD",
+        "RAM",
+        "DVD",
+        "SSD"
+      ],
+      "c": 3,
+      "why": "SSD: Media penyimpanan berbasis memori flash tanpa komponen bergerak."
+    },
+    {
+      "id": "quiz-155",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Media penyimpanan berbasis memori flash tanpa komponen bergerak.",
+      "a": [
+        "RAM",
+        "DVD",
+        "SSD",
+        "HDD"
+      ],
+      "c": 2,
+      "why": "SSD: Media penyimpanan berbasis memori flash tanpa komponen bergerak."
+    },
+    {
+      "id": "quiz-156",
+      "q": "Apa nama atau istilah untuk Memori sementara untuk data dan instruksi yang sedang digunakan.?",
+      "a": [
+        "cache",
+        "RAM",
+        "ROM",
+        "SSD"
+      ],
+      "c": 1,
+      "why": "RAM: Memori sementara untuk data dan instruksi yang sedang digunakan."
+    },
+    {
+      "id": "quiz-157",
+      "q": "Teknisi menemukan kebutuhan berikut: Memori sementara untuk data dan instruksi yang sedang digunakan.. Istilah teknis apa yang tepat?",
+      "a": [
+        "RAM",
+        "ROM",
+        "SSD",
+        "cache"
+      ],
+      "c": 0,
+      "why": "RAM: Memori sementara untuk data dan instruksi yang sedang digunakan."
+    },
+    {
+      "id": "quiz-158",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Memori sementara untuk data dan instruksi yang sedang digunakan.?",
+      "a": [
+        "ROM",
+        "SSD",
+        "cache",
+        "RAM"
+      ],
+      "c": 3,
+      "why": "RAM: Memori sementara untuk data dan instruksi yang sedang digunakan."
+    },
+    {
+      "id": "quiz-159",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Memori sementara untuk data dan instruksi yang sedang digunakan.",
+      "a": [
+        "SSD",
+        "cache",
+        "RAM",
+        "ROM"
+      ],
+      "c": 2,
+      "why": "RAM: Memori sementara untuk data dan instruksi yang sedang digunakan."
+    },
+    {
+      "id": "quiz-160",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Memori sementara untuk data dan instruksi yang sedang digunakan.",
+      "a": [
+        "cache",
+        "RAM",
+        "ROM",
+        "SSD"
+      ],
+      "c": 1,
+      "why": "RAM: Memori sementara untuk data dan instruksi yang sedang digunakan."
+    },
+    {
+      "id": "quiz-161",
+      "q": "Apa nama atau istilah untuk Komponen utama yang mengeksekusi instruksi program komputer.?",
+      "a": [
+        "CPU",
+        "GPU",
+        "RAM",
+        "PSU"
+      ],
+      "c": 0,
+      "why": "CPU: Komponen utama yang mengeksekusi instruksi program komputer."
+    },
+    {
+      "id": "quiz-162",
+      "q": "Teknisi menemukan kebutuhan berikut: Komponen utama yang mengeksekusi instruksi program komputer.. Istilah teknis apa yang tepat?",
+      "a": [
+        "GPU",
+        "RAM",
+        "PSU",
+        "CPU"
+      ],
+      "c": 3,
+      "why": "CPU: Komponen utama yang mengeksekusi instruksi program komputer."
+    },
+    {
+      "id": "quiz-163",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Komponen utama yang mengeksekusi instruksi program komputer.?",
+      "a": [
+        "RAM",
+        "PSU",
+        "CPU",
+        "GPU"
+      ],
+      "c": 2,
+      "why": "CPU: Komponen utama yang mengeksekusi instruksi program komputer."
+    },
+    {
+      "id": "quiz-164",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Komponen utama yang mengeksekusi instruksi program komputer.",
+      "a": [
+        "PSU",
+        "CPU",
+        "GPU",
+        "RAM"
+      ],
+      "c": 1,
+      "why": "CPU: Komponen utama yang mengeksekusi instruksi program komputer."
+    },
+    {
+      "id": "quiz-165",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Komponen utama yang mengeksekusi instruksi program komputer.",
+      "a": [
+        "CPU",
+        "GPU",
+        "RAM",
+        "PSU"
+      ],
+      "c": 0,
+      "why": "CPU: Komponen utama yang mengeksekusi instruksi program komputer."
+    },
+    {
+      "id": "quiz-166",
+      "q": "Apa nama atau istilah untuk Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.?",
+      "a": [
+        "CPU",
+        "NPU",
+        "RAM",
+        "GPU"
+      ],
+      "c": 3,
+      "why": "GPU: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel."
+    },
+    {
+      "id": "quiz-167",
+      "q": "Teknisi menemukan kebutuhan berikut: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.. Istilah teknis apa yang tepat?",
+      "a": [
+        "NPU",
+        "RAM",
+        "GPU",
+        "CPU"
+      ],
+      "c": 2,
+      "why": "GPU: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel."
+    },
+    {
+      "id": "quiz-168",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.?",
+      "a": [
+        "RAM",
+        "GPU",
+        "CPU",
+        "NPU"
+      ],
+      "c": 1,
+      "why": "GPU: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel."
+    },
+    {
+      "id": "quiz-169",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.",
+      "a": [
+        "GPU",
+        "CPU",
+        "NPU",
+        "RAM"
+      ],
+      "c": 0,
+      "why": "GPU: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel."
+    },
+    {
+      "id": "quiz-170",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel.",
+      "a": [
+        "CPU",
+        "NPU",
+        "RAM",
+        "GPU"
+      ],
+      "c": 3,
+      "why": "GPU: Prosesor yang dirancang untuk pemrosesan grafis dan komputasi paralel."
+    },
+    {
+      "id": "quiz-171",
+      "q": "Apa nama atau istilah untuk Papan sirkuit utama yang menghubungkan komponen komputer.?",
+      "a": [
+        "PSU",
+        "chassis",
+        "Motherboard",
+        "backplane"
+      ],
+      "c": 2,
+      "why": "Motherboard: Papan sirkuit utama yang menghubungkan komponen komputer."
+    },
+    {
+      "id": "quiz-172",
+      "q": "Teknisi menemukan kebutuhan berikut: Papan sirkuit utama yang menghubungkan komponen komputer.. Istilah teknis apa yang tepat?",
+      "a": [
+        "chassis",
+        "Motherboard",
+        "backplane",
+        "PSU"
+      ],
+      "c": 1,
+      "why": "Motherboard: Papan sirkuit utama yang menghubungkan komponen komputer."
+    },
+    {
+      "id": "quiz-173",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Papan sirkuit utama yang menghubungkan komponen komputer.?",
+      "a": [
+        "Motherboard",
+        "backplane",
+        "PSU",
+        "chassis"
+      ],
+      "c": 0,
+      "why": "Motherboard: Papan sirkuit utama yang menghubungkan komponen komputer."
+    },
+    {
+      "id": "quiz-174",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Papan sirkuit utama yang menghubungkan komponen komputer.",
+      "a": [
+        "backplane",
+        "PSU",
+        "chassis",
+        "Motherboard"
+      ],
+      "c": 3,
+      "why": "Motherboard: Papan sirkuit utama yang menghubungkan komponen komputer."
+    },
+    {
+      "id": "quiz-175",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Papan sirkuit utama yang menghubungkan komponen komputer.",
+      "a": [
+        "PSU",
+        "chassis",
+        "Motherboard",
+        "backplane"
+      ],
+      "c": 2,
+      "why": "Motherboard: Papan sirkuit utama yang menghubungkan komponen komputer."
+    },
+    {
+      "id": "quiz-176",
+      "q": "Apa nama atau istilah untuk Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.?",
+      "a": [
+        "inverter",
+        "PSU",
+        "UPS",
+        "stabilizer"
+      ],
+      "c": 1,
+      "why": "PSU: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer."
+    },
+    {
+      "id": "quiz-177",
+      "q": "Teknisi menemukan kebutuhan berikut: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.. Istilah teknis apa yang tepat?",
+      "a": [
+        "PSU",
+        "UPS",
+        "stabilizer",
+        "inverter"
+      ],
+      "c": 0,
+      "why": "PSU: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer."
+    },
+    {
+      "id": "quiz-178",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.?",
+      "a": [
+        "UPS",
+        "stabilizer",
+        "inverter",
+        "PSU"
+      ],
+      "c": 3,
+      "why": "PSU: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer."
+    },
+    {
+      "id": "quiz-179",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.",
+      "a": [
+        "stabilizer",
+        "inverter",
+        "PSU",
+        "UPS"
+      ],
+      "c": 2,
+      "why": "PSU: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer."
+    },
+    {
+      "id": "quiz-180",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer.",
+      "a": [
+        "inverter",
+        "PSU",
+        "UPS",
+        "stabilizer"
+      ],
+      "c": 1,
+      "why": "PSU: Komponen yang mengubah listrik AC menjadi tegangan DC untuk komputer."
+    },
+    {
+      "id": "quiz-181",
+      "q": "Apa nama atau istilah untuk Perangkat penyedia daya cadangan sementara saat listrik utama padam.?",
+      "a": [
+        "UPS",
+        "PSU",
+        "PDU",
+        "AVR"
+      ],
+      "c": 0,
+      "why": "UPS: Perangkat penyedia daya cadangan sementara saat listrik utama padam."
+    },
+    {
+      "id": "quiz-182",
+      "q": "Teknisi menemukan kebutuhan berikut: Perangkat penyedia daya cadangan sementara saat listrik utama padam.. Istilah teknis apa yang tepat?",
+      "a": [
+        "PSU",
+        "PDU",
+        "AVR",
+        "UPS"
+      ],
+      "c": 3,
+      "why": "UPS: Perangkat penyedia daya cadangan sementara saat listrik utama padam."
+    },
+    {
+      "id": "quiz-183",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perangkat penyedia daya cadangan sementara saat listrik utama padam.?",
+      "a": [
+        "PDU",
+        "AVR",
+        "UPS",
+        "PSU"
+      ],
+      "c": 2,
+      "why": "UPS: Perangkat penyedia daya cadangan sementara saat listrik utama padam."
+    },
+    {
+      "id": "quiz-184",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perangkat penyedia daya cadangan sementara saat listrik utama padam.",
+      "a": [
+        "AVR",
+        "UPS",
+        "PSU",
+        "PDU"
+      ],
+      "c": 1,
+      "why": "UPS: Perangkat penyedia daya cadangan sementara saat listrik utama padam."
+    },
+    {
+      "id": "quiz-185",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perangkat penyedia daya cadangan sementara saat listrik utama padam.",
+      "a": [
+        "UPS",
+        "PSU",
+        "PDU",
+        "AVR"
+      ],
+      "c": 0,
+      "why": "UPS: Perangkat penyedia daya cadangan sementara saat listrik utama padam."
+    },
+    {
+      "id": "quiz-186",
+      "q": "Apa nama atau istilah untuk Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.?",
+      "a": [
+        "driver",
+        "kernel",
+        "bootloader",
+        "BIOS"
+      ],
+      "c": 3,
+      "why": "BIOS: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai."
+    },
+    {
+      "id": "quiz-187",
+      "q": "Teknisi menemukan kebutuhan berikut: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.. Istilah teknis apa yang tepat?",
+      "a": [
+        "kernel",
+        "bootloader",
+        "BIOS",
+        "driver"
+      ],
+      "c": 2,
+      "why": "BIOS: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai."
+    },
+    {
+      "id": "quiz-188",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.?",
+      "a": [
+        "bootloader",
+        "BIOS",
+        "driver",
+        "kernel"
+      ],
+      "c": 1,
+      "why": "BIOS: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai."
+    },
+    {
+      "id": "quiz-189",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.",
+      "a": [
+        "BIOS",
+        "driver",
+        "kernel",
+        "bootloader"
+      ],
+      "c": 0,
+      "why": "BIOS: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai."
+    },
+    {
+      "id": "quiz-190",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai.",
+      "a": [
+        "driver",
+        "kernel",
+        "bootloader",
+        "BIOS"
+      ],
+      "c": 3,
+      "why": "BIOS: Firmware dasar yang menginisialisasi perangkat keras saat komputer mulai."
+    },
+    {
+      "id": "quiz-191",
+      "q": "Apa nama atau istilah untuk Antarmuka firmware modern yang menggantikan BIOS tradisional.?",
+      "a": [
+        "POST",
+        "CMOS",
+        "UEFI",
+        "BIOS"
+      ],
+      "c": 2,
+      "why": "UEFI: Antarmuka firmware modern yang menggantikan BIOS tradisional."
+    },
+    {
+      "id": "quiz-192",
+      "q": "Teknisi menemukan kebutuhan berikut: Antarmuka firmware modern yang menggantikan BIOS tradisional.. Istilah teknis apa yang tepat?",
+      "a": [
+        "CMOS",
+        "UEFI",
+        "BIOS",
+        "POST"
+      ],
+      "c": 1,
+      "why": "UEFI: Antarmuka firmware modern yang menggantikan BIOS tradisional."
+    },
+    {
+      "id": "quiz-193",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Antarmuka firmware modern yang menggantikan BIOS tradisional.?",
+      "a": [
+        "UEFI",
+        "BIOS",
+        "POST",
+        "CMOS"
+      ],
+      "c": 0,
+      "why": "UEFI: Antarmuka firmware modern yang menggantikan BIOS tradisional."
+    },
+    {
+      "id": "quiz-194",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Antarmuka firmware modern yang menggantikan BIOS tradisional.",
+      "a": [
+        "BIOS",
+        "POST",
+        "CMOS",
+        "UEFI"
+      ],
+      "c": 3,
+      "why": "UEFI: Antarmuka firmware modern yang menggantikan BIOS tradisional."
+    },
+    {
+      "id": "quiz-195",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Antarmuka firmware modern yang menggantikan BIOS tradisional.",
+      "a": [
+        "POST",
+        "CMOS",
+        "UEFI",
+        "BIOS"
+      ],
+      "c": 2,
+      "why": "UEFI: Antarmuka firmware modern yang menggantikan BIOS tradisional."
+    },
+    {
+      "id": "quiz-196",
+      "q": "Apa nama atau istilah untuk Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.?",
+      "a": [
+        "format",
+        "POST",
+        "boot",
+        "shutdown"
+      ],
+      "c": 1,
+      "why": "POST: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan."
+    },
+    {
+      "id": "quiz-197",
+      "q": "Teknisi menemukan kebutuhan berikut: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.. Istilah teknis apa yang tepat?",
+      "a": [
+        "POST",
+        "boot",
+        "shutdown",
+        "format"
+      ],
+      "c": 0,
+      "why": "POST: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan."
+    },
+    {
+      "id": "quiz-198",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.?",
+      "a": [
+        "boot",
+        "shutdown",
+        "format",
+        "POST"
+      ],
+      "c": 3,
+      "why": "POST: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan."
+    },
+    {
+      "id": "quiz-199",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.",
+      "a": [
+        "shutdown",
+        "format",
+        "POST",
+        "boot"
+      ],
+      "c": 2,
+      "why": "POST: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan."
+    },
+    {
+      "id": "quiz-200",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan.",
+      "a": [
+        "format",
+        "POST",
+        "boot",
+        "shutdown"
+      ],
+      "c": 1,
+      "why": "POST: Proses pemeriksaan awal perangkat keras saat komputer dinyalakan."
+    },
+    {
+      "id": "quiz-201",
+      "q": "Apa nama atau istilah untuk Bahan penghantar panas antara prosesor dan heatsink.?",
+      "a": [
+        "Thermal Paste",
+        "flux",
+        "silicone oil",
+        "thermal pad"
+      ],
+      "c": 0,
+      "why": "Thermal Paste: Bahan penghantar panas antara prosesor dan heatsink."
+    },
+    {
+      "id": "quiz-202",
+      "q": "Teknisi menemukan kebutuhan berikut: Bahan penghantar panas antara prosesor dan heatsink.. Istilah teknis apa yang tepat?",
+      "a": [
+        "flux",
+        "silicone oil",
+        "thermal pad",
+        "Thermal Paste"
+      ],
+      "c": 3,
+      "why": "Thermal Paste: Bahan penghantar panas antara prosesor dan heatsink."
+    },
+    {
+      "id": "quiz-203",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Bahan penghantar panas antara prosesor dan heatsink.?",
+      "a": [
+        "silicone oil",
+        "thermal pad",
+        "Thermal Paste",
+        "flux"
+      ],
+      "c": 2,
+      "why": "Thermal Paste: Bahan penghantar panas antara prosesor dan heatsink."
+    },
+    {
+      "id": "quiz-204",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Bahan penghantar panas antara prosesor dan heatsink.",
+      "a": [
+        "thermal pad",
+        "Thermal Paste",
+        "flux",
+        "silicone oil"
+      ],
+      "c": 1,
+      "why": "Thermal Paste: Bahan penghantar panas antara prosesor dan heatsink."
+    },
+    {
+      "id": "quiz-205",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Bahan penghantar panas antara prosesor dan heatsink.",
+      "a": [
+        "Thermal Paste",
+        "flux",
+        "silicone oil",
+        "thermal pad"
+      ],
+      "c": 0,
+      "why": "Thermal Paste: Bahan penghantar panas antara prosesor dan heatsink."
+    },
+    {
+      "id": "quiz-206",
+      "q": "Apa nama atau istilah untuk Komponen logam yang membuang panas dari perangkat elektronik.?",
+      "a": [
+        "fan",
+        "filter",
+        "bracket",
+        "Heatsink"
+      ],
+      "c": 3,
+      "why": "Heatsink: Komponen logam yang membuang panas dari perangkat elektronik."
+    },
+    {
+      "id": "quiz-207",
+      "q": "Teknisi menemukan kebutuhan berikut: Komponen logam yang membuang panas dari perangkat elektronik.. Istilah teknis apa yang tepat?",
+      "a": [
+        "filter",
+        "bracket",
+        "Heatsink",
+        "fan"
+      ],
+      "c": 2,
+      "why": "Heatsink: Komponen logam yang membuang panas dari perangkat elektronik."
+    },
+    {
+      "id": "quiz-208",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Komponen logam yang membuang panas dari perangkat elektronik.?",
+      "a": [
+        "bracket",
+        "Heatsink",
+        "fan",
+        "filter"
+      ],
+      "c": 1,
+      "why": "Heatsink: Komponen logam yang membuang panas dari perangkat elektronik."
+    },
+    {
+      "id": "quiz-209",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Komponen logam yang membuang panas dari perangkat elektronik.",
+      "a": [
+        "Heatsink",
+        "fan",
+        "filter",
+        "bracket"
+      ],
+      "c": 0,
+      "why": "Heatsink: Komponen logam yang membuang panas dari perangkat elektronik."
+    },
+    {
+      "id": "quiz-210",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Komponen logam yang membuang panas dari perangkat elektronik.",
+      "a": [
+        "fan",
+        "filter",
+        "bracket",
+        "Heatsink"
+      ],
+      "c": 3,
+      "why": "Heatsink: Komponen logam yang membuang panas dari perangkat elektronik."
+    },
+    {
+      "id": "quiz-211",
+      "q": "Apa nama atau istilah untuk Kipas yang membantu sirkulasi udara dan pendinginan perangkat.?",
+      "a": [
+        "thermal pad",
+        "radiator",
+        "Fan",
+        "heatsink"
+      ],
+      "c": 2,
+      "why": "Fan: Kipas yang membantu sirkulasi udara dan pendinginan perangkat."
+    },
+    {
+      "id": "quiz-212",
+      "q": "Teknisi menemukan kebutuhan berikut: Kipas yang membantu sirkulasi udara dan pendinginan perangkat.. Istilah teknis apa yang tepat?",
+      "a": [
+        "radiator",
+        "Fan",
+        "heatsink",
+        "thermal pad"
+      ],
+      "c": 1,
+      "why": "Fan: Kipas yang membantu sirkulasi udara dan pendinginan perangkat."
+    },
+    {
+      "id": "quiz-213",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Kipas yang membantu sirkulasi udara dan pendinginan perangkat.?",
+      "a": [
+        "Fan",
+        "heatsink",
+        "thermal pad",
+        "radiator"
+      ],
+      "c": 0,
+      "why": "Fan: Kipas yang membantu sirkulasi udara dan pendinginan perangkat."
+    },
+    {
+      "id": "quiz-214",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Kipas yang membantu sirkulasi udara dan pendinginan perangkat.",
+      "a": [
+        "heatsink",
+        "thermal pad",
+        "radiator",
+        "Fan"
+      ],
+      "c": 3,
+      "why": "Fan: Kipas yang membantu sirkulasi udara dan pendinginan perangkat."
+    },
+    {
+      "id": "quiz-215",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Kipas yang membantu sirkulasi udara dan pendinginan perangkat.",
+      "a": [
+        "thermal pad",
+        "radiator",
+        "Fan",
+        "heatsink"
+      ],
+      "c": 2,
+      "why": "Fan: Kipas yang membantu sirkulasi udara dan pendinginan perangkat."
+    },
+    {
+      "id": "quiz-216",
+      "q": "Apa nama atau istilah untuk Jenis konektor modular yang umum digunakan pada kabel Ethernet.?",
+      "a": [
+        "HDMI",
+        "RJ45",
+        "RJ11",
+        "BNC"
+      ],
+      "c": 1,
+      "why": "RJ45: Jenis konektor modular yang umum digunakan pada kabel Ethernet."
+    },
+    {
+      "id": "quiz-217",
+      "q": "Teknisi menemukan kebutuhan berikut: Jenis konektor modular yang umum digunakan pada kabel Ethernet.. Istilah teknis apa yang tepat?",
+      "a": [
+        "RJ45",
+        "RJ11",
+        "BNC",
+        "HDMI"
+      ],
+      "c": 0,
+      "why": "RJ45: Jenis konektor modular yang umum digunakan pada kabel Ethernet."
+    },
+    {
+      "id": "quiz-218",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jenis konektor modular yang umum digunakan pada kabel Ethernet.?",
+      "a": [
+        "RJ11",
+        "BNC",
+        "HDMI",
+        "RJ45"
+      ],
+      "c": 3,
+      "why": "RJ45: Jenis konektor modular yang umum digunakan pada kabel Ethernet."
+    },
+    {
+      "id": "quiz-219",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jenis konektor modular yang umum digunakan pada kabel Ethernet.",
+      "a": [
+        "BNC",
+        "HDMI",
+        "RJ45",
+        "RJ11"
+      ],
+      "c": 2,
+      "why": "RJ45: Jenis konektor modular yang umum digunakan pada kabel Ethernet."
+    },
+    {
+      "id": "quiz-220",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jenis konektor modular yang umum digunakan pada kabel Ethernet.",
+      "a": [
+        "HDMI",
+        "RJ45",
+        "RJ11",
+        "BNC"
+      ],
+      "c": 1,
+      "why": "RJ45: Jenis konektor modular yang umum digunakan pada kabel Ethernet."
+    },
+    {
+      "id": "quiz-221",
+      "q": "Apa nama atau istilah untuk Jenis kabel twisted pair tanpa pelindung tambahan.?",
+      "a": [
+        "UTP",
+        "STP",
+        "coaxial",
+        "fiber"
+      ],
+      "c": 0,
+      "why": "UTP: Jenis kabel twisted pair tanpa pelindung tambahan."
+    },
+    {
+      "id": "quiz-222",
+      "q": "Teknisi menemukan kebutuhan berikut: Jenis kabel twisted pair tanpa pelindung tambahan.. Istilah teknis apa yang tepat?",
+      "a": [
+        "STP",
+        "coaxial",
+        "fiber",
+        "UTP"
+      ],
+      "c": 3,
+      "why": "UTP: Jenis kabel twisted pair tanpa pelindung tambahan."
+    },
+    {
+      "id": "quiz-223",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jenis kabel twisted pair tanpa pelindung tambahan.?",
+      "a": [
+        "coaxial",
+        "fiber",
+        "UTP",
+        "STP"
+      ],
+      "c": 2,
+      "why": "UTP: Jenis kabel twisted pair tanpa pelindung tambahan."
+    },
+    {
+      "id": "quiz-224",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jenis kabel twisted pair tanpa pelindung tambahan.",
+      "a": [
+        "fiber",
+        "UTP",
+        "STP",
+        "coaxial"
+      ],
+      "c": 1,
+      "why": "UTP: Jenis kabel twisted pair tanpa pelindung tambahan."
+    },
+    {
+      "id": "quiz-225",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jenis kabel twisted pair tanpa pelindung tambahan.",
+      "a": [
+        "UTP",
+        "STP",
+        "coaxial",
+        "fiber"
+      ],
+      "c": 0,
+      "why": "UTP: Jenis kabel twisted pair tanpa pelindung tambahan."
+    },
+    {
+      "id": "quiz-226",
+      "q": "Apa nama atau istilah untuk Media transmisi data yang menggunakan cahaya pada serat optik.?",
+      "a": [
+        "UTP",
+        "coaxial",
+        "HDMI",
+        "Fiber Optic"
+      ],
+      "c": 3,
+      "why": "Fiber Optic: Media transmisi data yang menggunakan cahaya pada serat optik."
+    },
+    {
+      "id": "quiz-227",
+      "q": "Teknisi menemukan kebutuhan berikut: Media transmisi data yang menggunakan cahaya pada serat optik.. Istilah teknis apa yang tepat?",
+      "a": [
+        "coaxial",
+        "HDMI",
+        "Fiber Optic",
+        "UTP"
+      ],
+      "c": 2,
+      "why": "Fiber Optic: Media transmisi data yang menggunakan cahaya pada serat optik."
+    },
+    {
+      "id": "quiz-228",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Media transmisi data yang menggunakan cahaya pada serat optik.?",
+      "a": [
+        "HDMI",
+        "Fiber Optic",
+        "UTP",
+        "coaxial"
+      ],
+      "c": 1,
+      "why": "Fiber Optic: Media transmisi data yang menggunakan cahaya pada serat optik."
+    },
+    {
+      "id": "quiz-229",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Media transmisi data yang menggunakan cahaya pada serat optik.",
+      "a": [
+        "Fiber Optic",
+        "UTP",
+        "coaxial",
+        "HDMI"
+      ],
+      "c": 0,
+      "why": "Fiber Optic: Media transmisi data yang menggunakan cahaya pada serat optik."
+    },
+    {
+      "id": "quiz-230",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Media transmisi data yang menggunakan cahaya pada serat optik.",
+      "a": [
+        "UTP",
+        "coaxial",
+        "HDMI",
+        "Fiber Optic"
+      ],
+      "c": 3,
+      "why": "Fiber Optic: Media transmisi data yang menggunakan cahaya pada serat optik."
+    },
+    {
+      "id": "quiz-231",
+      "q": "Apa nama atau istilah untuk Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.?",
+      "a": [
+        "RJ11",
+        "USB",
+        "BNC",
+        "RJ45"
+      ],
+      "c": 2,
+      "why": "BNC: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog."
+    },
+    {
+      "id": "quiz-232",
+      "q": "Teknisi menemukan kebutuhan berikut: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.. Istilah teknis apa yang tepat?",
+      "a": [
+        "USB",
+        "BNC",
+        "RJ45",
+        "RJ11"
+      ],
+      "c": 1,
+      "why": "BNC: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog."
+    },
+    {
+      "id": "quiz-233",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.?",
+      "a": [
+        "BNC",
+        "RJ45",
+        "RJ11",
+        "USB"
+      ],
+      "c": 0,
+      "why": "BNC: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog."
+    },
+    {
+      "id": "quiz-234",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.",
+      "a": [
+        "RJ45",
+        "RJ11",
+        "USB",
+        "BNC"
+      ],
+      "c": 3,
+      "why": "BNC: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog."
+    },
+    {
+      "id": "quiz-235",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog.",
+      "a": [
+        "RJ11",
+        "USB",
+        "BNC",
+        "RJ45"
+      ],
+      "c": 2,
+      "why": "BNC: Jenis konektor yang umum dipakai pada kabel coaxial CCTV analog."
+    },
+    {
+      "id": "quiz-236",
+      "q": "Apa nama atau istilah untuk Proses memasang konektor pada ujung kabel menggunakan tang khusus.?",
+      "a": [
+        "splicing",
+        "Crimping",
+        "soldering",
+        "stripping"
+      ],
+      "c": 1,
+      "why": "Crimping: Proses memasang konektor pada ujung kabel menggunakan tang khusus."
+    },
+    {
+      "id": "quiz-237",
+      "q": "Teknisi menemukan kebutuhan berikut: Proses memasang konektor pada ujung kabel menggunakan tang khusus.. Istilah teknis apa yang tepat?",
+      "a": [
+        "Crimping",
+        "soldering",
+        "stripping",
+        "splicing"
+      ],
+      "c": 0,
+      "why": "Crimping: Proses memasang konektor pada ujung kabel menggunakan tang khusus."
+    },
+    {
+      "id": "quiz-238",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Proses memasang konektor pada ujung kabel menggunakan tang khusus.?",
+      "a": [
+        "soldering",
+        "stripping",
+        "splicing",
+        "Crimping"
+      ],
+      "c": 3,
+      "why": "Crimping: Proses memasang konektor pada ujung kabel menggunakan tang khusus."
+    },
+    {
+      "id": "quiz-239",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Proses memasang konektor pada ujung kabel menggunakan tang khusus.",
+      "a": [
+        "stripping",
+        "splicing",
+        "Crimping",
+        "soldering"
+      ],
+      "c": 2,
+      "why": "Crimping: Proses memasang konektor pada ujung kabel menggunakan tang khusus."
+    },
+    {
+      "id": "quiz-240",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Proses memasang konektor pada ujung kabel menggunakan tang khusus.",
+      "a": [
+        "splicing",
+        "Crimping",
+        "soldering",
+        "stripping"
+      ],
+      "c": 1,
+      "why": "Crimping: Proses memasang konektor pada ujung kabel menggunakan tang khusus."
+    },
+    {
+      "id": "quiz-241",
+      "q": "Apa nama atau istilah untuk Utilitas untuk menguji keterjangkauan host melalui jaringan IP.?",
+      "a": [
+        "Ping",
+        "traceroute",
+        "nslookup",
+        "netstat"
+      ],
+      "c": 0,
+      "why": "Ping: Utilitas untuk menguji keterjangkauan host melalui jaringan IP."
+    },
+    {
+      "id": "quiz-242",
+      "q": "Teknisi menemukan kebutuhan berikut: Utilitas untuk menguji keterjangkauan host melalui jaringan IP.. Istilah teknis apa yang tepat?",
+      "a": [
+        "traceroute",
+        "nslookup",
+        "netstat",
+        "Ping"
+      ],
+      "c": 3,
+      "why": "Ping: Utilitas untuk menguji keterjangkauan host melalui jaringan IP."
+    },
+    {
+      "id": "quiz-243",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Utilitas untuk menguji keterjangkauan host melalui jaringan IP.?",
+      "a": [
+        "nslookup",
+        "netstat",
+        "Ping",
+        "traceroute"
+      ],
+      "c": 2,
+      "why": "Ping: Utilitas untuk menguji keterjangkauan host melalui jaringan IP."
+    },
+    {
+      "id": "quiz-244",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Utilitas untuk menguji keterjangkauan host melalui jaringan IP.",
+      "a": [
+        "netstat",
+        "Ping",
+        "traceroute",
+        "nslookup"
+      ],
+      "c": 1,
+      "why": "Ping: Utilitas untuk menguji keterjangkauan host melalui jaringan IP."
+    },
+    {
+      "id": "quiz-245",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Utilitas untuk menguji keterjangkauan host melalui jaringan IP.",
+      "a": [
+        "Ping",
+        "traceroute",
+        "nslookup",
+        "netstat"
+      ],
+      "c": 0,
+      "why": "Ping: Utilitas untuk menguji keterjangkauan host melalui jaringan IP."
+    },
+    {
+      "id": "quiz-246",
+      "q": "Apa nama atau istilah untuk Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.?",
+      "a": [
+        "ping",
+        "ipconfig",
+        "arp",
+        "Traceroute"
+      ],
+      "c": 3,
+      "why": "Traceroute: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan."
+    },
+    {
+      "id": "quiz-247",
+      "q": "Teknisi menemukan kebutuhan berikut: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.. Istilah teknis apa yang tepat?",
+      "a": [
+        "ipconfig",
+        "arp",
+        "Traceroute",
+        "ping"
+      ],
+      "c": 2,
+      "why": "Traceroute: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan."
+    },
+    {
+      "id": "quiz-248",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.?",
+      "a": [
+        "arp",
+        "Traceroute",
+        "ping",
+        "ipconfig"
+      ],
+      "c": 1,
+      "why": "Traceroute: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan."
+    },
+    {
+      "id": "quiz-249",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.",
+      "a": [
+        "Traceroute",
+        "ping",
+        "ipconfig",
+        "arp"
+      ],
+      "c": 0,
+      "why": "Traceroute: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan."
+    },
+    {
+      "id": "quiz-250",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan.",
+      "a": [
+        "ping",
+        "ipconfig",
+        "arp",
+        "Traceroute"
+      ],
+      "c": 3,
+      "why": "Traceroute: Utilitas untuk menampilkan jalur hop menuju tujuan jaringan."
+    },
+    {
+      "id": "quiz-251",
+      "q": "Apa nama atau istilah untuk Perintah Windows untuk melihat konfigurasi jaringan IP.?",
+      "a": [
+        "netstat",
+        "ping",
+        "ipconfig",
+        "ifconfig"
+      ],
+      "c": 2,
+      "why": "ipconfig: Perintah Windows untuk melihat konfigurasi jaringan IP."
+    },
+    {
+      "id": "quiz-252",
+      "q": "Teknisi menemukan kebutuhan berikut: Perintah Windows untuk melihat konfigurasi jaringan IP.. Istilah teknis apa yang tepat?",
+      "a": [
+        "ping",
+        "ipconfig",
+        "ifconfig",
+        "netstat"
+      ],
+      "c": 1,
+      "why": "ipconfig: Perintah Windows untuk melihat konfigurasi jaringan IP."
+    },
+    {
+      "id": "quiz-253",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perintah Windows untuk melihat konfigurasi jaringan IP.?",
+      "a": [
+        "ipconfig",
+        "ifconfig",
+        "netstat",
+        "ping"
+      ],
+      "c": 0,
+      "why": "ipconfig: Perintah Windows untuk melihat konfigurasi jaringan IP."
+    },
+    {
+      "id": "quiz-254",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perintah Windows untuk melihat konfigurasi jaringan IP.",
+      "a": [
+        "ifconfig",
+        "netstat",
+        "ping",
+        "ipconfig"
+      ],
+      "c": 3,
+      "why": "ipconfig: Perintah Windows untuk melihat konfigurasi jaringan IP."
+    },
+    {
+      "id": "quiz-255",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perintah Windows untuk melihat konfigurasi jaringan IP.",
+      "a": [
+        "netstat",
+        "ping",
+        "ipconfig",
+        "ifconfig"
+      ],
+      "c": 2,
+      "why": "ipconfig: Perintah Windows untuk melihat konfigurasi jaringan IP."
+    },
+    {
+      "id": "quiz-256",
+      "q": "Apa nama atau istilah untuk Perintah Windows untuk menghapus cache resolver DNS.?",
+      "a": [
+        "tracert",
+        "ipconfig /flushdns",
+        "ipconfig /renew",
+        "ping"
+      ],
+      "c": 1,
+      "why": "ipconfig /flushdns: Perintah Windows untuk menghapus cache resolver DNS."
+    },
+    {
+      "id": "quiz-257",
+      "q": "Teknisi menemukan kebutuhan berikut: Perintah Windows untuk menghapus cache resolver DNS.. Istilah teknis apa yang tepat?",
+      "a": [
+        "ipconfig /flushdns",
+        "ipconfig /renew",
+        "ping",
+        "tracert"
+      ],
+      "c": 0,
+      "why": "ipconfig /flushdns: Perintah Windows untuk menghapus cache resolver DNS."
+    },
+    {
+      "id": "quiz-258",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Perintah Windows untuk menghapus cache resolver DNS.?",
+      "a": [
+        "ipconfig /renew",
+        "ping",
+        "tracert",
+        "ipconfig /flushdns"
+      ],
+      "c": 3,
+      "why": "ipconfig /flushdns: Perintah Windows untuk menghapus cache resolver DNS."
+    },
+    {
+      "id": "quiz-259",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Perintah Windows untuk menghapus cache resolver DNS.",
+      "a": [
+        "ping",
+        "tracert",
+        "ipconfig /flushdns",
+        "ipconfig /renew"
+      ],
+      "c": 2,
+      "why": "ipconfig /flushdns: Perintah Windows untuk menghapus cache resolver DNS."
+    },
+    {
+      "id": "quiz-260",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Perintah Windows untuk menghapus cache resolver DNS.",
+      "a": [
+        "tracert",
+        "ipconfig /flushdns",
+        "ipconfig /renew",
+        "ping"
+      ],
+      "c": 1,
+      "why": "ipconfig /flushdns: Perintah Windows untuk menghapus cache resolver DNS."
+    },
+    {
+      "id": "quiz-261",
+      "q": "Apa nama atau istilah untuk Utilitas Windows untuk memantau proses dan penggunaan sumber daya.?",
+      "a": [
+        "Task Manager",
+        "Device Manager",
+        "Disk Management",
+        "Event Viewer"
+      ],
+      "c": 0,
+      "why": "Task Manager: Utilitas Windows untuk memantau proses dan penggunaan sumber daya."
+    },
+    {
+      "id": "quiz-262",
+      "q": "Teknisi menemukan kebutuhan berikut: Utilitas Windows untuk memantau proses dan penggunaan sumber daya.. Istilah teknis apa yang tepat?",
+      "a": [
+        "Device Manager",
+        "Disk Management",
+        "Event Viewer",
+        "Task Manager"
+      ],
+      "c": 3,
+      "why": "Task Manager: Utilitas Windows untuk memantau proses dan penggunaan sumber daya."
+    },
+    {
+      "id": "quiz-263",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Utilitas Windows untuk memantau proses dan penggunaan sumber daya.?",
+      "a": [
+        "Disk Management",
+        "Event Viewer",
+        "Task Manager",
+        "Device Manager"
+      ],
+      "c": 2,
+      "why": "Task Manager: Utilitas Windows untuk memantau proses dan penggunaan sumber daya."
+    },
+    {
+      "id": "quiz-264",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Utilitas Windows untuk memantau proses dan penggunaan sumber daya.",
+      "a": [
+        "Event Viewer",
+        "Task Manager",
+        "Device Manager",
+        "Disk Management"
+      ],
+      "c": 1,
+      "why": "Task Manager: Utilitas Windows untuk memantau proses dan penggunaan sumber daya."
+    },
+    {
+      "id": "quiz-265",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Utilitas Windows untuk memantau proses dan penggunaan sumber daya.",
+      "a": [
+        "Task Manager",
+        "Device Manager",
+        "Disk Management",
+        "Event Viewer"
+      ],
+      "c": 0,
+      "why": "Task Manager: Utilitas Windows untuk memantau proses dan penggunaan sumber daya."
+    },
+    {
+      "id": "quiz-266",
+      "q": "Apa nama atau istilah untuk Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.?",
+      "a": [
+        "Task Manager",
+        "Services",
+        "Registry",
+        "Device Manager"
+      ],
+      "c": 3,
+      "why": "Device Manager: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver."
+    },
+    {
+      "id": "quiz-267",
+      "q": "Teknisi menemukan kebutuhan berikut: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.. Istilah teknis apa yang tepat?",
+      "a": [
+        "Services",
+        "Registry",
+        "Device Manager",
+        "Task Manager"
+      ],
+      "c": 2,
+      "why": "Device Manager: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver."
+    },
+    {
+      "id": "quiz-268",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.?",
+      "a": [
+        "Registry",
+        "Device Manager",
+        "Task Manager",
+        "Services"
+      ],
+      "c": 1,
+      "why": "Device Manager: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver."
+    },
+    {
+      "id": "quiz-269",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.",
+      "a": [
+        "Device Manager",
+        "Task Manager",
+        "Services",
+        "Registry"
+      ],
+      "c": 0,
+      "why": "Device Manager: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver."
+    },
+    {
+      "id": "quiz-270",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver.",
+      "a": [
+        "Task Manager",
+        "Services",
+        "Registry",
+        "Device Manager"
+      ],
+      "c": 3,
+      "why": "Device Manager: Utilitas Windows untuk melihat dan mengelola perangkat keras serta driver."
+    },
+    {
+      "id": "quiz-271",
+      "q": "Apa nama atau istilah untuk Mode diagnostik Windows yang memuat komponen sistem secara minimal.?",
+      "a": [
+        "hibernate",
+        "airplane mode",
+        "Safe Mode",
+        "clean boot"
+      ],
+      "c": 2,
+      "why": "Safe Mode: Mode diagnostik Windows yang memuat komponen sistem secara minimal."
+    },
+    {
+      "id": "quiz-272",
+      "q": "Teknisi menemukan kebutuhan berikut: Mode diagnostik Windows yang memuat komponen sistem secara minimal.. Istilah teknis apa yang tepat?",
+      "a": [
+        "airplane mode",
+        "Safe Mode",
+        "clean boot",
+        "hibernate"
+      ],
+      "c": 1,
+      "why": "Safe Mode: Mode diagnostik Windows yang memuat komponen sistem secara minimal."
+    },
+    {
+      "id": "quiz-273",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Mode diagnostik Windows yang memuat komponen sistem secara minimal.?",
+      "a": [
+        "Safe Mode",
+        "clean boot",
+        "hibernate",
+        "airplane mode"
+      ],
+      "c": 0,
+      "why": "Safe Mode: Mode diagnostik Windows yang memuat komponen sistem secara minimal."
+    },
+    {
+      "id": "quiz-274",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Mode diagnostik Windows yang memuat komponen sistem secara minimal.",
+      "a": [
+        "clean boot",
+        "hibernate",
+        "airplane mode",
+        "Safe Mode"
+      ],
+      "c": 3,
+      "why": "Safe Mode: Mode diagnostik Windows yang memuat komponen sistem secara minimal."
+    },
+    {
+      "id": "quiz-275",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Mode diagnostik Windows yang memuat komponen sistem secara minimal.",
+      "a": [
+        "hibernate",
+        "airplane mode",
+        "Safe Mode",
+        "clean boot"
+      ],
+      "c": 2,
+      "why": "Safe Mode: Mode diagnostik Windows yang memuat komponen sistem secara minimal."
+    },
+    {
+      "id": "quiz-276",
+      "q": "Apa nama atau istilah untuk Sistem file Windows yang mendukung permission dan fitur jurnal.?",
+      "a": [
+        "ext4",
+        "NTFS",
+        "FAT32",
+        "exFAT"
+      ],
+      "c": 1,
+      "why": "NTFS: Sistem file Windows yang mendukung permission dan fitur jurnal."
+    },
+    {
+      "id": "quiz-277",
+      "q": "Teknisi menemukan kebutuhan berikut: Sistem file Windows yang mendukung permission dan fitur jurnal.. Istilah teknis apa yang tepat?",
+      "a": [
+        "NTFS",
+        "FAT32",
+        "exFAT",
+        "ext4"
+      ],
+      "c": 0,
+      "why": "NTFS: Sistem file Windows yang mendukung permission dan fitur jurnal."
+    },
+    {
+      "id": "quiz-278",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Sistem file Windows yang mendukung permission dan fitur jurnal.?",
+      "a": [
+        "FAT32",
+        "exFAT",
+        "ext4",
+        "NTFS"
+      ],
+      "c": 3,
+      "why": "NTFS: Sistem file Windows yang mendukung permission dan fitur jurnal."
+    },
+    {
+      "id": "quiz-279",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Sistem file Windows yang mendukung permission dan fitur jurnal.",
+      "a": [
+        "exFAT",
+        "ext4",
+        "NTFS",
+        "FAT32"
+      ],
+      "c": 2,
+      "why": "NTFS: Sistem file Windows yang mendukung permission dan fitur jurnal."
+    },
+    {
+      "id": "quiz-280",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Sistem file Windows yang mendukung permission dan fitur jurnal.",
+      "a": [
+        "ext4",
+        "NTFS",
+        "FAT32",
+        "exFAT"
+      ],
+      "c": 1,
+      "why": "NTFS: Sistem file Windows yang mendukung permission dan fitur jurnal."
+    },
+    {
+      "id": "quiz-281",
+      "q": "Apa nama atau istilah untuk Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.?",
+      "a": [
+        "FAT32",
+        "NTFS",
+        "exFAT",
+        "ext4"
+      ],
+      "c": 0,
+      "why": "FAT32: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB."
+    },
+    {
+      "id": "quiz-282",
+      "q": "Teknisi menemukan kebutuhan berikut: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.. Istilah teknis apa yang tepat?",
+      "a": [
+        "NTFS",
+        "exFAT",
+        "ext4",
+        "FAT32"
+      ],
+      "c": 3,
+      "why": "FAT32: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB."
+    },
+    {
+      "id": "quiz-283",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.?",
+      "a": [
+        "exFAT",
+        "ext4",
+        "FAT32",
+        "NTFS"
+      ],
+      "c": 2,
+      "why": "FAT32: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB."
+    },
+    {
+      "id": "quiz-284",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.",
+      "a": [
+        "ext4",
+        "FAT32",
+        "NTFS",
+        "exFAT"
+      ],
+      "c": 1,
+      "why": "FAT32: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB."
+    },
+    {
+      "id": "quiz-285",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB.",
+      "a": [
+        "FAT32",
+        "NTFS",
+        "exFAT",
+        "ext4"
+      ],
+      "c": 0,
+      "why": "FAT32: Sistem file yang kompatibel luas tetapi memiliki batas ukuran file 4 GB."
+    },
+    {
+      "id": "quiz-286",
+      "q": "Apa nama atau istilah untuk Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.?",
+      "a": [
+        "UPS",
+        "cell battery",
+        "RTC module",
+        "BIOS Battery"
+      ],
+      "c": 3,
+      "why": "BIOS Battery: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware."
+    },
+    {
+      "id": "quiz-287",
+      "q": "Teknisi menemukan kebutuhan berikut: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.. Istilah teknis apa yang tepat?",
+      "a": [
+        "cell battery",
+        "RTC module",
+        "BIOS Battery",
+        "UPS"
+      ],
+      "c": 2,
+      "why": "BIOS Battery: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware."
+    },
+    {
+      "id": "quiz-288",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.?",
+      "a": [
+        "RTC module",
+        "BIOS Battery",
+        "UPS",
+        "cell battery"
+      ],
+      "c": 1,
+      "why": "BIOS Battery: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware."
+    },
+    {
+      "id": "quiz-289",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.",
+      "a": [
+        "BIOS Battery",
+        "UPS",
+        "cell battery",
+        "RTC module"
+      ],
+      "c": 0,
+      "why": "BIOS Battery: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware."
+    },
+    {
+      "id": "quiz-290",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware.",
+      "a": [
+        "UPS",
+        "cell battery",
+        "RTC module",
+        "BIOS Battery"
+      ],
+      "c": 3,
+      "why": "BIOS Battery: Baterai kecil yang menjaga jam dan sebagian pengaturan firmware."
+    },
+    {
+      "id": "quiz-291",
+      "q": "Apa nama atau istilah untuk Penurunan performa otomatis untuk mengendalikan suhu komponen.?",
+      "a": [
+        "undervolting",
+        "hibernation",
+        "Thermal Throttling",
+        "overclocking"
+      ],
+      "c": 2,
+      "why": "Thermal Throttling: Penurunan performa otomatis untuk mengendalikan suhu komponen."
+    },
+    {
+      "id": "quiz-292",
+      "q": "Teknisi menemukan kebutuhan berikut: Penurunan performa otomatis untuk mengendalikan suhu komponen.. Istilah teknis apa yang tepat?",
+      "a": [
+        "hibernation",
+        "Thermal Throttling",
+        "overclocking",
+        "undervolting"
+      ],
+      "c": 1,
+      "why": "Thermal Throttling: Penurunan performa otomatis untuk mengendalikan suhu komponen."
+    },
+    {
+      "id": "quiz-293",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Penurunan performa otomatis untuk mengendalikan suhu komponen.?",
+      "a": [
+        "Thermal Throttling",
+        "overclocking",
+        "undervolting",
+        "hibernation"
+      ],
+      "c": 0,
+      "why": "Thermal Throttling: Penurunan performa otomatis untuk mengendalikan suhu komponen."
+    },
+    {
+      "id": "quiz-294",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Penurunan performa otomatis untuk mengendalikan suhu komponen.",
+      "a": [
+        "overclocking",
+        "undervolting",
+        "hibernation",
+        "Thermal Throttling"
+      ],
+      "c": 3,
+      "why": "Thermal Throttling: Penurunan performa otomatis untuk mengendalikan suhu komponen."
+    },
+    {
+      "id": "quiz-295",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Penurunan performa otomatis untuk mengendalikan suhu komponen.",
+      "a": [
+        "undervolting",
+        "hibernation",
+        "Thermal Throttling",
+        "overclocking"
+      ],
+      "c": 2,
+      "why": "Thermal Throttling: Penurunan performa otomatis untuk mengendalikan suhu komponen."
+    },
+    {
+      "id": "quiz-296",
+      "q": "Apa nama atau istilah untuk Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.?",
+      "a": [
+        "JBOD",
+        "RAID 1",
+        "RAID 0",
+        "RAID 5"
+      ],
+      "c": 1,
+      "why": "RAID 1: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain."
+    },
+    {
+      "id": "quiz-297",
+      "q": "Teknisi menemukan kebutuhan berikut: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.. Istilah teknis apa yang tepat?",
+      "a": [
+        "RAID 1",
+        "RAID 0",
+        "RAID 5",
+        "JBOD"
+      ],
+      "c": 0,
+      "why": "RAID 1: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain."
+    },
+    {
+      "id": "quiz-298",
+      "q": "Dalam pekerjaan IT/CCTV, apa istilah yang berarti Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.?",
+      "a": [
+        "RAID 0",
+        "RAID 5",
+        "JBOD",
+        "RAID 1"
+      ],
+      "c": 3,
+      "why": "RAID 1: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain."
+    },
+    {
+      "id": "quiz-299",
+      "q": "Identifikasi komponen atau fitur dengan fungsi berikut: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.",
+      "a": [
+        "RAID 5",
+        "JBOD",
+        "RAID 1",
+        "RAID 0"
+      ],
+      "c": 2,
+      "why": "RAID 1: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain."
+    },
+    {
+      "id": "quiz-300",
+      "q": "Istilah apakah yang sesuai dengan deskripsi: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain.",
+      "a": [
+        "JBOD",
+        "RAID 1",
+        "RAID 0",
+        "RAID 5"
+      ],
+      "c": 1,
+      "why": "RAID 1: Konfigurasi penyimpanan yang menyalin data secara mirror ke disk lain."
+    }
+  ]
+}
