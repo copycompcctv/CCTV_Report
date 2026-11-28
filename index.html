@@ -1311,6 +1311,47 @@ body.app-menu-view::before{
   opacity:1!important;mix-blend-mode:normal!important;filter:drop-shadow(0 3px 5px rgba(0,12,55,.3))!important;
 }
 </style>
+
+<style id="copy-computer-mobile-dashboard-compact-v1">
+/* Mobile dashboard: compact spacing while preserving the five existing destinations. */
+@media (max-width:680px){
+ .app-menu-view main{padding-top:2px!important;padding-bottom:4px!important}
+ .app-menu-view .welcome-brand{margin:0 auto 7px!important;column-gap:9px!important;row-gap:2px!important;grid-template-columns:58px minmax(0,1fr)!important}
+ .app-menu-view .welcome-brand .welcome-logo{width:58px!important;height:42px!important}
+ .app-menu-view .welcome-brand::before{font-size:clamp(18px,4.9vw,21px)!important;line-height:1.02!important;padding-right:86px!important}
+ .app-menu-view .welcome-brand::after{font-size:clamp(8px,2.1vw,9px)!important;line-height:1.1!important;padding-right:86px!important}
+ .app-menu-view .welcome-brand .welcome-info{margin:4px 0 0!important}
+ .app-menu-view .welcome-info .date-time-row{gap:6px!important}
+ .app-menu-view .welcome-info .date-chip{min-height:43px!important;padding:5px 7px!important;gap:6px!important;border-radius:13px!important}
+ .app-menu-view .welcome-info .date-chip small{font-size:8px!important;letter-spacing:.065em!important}
+ .app-menu-view .welcome-info .date-chip strong,.app-menu-view .welcome-info .date-chip-right strong{font-size:10px!important;line-height:1.12!important}
+ .app-menu-view .welcome-info .mini-icon{width:26px!important;height:26px!important;flex:0 0 26px!important;border-radius:9px!important;font-size:15px!important}
+ .app-menu-view .menu{gap:8px!important}
+ .app-menu-view .module{min-height:78px!important;height:78px!important;padding:7px 11px!important;grid-template-columns:62px minmax(0,1fr) 18px!important;column-gap:10px!important;border-radius:19px!important}
+ .app-menu-view .module .symbol{width:60px!important;height:60px!important;margin:0!important;border:1px solid rgba(40,177,255,.32)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(0,111,244,.54),rgba(2,38,105,.72))!important;box-shadow:0 0 15px rgba(0,133,255,.2),inset 0 1px 0 rgba(170,230,255,.15)!important;overflow:hidden!important;isolation:isolate!important}
+ .app-menu-view .module .symbol svg{display:block!important;width:49px!important;height:49px!important;max-width:49px!important;max-height:49px!important;opacity:1!important;mix-blend-mode:normal!important;filter:drop-shadow(0 2px 4px rgba(0,12,55,.28))!important}
+ .app-menu-view .module[href="./cctv.html"] .symbol{width:60px!important;height:60px!important;border:1px solid rgba(40,177,255,.32)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(0,111,244,.54),rgba(2,38,105,.72))!important;box-shadow:0 0 15px rgba(0,133,255,.2),inset 0 1px 0 rgba(170,230,255,.15)!important;overflow:hidden!important;mix-blend-mode:normal!important}
+ .app-menu-view .module[href="./cctv.html"] .symbol svg{width:49px!important;height:49px!important;max-width:49px!important;max-height:49px!important;display:block!important;mix-blend-mode:normal!important;filter:drop-shadow(0 2px 4px rgba(0,12,55,.28))!important}
+ .app-menu-view .module h2{font-size:clamp(17px,4.7vw,20px)!important;line-height:1.12!important;letter-spacing:-.035em!important}
+ .app-menu-view .module::after{font-size:32px!important}
+ .app-menu-view .menu-toolbar .lock-btn{min-height:34px!important;padding:5px 9px!important;border-radius:12px!important;font-size:10px!important}
+ .app-menu-view .menu-toolbar .lock-btn svg{width:14px!important;height:14px!important}
+ #techZone{margin:10px auto 10px!important}
+ #techZone .tz-shell{padding:9px 10px!important;border-radius:17px!important}
+ #techZone .tz-heading{margin:0!important;gap:8px!important}
+ #techZone .tz-game-icon{width:42px!important;height:40px!important;border-radius:11px!important;font-size:24px!important}
+ #techZone .tz-kicker{font-size:7px!important;letter-spacing:.12em!important}
+ #techZone .tz-heading h2{font-size:21px!important}
+ #techZone .tz-heading p{font-size:9px!important;margin-top:2px!important}
+ #techZone .tz-new{padding:5px 8px!important;font-size:9px!important}
+}
+@media (max-width:680px) and (max-height:760px){
+ .app-menu-view .module{min-height:70px!important;height:70px!important}
+ .app-menu-view .module .symbol,.app-menu-view .module[href="./cctv.html"] .symbol{width:54px!important;height:54px!important;border-radius:16px!important}
+ .app-menu-view .module .symbol svg,.app-menu-view .module[href="./cctv.html"] .symbol svg{width:44px!important;height:44px!important}
+ .app-menu-view .menu{gap:6px!important}
+}
+</style>
 </head>
 <body class="login-view">
 <main>
@@ -1350,7 +1391,7 @@ body.app-menu-view::before{
   <div class="menu-toolbar"><button id="lockButton" class="lock-btn" type="button" title="Keluar" aria-label="Keluar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.2 5.8a9 9 0 1 0 11.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keluar</span></button></div>
 <nav class="menu" aria-label="Menu aplikasi">
   <a class="module" href="./cctv.html" aria-label="CCTV Report">
-    <div class="symbol" aria-hidden="true"><svg class="cctv-symbol-svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="CCTV"><defs><linearGradient id="ccCamBody" x1="10" y1="8" x2="51" y2="54" gradientUnits="userSpaceOnUse"><stop stop-color="#55F4FF"/><stop offset=".42" stop-color="#08B9F2"/><stop offset="1" stop-color="#0751C8"/></linearGradient><linearGradient id="ccCamTop" x1="8" y1="13" x2="51" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#8AFBFF"/><stop offset=".48" stop-color="#12D7F5"/><stop offset="1" stop-color="#0871E8"/></linearGradient><linearGradient id="ccCamLens" x1="17" y1="34" x2="33" y2="53" gradientUnits="userSpaceOnUse"><stop stop-color="#62F5FF"/><stop offset="1" stop-color="#0873DC"/></linearGradient><linearGradient id="ccCamCheck" x1="39" y1="39" x2="57" y2="59" gradientUnits="userSpaceOnUse"><stop stop-color="#9BFFFF"/><stop offset="1" stop-color="#00A8E8"/></linearGradient><filter id="ccCamGlow" x="0" y="0" width="70" height="70" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.15" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#ccCamGlow)"><path d="M9 18.5 44.8 10c2.6-.6 5.2 1.3 5.2 4v7.3c0 1.5-.8 2.9-2.1 3.7L29.8 37.4 13 33.7 8 23.1c-.8-1.8.1-4.1 1-4.6Z" fill="url(#ccCamTop)" stroke="#72F5FF" stroke-width="1.5" stroke-linejoin="round"/><path d="m12.4 31.8 24.2-6.1 8.7 5.4-5.1 14.1c-.7 2-2.8 3.2-4.9 2.8l-18.7-3.6c-2.3-.4-3.8-2.6-3.4-4.9l-.8-7.7Z" fill="url(#ccCamBody)" stroke="#16CFFF" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.2 23.2 7.6 1.4 4.7 7.1-8.1 1.1-4.2-7.1v-2.5Z" fill="#063B9E" stroke="#28DFFF" stroke-width="1.2"/><circle cx="24.1" cy="39.3" r="10.2" fill="#063A9C" stroke="#42E9FF" stroke-width="2.2"/><circle cx="24.1" cy="39.3" r="6.5" fill="url(#ccCamLens)" stroke="#9AFFFF" stroke-width="1.3"/><circle cx="24.1" cy="39.3" r="2.4" fill="#062C75"/><circle cx="22.4" cy="37.4" r="1.25" fill="#E4FFFF"/><path d="m39.5 32.8 8.2-2.1 3.7 3.2-3.4 8.6-8.9-1.9 1.8-7.8Z" fill="#0B5BC2" stroke="#21D9FF" stroke-width="1.2"/><circle cx="47.3" cy="47.2" r="10.7" fill="#032C79" stroke="#26DFFF" stroke-width="1.8"/><circle cx="47.3" cy="47.2" r="8.6" fill="url(#ccCamCheck)" stroke="#A9FFFF" stroke-width="1.1"/><path d="m42.8 47.1 3.1 3.1 6.1-6.4" stroke="#F4FFFF" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+    <div class="symbol" aria-hidden="true"><svg class="cctv-symbol-svg" viewBox="0 0 64 64" fill="none" focusable="false"><defs><linearGradient id="camBright" x1="9" y1="8" x2="51" y2="49" gradientUnits="userSpaceOnUse"><stop stop-color="#65F7FF"/><stop offset=".48" stop-color="#08C7E8"/><stop offset="1" stop-color="#1262D0"/></linearGradient><linearGradient id="camLensBright" x1="17" y1="31" x2="34" y2="49" gradientUnits="userSpaceOnUse"><stop stop-color="#0C6AC8"/><stop offset="1" stop-color="#052D79"/></linearGradient><linearGradient id="camCheckBright" x1="40" y1="39" x2="56" y2="57" gradientUnits="userSpaceOnUse"><stop stop-color="#63F7FF"/><stop offset="1" stop-color="#08A9DF"/></linearGradient></defs><path d="M8 17.5 44.5 9c3-.7 5.7 1.6 5.7 4.6v7.1c0 1.6-.8 3-2.1 3.9L29 37.2l-16.8-3.8-5-11.1c-.8-1.8.1-4.3.8-4.8Z" fill="url(#camBright)" stroke="#8AFFFF" stroke-width="1.6" stroke-linejoin="round"/><path d="m13 31.4 24-5.9 8.8 5.2-5.1 14.6c-.7 2-2.8 3.2-4.9 2.8l-18.2-3.5c-2.5-.5-4-2.8-3.5-5.2l-1.1-8Z" fill="url(#camBright)" stroke="#19E2FF" stroke-width="1.5" stroke-linejoin="round"/><path d="m8.3 22.9 7.5 1.5 4.6 7.1-8.2 1-4.2-7.1.3-2.5Z" fill="#0753B5" stroke="#52EFFF" stroke-width="1.2"/><circle cx="24.1" cy="39.2" r="10.4" fill="url(#camLensBright)" stroke="#69F5FF" stroke-width="2.4"/><circle cx="24.1" cy="39.2" r="6.2" fill="#0A83D4" stroke="#B0FFFF" stroke-width="1.2"/><circle cx="24.1" cy="39.2" r="2.3" fill="#052C72"/><circle cx="22.2" cy="37.1" r="1.3" fill="#E9FFFF"/><path d="m39 32.8 8.4-2.1 3.8 3.1-3.4 8.8-9-1.8 1.4-8Z" fill="#0875D1" stroke="#55EFFF" stroke-width="1.2"/><circle cx="47.4" cy="47.2" r="10.8" fill="url(#camCheckBright)" stroke="#D8FFFF" stroke-width="2.2"/><path d="m42.1 47.1 3.4 3.4 7.2-7.4" stroke="#fff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <h2>CCTV <span>Report</span></h2>
   </a>
   <a class="module" href="./servisan/" aria-label="Manajemen Servis">
