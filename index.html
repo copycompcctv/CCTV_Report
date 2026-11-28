@@ -1984,6 +1984,94 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-datetime-techzone-four-rows-v1">
+@media(max-width:680px){
+  /* Correct DOM path: welcome-brand is inside main, not directly inside body. */
+  body.app-menu-view main>.welcome-brand .date-time-row{display:none!important}
+  body.app-menu-view main>.welcome-brand .welcome-info{
+    position:static!important;display:block!important;
+    width:0!important;height:0!important;min-width:0!important;min-height:0!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+  }
+  body.app-menu-view main>.welcome-brand #welcomeDateTime{
+    position:fixed!important;
+    top:calc(max(5px,env(safe-area-inset-top)) + 42px)!important;
+    right:max(12px,env(safe-area-inset-right))!important;left:auto!important;
+    z-index:1003!important;display:block!important;visibility:visible!important;opacity:1!important;
+    width:max-content!important;max-width:calc(100vw - 24px)!important;
+    margin:0!important;padding:3px 0!important;
+    color:#8cecff!important;
+    font-size:clamp(10px,2.8vw,12px)!important;
+    font-weight:800!important;line-height:1.2!important;letter-spacing:.015em!important;
+    text-align:right!important;white-space:nowrap!important;
+    -webkit-text-fill-color:#8cecff!important;
+    text-shadow:0 1px 2px #001943,0 0 8px rgba(0,195,255,.9),0 0 15px rgba(0,126,255,.65)!important;
+    pointer-events:none!important;
+  }
+
+  /* Let the menu panel scroll naturally so four full-width Tech Zone rows are never clipped. */
+  body.app-menu-view>#menuPanel{
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+    scrollbar-width:none!important;
+  }
+  body.app-menu-view>#menuPanel::-webkit-scrollbar{display:none!important}
+  #menuPanel>.menu{flex:0 0 auto!important}
+  #techZone{
+    flex:0 0 auto!important;height:auto!important;min-height:0!important;
+    margin:10px auto 14px!important;
+  }
+  #techZone .tz-shell{height:auto!important;min-height:0!important;padding:11px!important;gap:9px!important}
+  #techZone .tz-heading{margin:0 0 7px!important}
+  #techZone .tz-grid{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-rows:auto!important;gap:8px!important;
+  }
+  #techZone .tz-card{
+    box-sizing:border-box!important;display:grid!important;
+    grid-template-columns:46px minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto!important;
+    align-items:center!important;column-gap:10px!important;row-gap:3px!important;
+    min-width:0!important;min-height:70px!important;
+    padding:9px 11px!important;border-radius:14px!important;
+    text-align:left!important;
+  }
+  #techZone .tz-card-art{
+    grid-column:1!important;grid-row:1 / span 2!important;
+    display:grid!important;place-items:center!important;
+    width:42px!important;height:42px!important;margin:0!important;
+    font-size:29px!important;line-height:1!important;
+  }
+  #techZone .tz-card h3{
+    grid-column:2!important;grid-row:1!important;
+    align-self:end!important;min-width:0!important;
+    font-size:clamp(13px,3.7vw,16px)!important;line-height:1.1!important;
+    white-space:nowrap!important;
+  }
+  #techZone .tz-card p{
+    display:block!important;grid-column:2!important;grid-row:2!important;
+    align-self:start!important;min-width:0!important;
+    font-size:10px!important;line-height:1.2!important;
+  }
+  #techZone .tz-card button,#techZone .tz-card .tz-action{
+    grid-column:3!important;grid-row:1 / span 2!important;
+    justify-self:end!important;align-self:center!important;
+    min-height:30px!important;height:30px!important;margin:0!important;
+    padding:4px 9px!important;font-size:10px!important;line-height:1!important;
+    white-space:nowrap!important;border-radius:9px!important;
+  }
+  #techZone .tz-card .tz-panel{
+    grid-column:1 / -1!important;grid-row:3!important;width:100%!important;
+  }
+  #techZone .tz-achievement{
+    min-height:54px!important;max-height:none!important;
+    margin:8px 0 0!important;padding:8px 9px!important;
+  }
+  #techZone .tz-note{display:block!important;margin:7px 0 0!important;font-size:9px!important}
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
