@@ -1493,6 +1493,222 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-dashboard-repair-v3">
+/* Rebuild the mobile layout flow, not the menu behavior. */
+@media (max-width:680px){
+  html,body{
+    width:100%!important;height:100%!important;min-height:100%!important;
+    overflow:hidden!important;overscroll-behavior:none!important;
+  }
+  body.app-menu-view{
+    height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;
+  }
+  body.app-menu-view>main{
+    box-sizing:border-box!important;
+    width:100%!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+    margin:0!important;
+    padding: max(3px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right))!important;
+    display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+    overflow:hidden!important;
+  }
+  body.app-menu-view>.welcome-brand{
+    flex:0 0 auto!important;width:100%!important;max-width:100%!important;
+    margin:0 auto 5px!important;padding:0!important;
+    display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;
+    grid-template-areas:"logo brand-title" "logo brand-subtitle" "info info"!important;
+    column-gap:8px!important;row-gap:1px!important;align-items:center!important;
+  }
+  body.app-menu-view>.welcome-brand .welcome-logo{
+    grid-area:logo!important;width:44px!important;height:34px!important;
+    margin:0!important;padding:0!important;justify-self:start!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  body.app-menu-view>.welcome-brand .welcome-logo:before{display:none!important}
+  body.app-menu-view>.welcome-brand:before{
+    grid-area:brand-title!important;display:block!important;align-self:end!important;
+    font-size:clamp(18px,5vw,22px)!important;line-height:1!important;
+    padding:0!important;white-space:nowrap!important;
+  }
+  body.app-menu-view>.welcome-brand:after{
+    grid-area:brand-subtitle!important;display:block!important;align-self:start!important;
+    font-size:clamp(8px,2.35vw,10px)!important;line-height:1.05!important;
+    padding:0!important;white-space:nowrap!important;
+  }
+  body.app-menu-view>.welcome-brand .welcome-info{
+    grid-area:info!important;width:100%!important;max-width:none!important;
+    margin:4px 0 0!important;
+  }
+  body.app-menu-view>.welcome-brand .date-time-row{
+    display:grid!important;grid-template-columns:minmax(0,.88fr) minmax(0,1.22fr)!important;gap:6px!important;
+  }
+  body.app-menu-view>.welcome-brand .date-chip{
+    min-width:0!important;height:34px!important;min-height:34px!important;
+    padding:3px 6px!important;gap:5px!important;border-radius:11px!important;
+    background:rgba(3,39,103,.88)!important;border:1px solid rgba(74,191,255,.55)!important;
+    box-shadow:inset 0 1px rgba(180,235,255,.12)!important;
+  }
+  body.app-menu-view>.welcome-brand .date-chip small{display:none!important}
+  body.app-menu-view>.welcome-brand .date-chip strong,
+  body.app-menu-view>.welcome-brand .date-chip-right strong{
+    color:#eef9ff!important;font-size:clamp(10px,2.8vw,12px)!important;
+    line-height:1!important;white-space:nowrap!important;
+  }
+  body.app-menu-view>.welcome-brand .mini-icon{
+    width:24px!important;height:24px!important;flex:0 0 24px!important;
+    border-radius:8px!important;font-size:14px!important;
+    background:rgba(0,143,226,.25)!important;color:#66eaff!important;
+  }
+
+  /* This section owns the available height; toolbar, menu and Tech Zone flow inside it. */
+  body.app-menu-view>#menuPanel{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    min-height:0!important;height:auto!important;max-height:none!important;
+    overflow:hidden!important;width:100%!important;
+  }
+  #menuPanel>.menu-toolbar{
+    flex:0 0 29px!important;width:100%!important;height:29px!important;min-height:29px!important;
+    margin:0 0 5px!important;padding:0 1px!important;
+    display:flex!important;justify-content:flex-end!important;align-items:center!important;
+  }
+  #menuPanel .menu-toolbar .lock-btn{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    height:27px!important;min-height:27px!important;padding:2px 10px!important;
+    gap:5px!important;border-radius:10px!important;
+    background:rgba(3,39,103,.9)!important;border:1px solid rgba(74,191,255,.7)!important;
+    color:#f1faff!important;font-size:10px!important;line-height:1!important;
+  }
+  #menuPanel .menu-toolbar .lock-btn svg{display:block!important;width:14px!important;height:14px!important}
+  #menuPanel .menu-toolbar .lock-btn svg *{stroke:#ff5252!important}
+
+  #menuPanel>.menu{
+    flex:0 0 auto!important;display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-rows:clamp(52px,7.35svh,64px)!important;
+    gap:clamp(4px,.65svh,6px)!important;
+    width:100%!important;margin:0!important;padding:0!important;
+    min-height:0!important;
+  }
+  #menuPanel>.menu>.module{
+    box-sizing:border-box!important;width:100%!important;min-width:0!important;
+    min-height:0!important;height:100%!important;max-height:none!important;
+    padding:4px 10px!important;
+    display:grid!important;grid-template-columns:48px minmax(0,1fr) 15px!important;
+    grid-template-rows:minmax(0,1fr)!important;column-gap:9px!important;
+    align-items:center!important;text-align:left!important;
+    border:1px solid rgba(65,190,255,.72)!important;border-radius:16px!important;
+    background:linear-gradient(115deg,rgba(8,65,145,.94),rgba(3,28,82,.96))!important;
+    box-shadow:inset 0 1px rgba(190,235,255,.12),0 3px 10px rgba(0,15,55,.2)!important;
+    overflow:hidden!important;
+  }
+  #menuPanel>.menu>.module .symbol,
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol{
+    box-sizing:border-box!important;grid-column:1!important;grid-row:1!important;
+    display:grid!important;place-items:center!important;
+    width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+    margin:0!important;padding:0!important;border:1px solid rgba(55,190,255,.38)!important;
+    border-radius:13px!important;
+    background:linear-gradient(145deg,rgba(0,111,224,.45),rgba(2,38,105,.62))!important;
+    box-shadow:inset 0 1px rgba(170,230,255,.12),0 0 10px rgba(0,133,255,.12)!important;
+    overflow:hidden!important;isolation:isolate!important;
+    mix-blend-mode:normal!important;-webkit-mix-blend-mode:normal!important;
+  }
+  #menuPanel>.menu>.module .symbol svg,
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol svg{
+    display:block!important;width:39px!important;height:39px!important;
+    max-width:39px!important;max-height:39px!important;opacity:1!important;
+    mix-blend-mode:normal!important;filter:drop-shadow(0 2px 3px rgba(0,12,55,.28))!important;
+  }
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol img{display:none!important}
+  #menuPanel>.menu>.module h2{
+    grid-column:2!important;grid-row:1!important;align-self:center!important;
+    min-width:0!important;margin:0!important;color:#f4f9ff!important;
+    font-size:clamp(15px,4.1vw,18px)!important;line-height:1.08!important;
+    letter-spacing:-.035em!important;white-space:nowrap!important;
+  }
+  #menuPanel>.menu>.module h2 span{color:#37d8ff!important}
+  #menuPanel>.menu>.module:after{
+    grid-column:3!important;grid-row:1!important;align-self:center!important;
+    display:block!important;color:#42dfff!important;font-size:27px!important;line-height:1!important;
+  }
+
+  #techZone{
+    flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+    width:100%!important;margin:clamp(5px,.9svh,8px) auto 0!important;padding:0!important;
+    overflow:hidden!important;
+  }
+  #techZone .tz-shell{
+    box-sizing:border-box!important;width:100%!important;height:100%!important;min-height:0!important;
+    padding:7px 8px!important;border:1px solid rgba(55,190,255,.75)!important;
+    border-radius:15px!important;
+    display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+    gap:5px!important;overflow:hidden!important;
+    background:linear-gradient(145deg,rgba(5,49,117,.91),rgba(2,23,68,.95))!important;
+    box-shadow:inset 0 1px rgba(180,235,255,.12),0 4px 14px rgba(0,12,48,.22)!important;
+  }
+  #techZone .tz-heading{flex:0 0 auto!important;margin:0!important;gap:6px!important;align-items:center!important}
+  #techZone .tz-brand{display:flex!important;align-items:center!important;gap:7px!important;min-width:0!important}
+  #techZone .tz-game-icon{width:32px!important;height:31px!important;flex:0 0 32px!important;border-radius:9px!important;font-size:19px!important}
+  #techZone .tz-kicker{font-size:6px!important;line-height:1!important;letter-spacing:.11em!important;margin:0 0 2px!important}
+  #techZone .tz-heading h2{font-size:18px!important;line-height:1!important;margin:0!important}
+  #techZone .tz-heading p{font-size:8px!important;line-height:1.1!important;margin:2px 0 0!important}
+  #techZone .tz-new{flex:none!important;padding:4px 7px!important;font-size:8px!important;line-height:1!important}
+  #techZone .tz-grid{
+    flex:1 1 auto!important;min-height:0!important;
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-template-rows:repeat(2,minmax(0,1fr))!important;
+    gap:5px!important;
+  }
+  #techZone .tz-card{
+    box-sizing:border-box!important;min-width:0!important;min-height:0!important;
+    padding:5px 7px!important;border-radius:11px!important;
+    display:grid!important;grid-template-columns:27px minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) 20px!important;
+    column-gap:6px!important;row-gap:2px!important;align-items:center!important;
+    overflow:hidden!important;
+  }
+  #techZone .tz-card-art{
+    grid-column:1!important;grid-row:1!important;
+    width:27px!important;height:27px!important;margin:0!important;
+    display:grid!important;place-items:center!important;font-size:21px!important;line-height:1!important;
+  }
+  #techZone .tz-card h3{
+    grid-column:2!important;grid-row:1!important;align-self:center!important;
+    min-width:0!important;margin:0!important;font-size:clamp(10px,2.8vw,12px)!important;
+    line-height:1.05!important;white-space:normal!important;
+  }
+  #techZone .tz-card p{display:none!important}
+  #techZone .tz-card button,#techZone .tz-card .tz-action{
+    grid-column:1/-1!important;grid-row:2!important;justify-self:start!important;
+    min-height:19px!important;height:19px!important;margin:0!important;padding:2px 7px!important;
+    border-radius:7px!important;font-size:8px!important;line-height:1!important;white-space:nowrap!important;
+  }
+  #techZone .tz-achievement{
+    flex:0 0 auto!important;min-height:39px!important;max-height:43px!important;
+    gap:6px!important;margin:0!important;padding:4px 6px!important;border-radius:10px!important;
+  }
+  #techZone .tz-trophy{width:25px!important;flex:0 0 25px!important;font-size:20px!important}
+  #techZone .tz-achievement-copy{min-width:0!important;gap:0!important}
+  #techZone .tz-achievement-copy h3{font-size:9px!important;line-height:1!important}
+  #techZone .tz-achievement-copy strong{font-size:14px!important;line-height:1!important}
+  #techZone .tz-achievement-copy span{font-size:7px!important;line-height:1!important;white-space:nowrap!important}
+  #techZone .tz-achievement-progress{min-width:28px!important}
+  #techZone .tz-progress{height:5px!important}
+  #techZone .tz-achievement-progress small{font-size:6px!important;line-height:1!important;margin-top:2px!important}
+  #techZone .tz-achievement-arrow{font-size:20px!important}
+  #techZone .tz-note{display:none!important}
+}
+@media(max-width:680px) and (max-height:720px){
+  #menuPanel>.menu{grid-auto-rows:clamp(48px,6.8svh,55px)!important}
+  #menuPanel>.menu>.module .symbol,
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+  #menuPanel>.menu>.module .symbol svg,
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol svg{width:35px!important;height:35px!important}
+  #techZone .tz-shell{padding:5px 6px!important;gap:3px!important}
+  #techZone .tz-achievement{min-height:35px!important;max-height:38px!important}
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
