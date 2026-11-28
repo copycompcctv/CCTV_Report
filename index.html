@@ -2054,7 +2054,7 @@ body.app-menu-view::before{
     align-self:start!important;min-width:0!important;
     font-size:10px!important;line-height:1.2!important;
   }
-  #techZone .tz-card button,#techZone .tz-card .tz-action{
+  #techZone .tz-card>button,#techZone .tz-card>.tz-action{
     grid-column:3!important;grid-row:1 / span 2!important;
     justify-self:end!important;align-self:center!important;
     min-height:30px!important;height:30px!important;margin:0!important;
@@ -2542,13 +2542,38 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   function drawQuiz(){
     var q=document.getElementById('tzQuestion'),opts=document.getElementById('tzOptions'),feedback=document.getElementById('tzQuizFeedback'),intro=document.getElementById('tzQuizIntro');
     if(!q||!opts)return;
-    q.textContent=quiz.q;opts.innerHTML='';
-    quiz.a.forEach(function(label,i){var b=document.createElement('button');b.type='button';b.textContent=String.fromCharCode(65+i)+'. '+label;b.setAttribute('data-tz-answer',String(i));opts.appendChild(b)});
-    if(getNum(answeredKey)){feedback.textContent='Tantangan hari ini sudah diselesaikan. Besok ada pertanyaan baru!';Array.prototype.forEach.call(opts.children,function(b){b.disabled=true});if(intro)intro.textContent='Kamu sudah menyelesaikan kuis hari ini.'}
+    q.textContent=quiz.q;
+    opts.replaceChildren();
+    if(feedback)feedback.textContent='';
+    quiz.a.forEach(function(label,i){
+      var b=document.createElement('button');
+      b.type='button';
+      b.textContent=String.fromCharCode(65+i)+'. '+label;
+      b.setAttribute('data-tz-answer',String(i));
+      opts.appendChild(b);
+    });
+    if(getNum(answeredKey)){
+      if(feedback)feedback.textContent='Tantangan hari ini sudah diselesaikan. Besok ada pertanyaan baru!';
+      Array.prototype.forEach.call(opts.children,function(b){b.disabled=true});
+      if(intro)intro.textContent='Kamu sudah menyelesaikan kuis hari ini.';
+    }
   }
   root.addEventListener('click',function(e){
     var toggle=e.target.closest('[data-tz-toggle]');
-    if(toggle){var panel=document.getElementById(toggle.getAttribute('data-tz-toggle'));if(panel){panel.classList.toggle('is-open');if(panel.id==='tzQuizPanel')drawQuiz()}return}
+    if(toggle&&root.contains(toggle)){
+      e.preventDefault();
+      e.stopPropagation();
+      var panel=document.getElementById(toggle.getAttribute('data-tz-toggle'));
+      if(panel&&root.contains(panel)){
+        var shouldOpen=!panel.classList.contains('is-open');
+        root.querySelectorAll('.tz-panel.is-open').forEach(function(openPanel){openPanel.classList.remove('is-open')});
+        if(shouldOpen){
+          panel.classList.add('is-open');
+          if(panel.id==='tzQuizPanel')drawQuiz();
+        }
+      }
+      return;
+    }
     var answer=e.target.closest('[data-tz-answer]');
     if(answer){
       var feedback=document.getElementById('tzQuizFeedback'),opts=document.getElementById('tzOptions');
