@@ -2131,6 +2131,88 @@ body.login-view #loginPanel .password-wrap input::placeholder{
 body.login-view #loginPanel .password-wrap button{color:#63d7ff!important}
 </style>
 
+
+<style id="copy-computer-shared-login-brand-header-v1">
+/* Header login: satu sistem dengan dashboard, tanpa tombol keluar. */
+body.login-view main>.welcome-brand{
+  box-sizing:border-box!important;width:min(440px,100%)!important;
+  margin:0 auto 16px!important;padding:0 8px!important;
+  display:grid!important;
+  grid-template-columns:68px minmax(0,1fr)!important;
+  grid-template-areas:"logo brand-title" "logo brand-subtitle" "info info"!important;
+  column-gap:10px!important;row-gap:2px!important;align-items:center!important;
+  text-align:left!important;
+}
+body.login-view main>.welcome-brand::before{
+  content:"COPY COMPUTER"!important;grid-area:brand-title!important;
+  display:block!important;align-self:end!important;
+  color:#35d9ff!important;font-size:clamp(19px,5vw,24px)!important;
+  font-weight:900!important;letter-spacing:-.035em!important;line-height:1!important;
+  white-space:nowrap!important;text-shadow:0 1px 8px rgba(0,15,55,.6)!important;
+}
+body.login-view main>.welcome-brand::after{
+  content:"BUSINESS MANAGEMENT SYSTEM"!important;grid-area:brand-subtitle!important;
+  display:block!important;align-self:start!important;color:#b8eaff!important;
+  font-size:clamp(8px,2.35vw,11px)!important;font-weight:800!important;
+  letter-spacing:.055em!important;line-height:1.15!important;white-space:nowrap!important;
+  text-shadow:0 1px 7px rgba(0,15,55,.65)!important;
+}
+body.login-view main>.welcome-brand .welcome-logo{
+  grid-area:logo!important;width:66px!important;height:48px!important;
+  margin:0!important;padding:0!important;justify-self:start!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+body.login-view main>.welcome-brand .welcome-logo:before{display:none!important}
+body.login-view main>.welcome-brand .welcome-logo img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+}
+body.login-view main>.welcome-brand .welcome-info{
+  grid-area:info!important;display:block!important;width:100%!important;
+  margin:9px 0 0!important;padding:0!important;
+}
+body.login-view main>.welcome-brand .date-time-row{display:none!important}
+body.login-view main>.welcome-brand #welcomeDateTime{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;margin:0!important;padding:0 2px!important;
+  color:#aeeaff!important;font-size:clamp(10px,2.8vw,12px)!important;
+  font-weight:750!important;line-height:1.25!important;letter-spacing:.015em!important;
+  text-align:right!important;white-space:nowrap!important;
+  text-shadow:0 1px 6px rgba(0,10,45,.9)!important;
+}
+body.login-view #loginPanel .welcome-footer{
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+  justify-content:center!important;align-items:center!important;gap:7px!important;
+  width:100%!important;max-width:100%!important;margin:16px auto 0!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  color:#d9efff!important;white-space:nowrap!important;
+}
+body.login-view #loginPanel .welcome-footer strong{
+  font-size:10px!important;letter-spacing:.18em!important;font-weight:900!important;
+}
+body.login-view #loginPanel .welcome-footer span{
+  display:inline!important;font-size:9px!important;letter-spacing:.06em!important;
+  color:#b8d9ff!important;white-space:nowrap!important;
+}
+body.login-view #loginPanel .welcome-footer span:before{
+  content:"|";display:inline-block;margin-right:7px;color:#58d8ff!important;
+}
+@media(max-width:680px){
+  body.login-view main>.welcome-brand{width:min(420px,100%)!important;margin:0 auto 14px!important;padding:0 5px!important;grid-template-columns:58px minmax(0,1fr)!important;column-gap:9px!important}
+  body.login-view main>.welcome-brand .welcome-logo{width:56px!important;height:42px!important}
+  body.login-view main>.welcome-brand::before{font-size:clamp(18px,5.1vw,22px)!important}
+  body.login-view main>.welcome-brand::after{font-size:clamp(7px,2.25vw,9px)!important;letter-spacing:.045em!important}
+  body.login-view main>.welcome-brand .welcome-info{margin-top:8px!important}
+  body.login-view main>.welcome-brand #welcomeDateTime{font-size:10px!important}
+  body.login-view #loginPanel .welcome-footer{gap:5px!important;margin-top:14px!important}
+  body.login-view #loginPanel .welcome-footer strong{font-size:9px!important;letter-spacing:.14em!important}
+  body.login-view #loginPanel .welcome-footer span{font-size:8px!important;letter-spacing:.035em!important}
+  body.login-view #loginPanel .welcome-footer span:before{margin-right:5px}
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
@@ -2165,7 +2247,7 @@ body.login-view #loginPanel .password-wrap button{color:#63d7ff!important}
     </button>
     <p id="homeInstallHint" class="home-install-hint" hidden></p>
   </div>
-  <div class="welcome-footer"><strong>COPY COMPUTER</strong><span>IT SOLUTIONS © 2026</span></div>
+  <div class="welcome-footer"><strong>COPY COMPUTER</strong><span>IT SOLUTION © 2026</span></div>
 </section>
 <div class="menu-toolbar"><button id="lockButton" class="lock-btn" type="button" title="Keluar" aria-label="Keluar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.2 5.8a9 9 0 1 0 11.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keluar</span></button></div>
 <section id="menuPanel" hidden>
