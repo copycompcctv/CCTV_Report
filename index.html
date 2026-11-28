@@ -1225,6 +1225,10 @@ body.app-menu-view::before{
 #techZone .tz-wide{grid-column:span 2}
 #techZone .tz-panel{display:none;position:relative;z-index:2;margin-top:13px;padding-top:12px;border-top:1px solid rgba(111,205,255,.2)}
 #techZone .tz-panel.is-open{display:block}
+#techZone .tz-grid{align-items:start}
+#techZone .tz-card{align-self:start}
+#techZone .tz-quiz-progress{margin:0 0 7px!important;color:#7fe7ff!important;font-size:11px!important;font-weight:800}
+#techZone #tzQuizNext[hidden]{display:none!important}
 #techZone .tz-question{color:#fff;font-size:13px;font-weight:750;margin:0 0 10px}
 #techZone .tz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #techZone .tz-options button{margin:0;justify-content:flex-start;text-align:left;background:rgba(9,39,89,.88);min-height:39px}
@@ -2475,8 +2479,10 @@ body.app-menu-view main>.welcome-brand .date-time-row{
         <p>Tantangan seru setiap hari</p>
         <button type="button" data-tz-toggle="tzQuizPanel">Mulai kuis <span>→</span></button>
         <div class="tz-panel" id="tzQuizPanel">
+          <p class="tz-quiz-progress" id="tzQuizProgress">5 soal pilihan ganda setiap hari</p>
           <p class="tz-question" id="tzQuestion"></p>
           <div class="tz-options" id="tzOptions"></div>
+          <button type="button" id="tzQuizNext" hidden>Soal berikutnya →</button>
           <div class="tz-feedback" id="tzQuizFeedback" aria-live="polite"></div>
         </div>
       </article>
@@ -2630,13 +2636,18 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
     if(txt)txt.textContent=level===4?'Keren! Kamu sudah mencapai level tertinggi saat ini.':(ceilings[level]-xp)+' XP lagi menuju '+names[level+1]+'.';
     if(prog)prog.textContent='Level '+level+' · '+names[level];
   }
-  var quizDate=todayKey(),daySeed=Number(quizDate.replace(/-/g,''))||1,quiz=quizBank[daySeed%quizBank.length],answeredKey='cc_tech_quiz_done_'+quizDate;
+  var quizDate=todayKey(),daySeed=Number(quizDate.replace(/-/g,''))||1;
+  var quizOrder=quizBank.map(function(_,i){return i}).sort(function(a,b){return ((a+daySeed)%quizBank.length)-((b+daySeed)%quizBank.length)});
+  var quizIndex=0,quiz=quizBank[quizOrder[quizIndex]],answeredKey='cc_tech_quiz_v2_done_'+quizDate;
   function drawQuiz(){
-    var q=document.getElementById('tzQuestion'),opts=document.getElementById('tzOptions'),feedback=document.getElementById('tzQuizFeedback'),intro=document.getElementById('tzQuizIntro');
+    var q=document.getElementById('tzQuestion'),opts=document.getElementById('tzOptions'),feedback=document.getElementById('tzQuizFeedback'),intro=document.getElementById('tzQuizIntro'),progress=document.getElementById('tzQuizProgress'),next=document.getElementById('tzQuizNext');
     if(!q||!opts)return;
+    quiz=quizBank[quizOrder[quizIndex]];
     q.textContent=quiz.q;
     opts.replaceChildren();
     if(feedback)feedback.textContent='';
+    if(progress)progress.textContent='Soal '+(quizIndex+1)+' dari '+quizBank.length;
+    if(next)next.hidden=true;
     quiz.a.forEach(function(label,i){
       var b=document.createElement('button');
       b.type='button';
@@ -2645,10 +2656,21 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
       opts.appendChild(b);
     });
     if(getNum(answeredKey)){
-      if(feedback)feedback.textContent='Tantangan hari ini sudah diselesaikan. Besok ada pertanyaan baru!';
+      if(feedback)feedback.textContent='Kuis hari ini sudah selesai. Besok ada 5 soal baru!';
+      if(progress)progress.textContent='5 dari 5 soal selesai';
       Array.prototype.forEach.call(opts.children,function(b){b.disabled=true});
+      if(next)next.hidden=true;
       if(intro)intro.textContent='Kamu sudah menyelesaikan kuis hari ini.';
     }
+  }
+  function finishQuiz(){
+    var feedback=document.getElementById('tzQuizFeedback'),opts=document.getElementById('tzOptions'),progress=document.getElementById('tzQuizProgress'),next=document.getElementById('tzQuizNext');
+    setVal(answeredKey,1);
+    if(opts)Array.prototype.forEach.call(opts.children,function(b){b.disabled=true});
+    if(next)next.hidden=true;
+    if(progress)progress.textContent='5 dari 5 soal selesai';
+    if(feedback)feedback.textContent='Luar biasa! Semua 5 soal selesai. Bonus +10 XP.';
+    if(window.CC_TechProfile)window.CC_TechProfile.award('quiz_correct','quiz:'+todayKey()+':v2').then(function(r){if(!r.awarded&&feedback)feedback.textContent='Kuis selesai. XP untuk tantangan ini sudah pernah diberikan.'}).catch(function(){if(feedback)feedback.textContent='Kuis selesai, tetapi XP belum tersimpan. Periksa koneksi lalu coba lagi.'});
   }
   root.addEventListener('click',function(e){
     var toggle=e.target.closest('[data-tz-toggle]');
@@ -2658,7 +2680,11 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
       var panel=document.getElementById(toggle.getAttribute('data-tz-toggle'));
       if(panel&&root.contains(panel)){
         var shouldOpen=!panel.classList.contains('is-open');
-        root.querySelectorAll('.tz-panel.is-open').forEach(function(openPanel){openPanel.classList.remove('is-open')});
+        if(panel.id==='tzTtsPanel'||panel.id==='tzQuizPanel'){
+          ['tzTtsPanel','tzQuizPanel'].forEach(function(id){var gamePanel=document.getElementById(id);if(gamePanel)gamePanel.classList.remove('is-open')});
+        }else{
+          root.querySelectorAll('.tz-panel.is-open').forEach(function(openPanel){openPanel.classList.remove('is-open')});
+        }
         if(shouldOpen){
           panel.classList.add('is-open');
           if(panel.id==='tzQuizPanel')drawQuiz();
@@ -2668,13 +2694,19 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
     }
     var answer=e.target.closest('[data-tz-answer]');
     if(answer){
-      var feedback=document.getElementById('tzQuizFeedback'),opts=document.getElementById('tzOptions');
-      if(getNum(answeredKey)){feedback.textContent='Kuis hari ini sudah selesai.';return}
+      var feedback=document.getElementById('tzQuizFeedback'),opts=document.getElementById('tzOptions'),next=document.getElementById('tzQuizNext');
+      if(getNum(answeredKey)){if(feedback)feedback.textContent='Kuis hari ini sudah selesai.';return}
       if(Number(answer.getAttribute('data-tz-answer'))===quiz.c){
-        feedback.textContent='Benar! '+quiz.why+' +10 XP';setVal(answeredKey,1);if(window.CC_TechProfile)window.CC_TechProfile.award('quiz_correct','quiz:'+todayKey()).then(function(r){if(!r.awarded)feedback.textContent='Kuis ini sudah mendapat XP sebelumnya.'}).catch(function(){feedback.textContent='Jawaban benar, tetapi XP belum tersimpan. Muat ulang lalu coba lagi.'});
+        if(feedback)feedback.textContent='Benar! '+quiz.why;
         Array.prototype.forEach.call(opts.children,function(b){b.disabled=true});
-        var intro=document.getElementById('tzQuizIntro');if(intro)intro.textContent='Tantangan hari ini selesai. Sampai jumpa besok!';
-      }else{feedback.textContent='Belum tepat. Coba pikirkan lagi!';answer.disabled=true}
+        if(quizIndex===quizBank.length-1){finishQuiz()}
+        else if(next){next.hidden=false;next.textContent='Soal berikutnya →'}
+      }else{if(feedback)feedback.textContent='Belum tepat. Coba pikirkan lagi!';answer.disabled=true}
+      return;
+    }
+    var nextQuiz=e.target.closest('#tzQuizNext');
+    if(nextQuiz&&root.contains(nextQuiz)){
+      if(quizIndex<quizBank.length-1){quizIndex++;drawQuiz()}
       return;
     }
     var check=e.target.closest('[data-tz-check]');
