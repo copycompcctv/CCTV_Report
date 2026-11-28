@@ -2963,7 +2963,6 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
  function ensureBoardRealtime(){
   if(state.channel)return;
   state.channel=client.channel('tech-zone-leaderboard-live')
-   .on('postgres_changes',{event:'*',schema:'public',table:'tech_zone_profiles'},function(){scheduleBoardRefresh()})
    .on('postgres_changes',{event:'INSERT',schema:'public',table:'tech_zone_xp_events'},function(){scheduleBoardRefresh()})
    .subscribe();
  }
