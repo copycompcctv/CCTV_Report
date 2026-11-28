@@ -416,6 +416,14 @@ body .status-main>p{flex:0 0 auto!important}
   body .status-date-compact{text-align:left!important;font-size:11px!important}
 }
 </style>
+
+<style id="copy-computer-date-under-brand-status-v3">
+/* Tanggal/jam tepat di bawah BUSINESS MANAGEMENT SYSTEM, sejajar kiri dengan teks brand. */
+body .status-brand{grid-template-columns:66px minmax(0,1fr)!important;grid-template-areas:"logo title" "logo date"!important;align-items:center!important;row-gap:2px!important}
+body .status-info{grid-area:date!important;width:100%!important;margin:2px 0 0!important;padding:0!important;align-self:start!important;text-align:left!important}
+body .status-date-compact{display:block!important;width:100%!important;margin:0!important;padding:0!important;text-align:left!important;white-space:nowrap!important}
+@media(max-width:680px){body .status-brand{grid-template-columns:56px minmax(0,1fr)!important;grid-template-areas:"logo title" "logo date"!important;row-gap:2px!important}body .status-info{margin-top:2px!important}body .status-date-compact{font-size:10px!important;text-align:left!important}}
+</style>
 </head><body>
 <main class="status-main">
 <section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
