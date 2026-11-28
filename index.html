@@ -1455,5 +1455,75 @@ if(homeInstallBtn&&!isStandalone){
 })();
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
 </script>
+
+<script id="copy-computer-tech-zone-logic">
+(function(){
+  'use strict';
+  var root=document.getElementById('techZone');
+  if(!root)return;
+  var quizBank=[
+    {q:'Komponen apa yang menyimpan data sementara saat komputer berjalan?',a:['SSD','RAM','Power Supply','Motherboard'],c:1,why:'RAM menyimpan data sementara yang sedang digunakan komputer.'},
+    {q:'Perangkat apa yang membagikan koneksi jaringan ke beberapa perangkat?',a:['Router','Monitor','Keyboard','Scanner'],c:0,why:'Router mengarahkan lalu lintas data antarjaringan dan perangkat.'},
+    {q:'Apa kepanjangan dari UPS dalam instalasi komputer?',a:['Universal Power System','Uninterruptible Power Supply','Unified Processing System','User Power Source'],c:1,why:'UPS memberi daya cadangan sementara ketika listrik utama terputus.'},
+    {q:'Kabel jaringan Ethernet yang umum dipakai pada LAN memakai konektor apa?',a:['HDMI','USB-C','RJ45','VGA'],c:2,why:'Kabel Ethernet twisted-pair umumnya memakai konektor RJ45.'},
+    {q:'Perangkat yang merekam dan mengelola kamera CCTV analog umumnya disebut?',a:['DVR','GPU','NIC','KVM'],c:0,why:'DVR merekam video dari kamera CCTV analog.'}
+  ];
+  function todayKey(){var d=new Date();return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(d)}
+  function getNum(k){try{return Math.max(0,Number(localStorage.getItem(k))||0)}catch(e){return 0}}
+  function setVal(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}
+  function addXP(n){setVal('cc_tech_xp',getNum('cc_tech_xp')+n);renderXP()}
+  function renderXP(){
+    var xp=getNum('cc_tech_xp'),level=xp>=300?4:xp>=150?3:xp>=60?2:1;
+    var names=['','Junior Technician','Skilled Technician','Expert Technician','Master Technician'];
+    var floors=[0,0,60,150,300],ceilings=[60,60,150,300,500];
+    var pct=Math.min(100,Math.round((xp-floors[level])/(ceilings[level]-floors[level])*100));
+    var out=document.getElementById('tzXp'),bar=document.getElementById('tzProgress'),txt=document.getElementById('tzLevelText'),prog=document.getElementById('tzLevelProgress');
+    if(out)out.textContent=xp+' XP';
+    if(bar)bar.style.width=pct+'%';
+    if(txt)txt.textContent=level===4?'Keren! Kamu sudah mencapai level tertinggi saat ini.':(ceilings[level]-xp)+' XP lagi menuju '+names[level+1]+'.';
+    if(prog)prog.textContent='Level '+level+' · '+names[level];
+  }
+  var quizDate=todayKey(),daySeed=Number(quizDate.replace(/-/g,''))||1,quiz=quizBank[daySeed%quizBank.length],answeredKey='cc_tech_quiz_done_'+quizDate;
+  function drawQuiz(){
+    var q=document.getElementById('tzQuestion'),opts=document.getElementById('tzOptions'),feedback=document.getElementById('tzQuizFeedback'),intro=document.getElementById('tzQuizIntro');
+    if(!q||!opts)return;
+    q.textContent=quiz.q;opts.innerHTML='';
+    quiz.a.forEach(function(label,i){var b=document.createElement('button');b.type='button';b.textContent=String.fromCharCode(65+i)+'. '+label;b.setAttribute('data-tz-answer',String(i));opts.appendChild(b)});
+    if(getNum(answeredKey)){feedback.textContent='Tantangan hari ini sudah diselesaikan. Besok ada pertanyaan baru!';Array.prototype.forEach.call(opts.children,function(b){b.disabled=true});if(intro)intro.textContent='Kamu sudah menyelesaikan kuis hari ini.'}
+  }
+  root.addEventListener('click',function(e){
+    var toggle=e.target.closest('[data-tz-toggle]');
+    if(toggle){var panel=document.getElementById(toggle.getAttribute('data-tz-toggle'));if(panel){panel.classList.toggle('is-open');if(panel.id==='tzQuizPanel')drawQuiz()}return}
+    var answer=e.target.closest('[data-tz-answer]');
+    if(answer){
+      var feedback=document.getElementById('tzQuizFeedback'),opts=document.getElementById('tzOptions');
+      if(getNum(answeredKey)){feedback.textContent='Kuis hari ini sudah selesai.';return}
+      if(Number(answer.getAttribute('data-tz-answer'))===quiz.c){
+        feedback.textContent='Benar! '+quiz.why+' +10 XP';setVal(answeredKey,1);addXP(10);
+        Array.prototype.forEach.call(opts.children,function(b){b.disabled=true});
+        var intro=document.getElementById('tzQuizIntro');if(intro)intro.textContent='Tantangan hari ini selesai. Sampai jumpa besok!';
+      }else{feedback.textContent='Belum tepat. Coba pikirkan lagi!';answer.disabled=true}
+      return;
+    }
+    var check=e.target.closest('[data-tz-check]');
+    if(check){
+      var id=check.getAttribute('data-tz-check'),field=document.getElementById('tzTts'+id),feedback=document.getElementById('tzTtsFeedback');
+      var answers={1:['router'],2:['processor','prosesor'],3:['dvr']};
+      if(!field||!feedback)return;
+      var val=field.value.trim().toLowerCase().replace(/[^a-z]/g,'');
+      if(answers[id].indexOf(val)>=0){field.disabled=true;check.disabled=true;check.textContent='✓';field.style.borderColor='#39dcae';feedback.textContent='Tepat! '+(id==='1'?'Router membagikan koneksi jaringan.':id==='2'?'Processor menjalankan instruksi komputer.':'DVR merekam video CCTV.');}
+      else{feedback.textContent='Belum tepat. Periksa lagi jawabannya.';field.focus()}
+      var fields=[1,2,3].map(function(n){return document.getElementById('tzTts'+n)});
+      if(fields.every(function(x){return x&&x.disabled})){
+        var key='cc_tech_tts_done_'+todayKey();
+        if(!getNum(key)){setVal(key,1);addXP(15);feedback.textContent='Semua jawaban benar! Bonus +15 XP. Mantap!'}
+        else feedback.textContent='Semua jawaban benar! Tantangan TTS hari ini sudah pernah mendapat poin.';
+      }
+    }
+  });
+  renderXP();
+})();
+</script>
+
 </body>
 </html>
