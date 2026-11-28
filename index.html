@@ -2697,20 +2697,15 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
 </script>
 
 
-<script id="copy-computer-tech-zone-profiles-rating-logic-v1">
+<script id="copy-computer-tech-zone-profiles-rating-v2">
 (function(){
  'use strict';
  var root=document.getElementById('techZone');
  if(!root||!window.supabase||!window.supabase.createClient)return;
  var client=window.CC_TechSupabase||window.supabase.createClient('https://ogolkyowgvypstjmxxde.supabase.co','sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn');
- var state={profile:null,deviceKey:null,profiles:[],events:[],ready:false,pendingToggle:null};
+ var state={profile:null,profiles:[],events:[],pendingToggle:null};
  function el(id){return document.getElementById(id)}
  function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- function deviceKey(){
-  var key=localStorage.getItem('cc_tech_device_key');
-  if(!key){key=window.crypto&&crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});localStorage.setItem('cc_tech_device_key',key)}
-  return key;
- }
  function levelInfo(xp){
   xp=Math.max(0,Number(xp)||0);
   var levels=[{min:0,max:60,name:'Junior Technician'},{min:60,max:150,name:'Skilled Technician'},{min:150,max:300,name:'Expert Technician'},{min:300,max:500,name:'Master Technician'}];
@@ -2718,9 +2713,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   return {level:i+1,name:cur.name,pct:i===3?100:Math.min(100,Math.round((xp-cur.min)/(cur.max-cur.min)*100)),next:i===3?0:cur.max-xp};
  }
  function renderSummary(){
-  var p=state.profile;
-  var xp=el('tzXp'),prog=el('tzLevelProgress'),bar=el('tzProgress'),txt=el('tzLevelText');
-  if(!p){if(xp)xp.textContent='0 XP';if(prog)prog.textContent='Profil belum dibuat';if(bar)bar.style.width='0%';if(txt)txt.textContent='Buat profil untuk mulai mengumpulkan poin.';return}
+  var p=state.profile,xp=el('tzXp'),prog=el('tzLevelProgress'),bar=el('tzProgress'),txt=el('tzLevelText');
+  if(!p){if(xp)xp.textContent='0 XP';if(prog)prog.textContent='Pilih profil teknisi';if(bar)bar.style.width='0%';if(txt)txt.textContent='Pilih profil untuk mulai mengumpulkan poin.';return}
   var info=levelInfo(p.total_xp);
   if(xp)xp.textContent=(Number(p.total_xp)||0)+' XP';
   if(prog)prog.textContent='Level '+info.level+' · '+info.name;
@@ -2728,88 +2722,118 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   if(txt)txt.textContent=info.next?info.next+' XP lagi menuju level berikutnya.':'Level tertinggi tercapai!';
  }
  function modalMarkup(){
-  var profile=document.createElement('div');profile.id='tzProfileModal';profile.innerHTML=
-   '<section class="tz-dialog" role="dialog" aria-modal="true" aria-labelledby="tzProfileTitle">'+
-    '<div class="tz-dialog-head"><h3 id="tzProfileTitle">Buat Profil Teknisi</h3><button class="tz-dialog-close" type="button" data-tz-close-profile aria-label="Tutup">×</button></div>'+
-    '<form class="tz-profile-form" id="tzProfileForm">'+
-     '<div><label for="tzProfileName">NAMA TEKNISI</label><input id="tzProfileName" type="text" maxlength="40" minlength="2" placeholder="Masukkan nama kamu" autocomplete="name" required></div>'+
-     '<div><label>FOTO PROFIL</label><div class="tz-avatar-picker"><img class="tz-avatar-preview" id="tzAvatarPreview" alt="Pratinjau foto profil" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 80 80%27%3E%3Ccircle cx=%2740%27 cy=%2740%27 r=%2740%27 fill=%27%230c4b91%27/%3E%3Ctext x=%2740%27 y=%2751%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27white%27%3E%F0%9F%91%A4%3C/text%3E%3C/svg%3E"><div style="min-width:0;flex:1"><input id="tzAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" required><p class="tz-profile-hint">JPG, PNG, atau WebP · maksimal 2 MB</p></div></div></div>'+
-     '<p class="tz-profile-hint">Profil ini akan dipakai untuk TTS, Kuis Harian, XP, level, dan ranking di perangkat ini.</p>'+
-     '<p class="tz-profile-error" id="tzProfileError" aria-live="polite"></p>'+
-     '<button class="tz-profile-submit" id="tzProfileSubmit" type="submit">Simpan Profil & Mulai</button>'+
-    '</form>'+
-   '</section>';
+  var profile=document.createElement('div');profile.id='tzProfileModal';
+  profile.innerHTML='<section class="tz-dialog" role="dialog" aria-modal="true" aria-labelledby="tzProfileTitle"><div class="tz-dialog-head"><h3 id="tzProfileTitle">Pilih Profil Teknisi</h3><button class="tz-dialog-close" type="button" data-tz-close-profile aria-label="Tutup">×</button></div><div id="tzProfileContent"></div></section>';
   document.body.appendChild(profile);
-  var rating=document.createElement('div');rating.id='tzRatingModal';rating.innerHTML='<section class="tz-dialog tz-rating-dialog" role="dialog" aria-modal="true" aria-labelledby="tzRatingHeading"><div class="tz-rating-top"><div class="tz-rating-brand"><div class="tz-rating-brand-icon">🎮</div><div><h2 id="tzRatingHeading">TECH <span style="color:#26d7ff">ZONE</span></h2><p>Belajar, Bermain dan Tingkatkan Skillmu!</p></div></div><button class="tz-dialog-close" type="button" data-tz-close-rating aria-label="Tutup">×</button></div><div class="tz-rating-nav"><span>🏆 Rating Teknisi</span><span>▥ Kuis & TTS</span><span>★ Pencapaian</span></div><div class="tz-rating-title"><strong>🏆 Rating Pencapaian Teknisi</strong><span>Prestasi dan aktivitas setiap teknisi Copy Computer</span></div><div class="tz-rating-cards" id="tzRatingCards"></div><div class="tz-rating-lower"><section class="tz-rating-box"><h3>▥ Peringkat Teknisi</h3><div id="tzLeaderboard"></div></section><section class="tz-rating-box"><h3>▥ Statistik Pencapaian · 7 Hari</h3><div class="tz-stat-grid" id="tzRatingStats"></div><div class="tz-rating-foot"><span id="tzRatingCurrent">Pencapaian tersimpan di akun Copy Computer.</span><button class="tz-rating-cta" type="button" id="tzCreateProfileFromRating">Buat Profil</button></div></section></div></section>';
+  var rating=document.createElement('div');rating.id='tzRatingModal';
+  rating.innerHTML='<section class="tz-dialog tz-rating-dialog" role="dialog" aria-modal="true" aria-labelledby="tzRatingHeading"><div class="tz-rating-top"><div class="tz-rating-brand"><div class="tz-rating-brand-icon">🎮</div><div><h2 id="tzRatingHeading">TECH <span style="color:#26d7ff">ZONE</span></h2><p>Belajar, Bermain dan Tingkatkan Skillmu!</p></div></div><button class="tz-dialog-close" type="button" data-tz-close-rating aria-label="Tutup">×</button></div><div class="tz-rating-nav"><span>🏆 Rating Teknisi</span><span>▥ Kuis & TTS</span><span>★ Pencapaian</span></div><div class="tz-rating-title"><strong>🏆 Rating Pencapaian Teknisi</strong><span>Prestasi dan aktivitas setiap teknisi Copy Computer</span></div><div class="tz-rating-cards" id="tzRatingCards"></div><div class="tz-rating-lower"><section class="tz-rating-box"><h3>▥ Peringkat Teknisi</h3><div id="tzLeaderboard"></div></section><section class="tz-rating-box"><h3>▥ Statistik Pencapaian · 7 Hari</h3><div class="tz-stat-grid" id="tzRatingStats"></div><div class="tz-rating-foot"><span id="tzRatingCurrent">Pencapaian tersimpan online di akun Copy Computer.</span><button class="tz-rating-cta" type="button" id="tzCreateProfileFromRating">Tambah Profil</button></div></section></div></section>';
   document.body.appendChild(rating);
   profile.querySelector('[data-tz-close-profile]').addEventListener('click',closeProfile);
   profile.addEventListener('click',function(e){if(e.target===profile)closeProfile()});
   rating.querySelector('[data-tz-close-rating]').addEventListener('click',closeRating);
   rating.addEventListener('click',function(e){if(e.target===rating)closeRating()});
-  el('tzCreateProfileFromRating').addEventListener('click',function(){closeRating();openProfile(null)});
-  el('tzAvatarFile').addEventListener('change',function(){
-   var file=this.files&&this.files[0];if(!file)return;
-   if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>2097152){el('tzProfileError').textContent='Pilih JPG, PNG, atau WebP dengan ukuran maksimal 2 MB.';this.value='';return}
+  el('tzCreateProfileFromRating').addEventListener('click',function(){closeRating();openCreateProfile(null)});
+  profile.addEventListener('click',function(e){
+   var choice=e.target.closest('[data-tz-profile-choice]');
+   if(choice){e.preventDefault();renderPin(choice.getAttribute('data-tz-profile-choice'));return}
+   var back=e.target.closest('[data-tz-back-picker]');
+   if(back){e.preventDefault();renderPicker();return}
+  });
+  el('tzProfileContent').addEventListener('submit',function(e){
+   if(e.target.id==='tzProfileForm')saveProfile(e);
+   if(e.target.id==='tzProfilePinForm')verifyPin(e);
+  });
+  el('tzProfileContent').addEventListener('change',function(e){
+   if(e.target.id!=='tzAvatarFile')return;
+   var file=e.target.files&&e.target.files[0];if(!file)return;
+   if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>2097152){el('tzProfileError').textContent='Pilih JPG, PNG, atau WebP dengan ukuran maksimal 2 MB.';e.target.value='';return}
    el('tzProfileError').textContent='';
    var reader=new FileReader();reader.onload=function(){el('tzAvatarPreview').src=reader.result};reader.readAsDataURL(file);
   });
-  el('tzProfileForm').addEventListener('submit',saveProfile);
+  var css=document.createElement('style');css.id='tzProfilePickerStyles';
+  css.textContent='#tzProfileContent{display:grid;gap:12px}.tz-profile-list{display:grid;gap:9px}.tz-profile-choice{display:flex;align-items:center;gap:12px;width:100%;padding:11px;border:1px solid rgba(89,204,255,.48);border-radius:15px;background:rgba(7,47,111,.76);color:#fff;text-align:left;cursor:pointer}.tz-profile-choice:active{transform:scale(.99)}.tz-profile-choice img,.tz-profile-choice .tz-choice-avatar{width:54px;height:54px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #39d8ff;background:#0d4c91;display:grid;place-items:center;font-size:25px}.tz-profile-choice strong{display:block;font-size:15px}.tz-profile-choice small{display:block;margin-top:3px;color:#a9d9f4;font-size:11px}.tz-profile-form input[type=password],.tz-profile-form input[type=text]{width:100%;height:47px;border:1px solid rgba(95,202,255,.55);border-radius:12px;padding:0 13px;background:#061b46;color:#fff;font:600 16px system-ui;outline:none;letter-spacing:.08em}.tz-profile-form input:focus{border-color:#58e3ff;box-shadow:0 0 0 3px rgba(35,190,255,.15)}.tz-profile-form label{display:block;margin:0 0 6px;color:#bfeaff;font-size:12px;font-weight:800;letter-spacing:.04em}.tz-profile-form{display:grid;gap:13px}.tz-profile-hint{color:#b7d9f0;font-size:12px;line-height:1.5;margin:4px 0}.tz-profile-error{color:#ffb8c5;font-size:12px;min-height:16px;margin:0}.tz-profile-submit{width:100%;min-height:46px;border:1px solid #47dcff;border-radius:13px;background:linear-gradient(110deg,#0787e8,#0750b8);color:#fff;font-weight:850;cursor:pointer}.tz-avatar-picker{display:flex;align-items:center;gap:14px;padding:12px;border:1px dashed rgba(97,207,255,.55);border-radius:15px;background:rgba(4,25,69,.55)}.tz-avatar-preview{width:76px;height:76px;flex:none;border:2px solid #39cfff;border-radius:50%;object-fit:cover;background:#0c4b91}.tz-avatar-picker input{width:100%;min-width:0;color:#cbeaff;font-size:11px}';
+  document.head.appendChild(css);
  }
- function openProfile(target){state.pendingToggle=target||null;el('tzProfileError').textContent='';el('tzProfileModal').classList.add('is-open');setTimeout(function(){el('tzProfileName').focus()},80)}
+ function openProfile(target){state.pendingToggle=target||null;el('tzProfileModal').classList.add('is-open');renderPicker()}
+ function openCreateProfile(target){state.pendingToggle=target||null;el('tzProfileModal').classList.add('is-open');renderCreate()}
  function closeProfile(){el('tzProfileModal').classList.remove('is-open')}
  function closeRating(){el('tzRatingModal').classList.remove('is-open')}
+ async function fetchProfiles(){
+  var res=await client.from('tech_zone_profiles').select('id,display_name,avatar_url,total_xp,created_at').order('created_at',{ascending:true}).limit(5);
+  if(res.error)throw res.error;state.profiles=res.data||[];return state.profiles;
+ }
+ async function renderPicker(){
+  var content=el('tzProfileContent');content.innerHTML='<p class="tz-profile-hint">Memuat profil teknisi...</p>';
+  try{
+   var list=await fetchProfiles();
+   if(!list.length){renderCreate();return}
+   content.innerHTML='<p class="tz-profile-hint">Pilih profil kamu untuk melanjutkan. Masukkan PIN pribadi setelah memilih.</p><div class="tz-profile-list">'+list.map(function(p){return '<button type="button" class="tz-profile-choice" data-tz-profile-choice="'+escapeHtml(p.id)+'">'+(p.avatar_url?'<img src="'+escapeHtml(p.avatar_url)+'" alt="">':'<span class="tz-choice-avatar">👤</span>')+'<span style="flex:1;min-width:0"><strong>'+escapeHtml(p.display_name)+'</strong><small>'+Number(p.total_xp||0).toLocaleString('id-ID')+' XP · '+escapeHtml(levelInfo(p.total_xp).name)+'</small></span><span aria-hidden="true">›</span></button>'}).join('')+'</div>'+(list.length<5?'<button class="tz-profile-submit" type="button" data-tz-create-profile>＋ Tambah Profil Teknisi</button>':'<p class="tz-profile-hint">Maksimal 5 profil sudah terdaftar.</p>');
+   var add=content.querySelector('[data-tz-create-profile]');if(add)add.addEventListener('click',function(){renderCreate()});
+  }catch(error){content.innerHTML='<p class="tz-profile-error">Profil gagal dimuat. Periksa koneksi lalu coba lagi.</p><button class="tz-profile-submit" type="button" data-tz-retry>Ulangi</button>';var retry=content.querySelector('[data-tz-retry]');retry.addEventListener('click',renderPicker)}
+ }
+ function renderCreate(){
+  el('tzProfileTitle').textContent='Buat Profil Teknisi';
+  el('tzProfileContent').innerHTML='<form class="tz-profile-form" id="tzProfileForm"><div><label for="tzProfileName">NAMA TEKNISI</label><input id="tzProfileName" type="text" maxlength="40" minlength="2" placeholder="Masukkan nama kamu" autocomplete="name" required></div><div><label>FOTO PROFIL</label><div class="tz-avatar-picker"><img class="tz-avatar-preview" id="tzAvatarPreview" alt="Pratinjau foto profil" src="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 80 80%27%3E%3Ccircle cx=%2740%27 cy=%2740%27 r=%2740%27 fill=%27%230c4b91%27/%3E%3Ctext x=%2740%27 y=%2751%27 font-size=%2738%27 text-anchor=%27middle%27 fill=%27white%27%3E%F0%9F%91%A4%3C/text%3E%3C/svg%3E"><div style="min-width:0;flex:1"><input id="tzAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" required><p class="tz-profile-hint">JPG, PNG, atau WebP · maksimal 2 MB</p></div></div></div><div><label for="tzProfilePin">BUAT PIN 4 ANGKA</label><input id="tzProfilePin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="••••" required></div><div><label for="tzProfilePinConfirm">ULANGI PIN</label><input id="tzProfilePinConfirm" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="new-password" placeholder="••••" required></div><p class="tz-profile-hint">Profil dan pencapaian tersimpan online. Maksimal 5 profil untuk teknisi Copy Computer. PIN jangan dibagikan kepada teknisi lain.</p><p class="tz-profile-error" id="tzProfileError" aria-live="polite"></p><button class="tz-profile-submit" id="tzProfileSubmit" type="submit">Simpan Profil</button><button class="tz-profile-submit" type="button" data-tz-back-picker style="background:rgba(8,37,86,.85)">Kembali</button></form>';
+  el('tzProfileTitle').textContent='Buat Profil Teknisi';
+ }
+ async function renderPin(profileId){
+  var p=state.profiles.find(function(x){return x.id===profileId});if(!p){renderPicker();return}
+  el('tzProfileTitle').textContent='Verifikasi Profil';
+  el('tzProfileContent').innerHTML='<div class="tz-profile-choice" style="cursor:default">'+(p.avatar_url?'<img src="'+escapeHtml(p.avatar_url)+'" alt="">':'<span class="tz-choice-avatar">👤</span>')+'<span><strong>'+escapeHtml(p.display_name)+'</strong><small>Masukkan PIN 4 angka untuk masuk</small></span></div><form class="tz-profile-form" id="tzProfilePinForm"><div><label for="tzProfilePinEntry">PIN PROFIL</label><input id="tzProfilePinEntry" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="••••" required></div><p class="tz-profile-error" id="tzPinError" aria-live="polite"></p><button class="tz-profile-submit" id="tzPinSubmit" type="submit">Lanjutkan</button><button class="tz-profile-submit" type="button" data-tz-back-picker style="background:rgba(8,37,86,.85)">Pilih Profil Lain</button></form>';
+  el('tzProfilePinEntry').focus();
+  el('tzProfilePinForm').dataset.profileId=profileId;
+ }
  async function saveProfile(e){
   e.preventDefault();
-  var name=el('tzProfileName').value.trim(),file=el('tzAvatarFile').files&&el('tzAvatarFile').files[0],btn=el('tzProfileSubmit'),err=el('tzProfileError');
+  var name=el('tzProfileName').value.trim(),file=el('tzAvatarFile').files&&el('tzAvatarFile').files[0],pin=el('tzProfilePin').value,pin2=el('tzProfilePinConfirm').value,btn=el('tzProfileSubmit'),err=el('tzProfileError');
   if(name.length<2){err.textContent='Nama minimal 2 karakter.';return}
   if(!file){err.textContent='Foto profil wajib diunggah.';return}
+  if(!/^\d{4}$/.test(pin)){err.textContent='PIN harus tepat 4 angka.';return}
+  if(pin!==pin2){err.textContent='Konfirmasi PIN tidak sama.';return}
   if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>2097152){err.textContent='Format foto tidak sesuai atau ukuran melebihi 2 MB.';return}
   btn.disabled=true;btn.textContent='Menyimpan profil...';err.textContent='';
   try{
    var sess=await client.auth.getSession(),user=sess.data&&sess.data.session&&sess.data.session.user;
    if(!user)throw new Error('Sesi login tidak ditemukan. Masuk kembali lalu coba lagi.');
    var ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-   var path=user.id+'/'+state.deviceKey+'.'+ext;
-   var up=await client.storage.from('tech-zone-avatars').upload(path,file,{cacheControl:'3600',upsert:true,contentType:file.type});
+   var uid=window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2);
+   var path=user.id+'/'+uid+'.'+ext;
+   var up=await client.storage.from('tech-zone-avatars').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
    if(up.error)throw up.error;
    var pub=client.storage.from('tech-zone-avatars').getPublicUrl(path);
-   var saved=await client.from('tech_zone_profiles').insert({created_by:user.id,device_key:state.deviceKey,display_name:name,avatar_url:pub.data.publicUrl}).select('*').single();
-   if(saved.error){
-    var existing=await client.from('tech_zone_profiles').select('*').eq('device_key',state.deviceKey).maybeSingle();
-    if(existing.data)state.profile=existing.data;else throw saved.error;
-   }else state.profile=saved.data;
-   localStorage.setItem('cc_tech_profile_id',state.profile.id);
-   renderSummary();closeProfile();
+   var saved=await client.rpc('register_tech_zone_profile',{p_display_name:name,p_avatar_url:pub.data.publicUrl,p_pin:pin});
+   if(saved.error)throw saved.error;
+   var result=saved.data&&saved.data.profile;if(!saved.data||!saved.data.success||!result)throw new Error('Profil tidak berhasil dibuat.');
+   state.profile=result;renderSummary();closeProfile();
+   var pending=state.pendingToggle;state.pendingToggle=null;
+   if(pending&&document.contains(pending))pending.click();else showRating();
+  }catch(error){err.textContent=error&&error.message?error.message:'Profil gagal disimpan. Periksa koneksi lalu coba lagi.'}
+  finally{if(document.getElementById('tzProfileSubmit')){btn.disabled=false;btn.textContent='Simpan Profil'}}
+ }
+ async function verifyPin(e){
+  e.preventDefault();
+  var form=e.target,profileId=form.dataset.profileId,pin=el('tzProfilePinEntry').value,btn=el('tzPinSubmit'),err=el('tzPinError');
+  if(!/^\d{4}$/.test(pin)){err.textContent='Masukkan PIN 4 angka.';return}
+  btn.disabled=true;btn.textContent='Memeriksa...';err.textContent='';
+  try{
+   var res=await client.rpc('verify_tech_zone_profile_pin',{p_profile_id:profileId,p_pin:pin});
+   if(res.error)throw res.error;
+   if(!res.data||!res.data.success){err.textContent=res.data&&res.data.message?res.data.message:'PIN tidak sesuai.';return}
+   state.profile=res.data.profile;renderSummary();closeProfile();
    var pending=state.pendingToggle;state.pendingToggle=null;
    if(pending&&document.contains(pending))pending.click();
-   else showRating();
-  }catch(error){err.textContent=error&&error.message?error.message:'Profil gagal disimpan. Periksa koneksi lalu coba lagi.'}
-  finally{btn.disabled=false;btn.textContent='Simpan Profil & Mulai'}
+  }catch(error){err.textContent=error&&error.message?error.message:'Verifikasi PIN gagal. Coba lagi.'}
+  finally{btn.disabled=false;btn.textContent='Lanjutkan'}
  }
- async function loadProfile(){
-  try{
-   state.deviceKey=deviceKey();
-   var sess=await client.auth.getSession(),user=sess.data&&sess.data.session&&sess.data.session.user;
-   if(!user){state.ready=true;return}
-   var res=await client.from('tech_zone_profiles').select('*').eq('device_key',state.deviceKey).maybeSingle();
-   if(res.error)throw res.error;
-   state.profile=res.data||null;
-   state.ready=true;renderSummary();
-  }catch(e){state.ready=true;console.warn('TECH ZONE profile:',e)}
- }
- function levelBadge(xp){return levelInfo(xp).name}
  async function refreshBoard(){
   var p=await client.from('tech_zone_profiles').select('id,display_name,avatar_url,total_xp,created_at').order('total_xp',{ascending:false}).order('created_at',{ascending:true}).limit(50);
-  if(p.error)throw p.error;
-  state.profiles=p.data||[];
+  if(p.error)throw p.error;state.profiles=p.data||[];
   var since=new Date(Date.now()-7*24*60*60*1000).toISOString();
   var ev=await client.from('tech_zone_xp_events').select('profile_id,activity_type,points,created_at').gte('created_at',since);
-  if(ev.error)throw ev.error;
-  state.events=ev.data||[];
+  if(ev.error)throw ev.error;state.events=ev.data||[];
  }
  function renderRating(){
-  var list=state.profiles.slice().sort(function(a,b){return Number(b.total_xp)-Number(a.total_xp)}),top=list.slice(0,5),cards=el('tzRatingCards'),leaders=el('tzLeaderboard');
-  var cardHtml='';
+  var list=state.profiles.slice().sort(function(a,b){return Number(b.total_xp)-Number(a.total_xp)}),top=list.slice(0,5),cards=el('tzRatingCards'),leaders=el('tzLeaderboard'),cardHtml='';
   for(var i=0;i<5;i++){
    var p=top[i];
    if(!p){cardHtml+='<article class="tz-rank-card"><div class="tz-rank-empty"><span style="font-size:28px">👤</span><strong>Slot Teknisi '+(i+1)+'</strong><span>Menunggu profil dibuat</span></div></article>';continue}
@@ -2821,39 +2845,40 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
   var events=state.events,quiz=events.filter(function(x){return x.activity_type==='quiz_correct'}).length,tts=events.filter(function(x){return x.activity_type==='tts_complete'}).length,total=events.reduce(function(a,x){return a+Number(x.points||0)},0);
   var avg=list.length?Math.round(list.reduce(function(a,p){return a+levelInfo(p.total_xp).pct},0)/list.length):0;
   el('tzRatingStats').innerHTML='<div class="tz-stat"><strong>'+avg+'%</strong><span>Rata-rata progres level</span></div><div class="tz-stat"><strong>'+(quiz+tts)+'</strong><span>Aktivitas selesai</span></div><div class="tz-stat"><strong>'+total.toLocaleString('id-ID')+'</strong><span>XP · 7 hari</span></div>';
-  el('tzRatingCurrent').textContent=state.profile?'Profil perangkat ini: '+state.profile.display_name:'Buat profil untuk mulai mencatat pencapaian.';
-  el('tzCreateProfileFromRating').hidden=!!state.profile;
+  el('tzRatingCurrent').textContent=state.profile?'Profil aktif: '+state.profile.display_name:'Pencapaian semua teknisi tersimpan online.';
+  el('tzCreateProfileFromRating').hidden=list.length>=5;
  }
  async function showRating(){
-  el('tzRatingModal').classList.add('is-open');
-  el('tzRatingCards').innerHTML='<p class="tz-profile-hint">Memuat peringkat teknisi...</p>';
+  el('tzRatingModal').classList.add('is-open');el('tzRatingCards').innerHTML='<p class="tz-profile-hint">Memuat peringkat teknisi...</p>';
   try{await refreshBoard();renderRating()}catch(e){el('tzRatingCards').innerHTML='<p class="tz-profile-error">Data peringkat belum dapat dimuat. Periksa koneksi lalu coba lagi.</p>'}
  }
  async function award(type,key){
-  if(!state.profile)throw new Error('Buat profil teknisi terlebih dahulu.');
+  if(!state.profile)throw new Error('Pilih profil teknisi dan masukkan PIN terlebih dahulu.');
   var res=await client.rpc('award_tech_zone_xp',{p_profile_id:state.profile.id,p_activity_key:key,p_activity_type:type});
   if(res.error)throw res.error;
   var row=Array.isArray(res.data)?res.data[0]:res.data;
   if(row){state.profile.total_xp=Number(row.total_xp)||0;renderSummary()}
   return row||{awarded:false,points:0,total_xp:state.profile.total_xp};
  }
- window.CC_TechProfile={award:award,showRating:showRating,refresh:refreshBoard};
+ function clearActiveProfile(){
+  state.profile=null;state.pendingToggle=null;renderSummary();
+ }
+ window.CC_TechProfile={award:award,showRating:showRating,refresh:refreshBoard,chooseProfile:openProfile};
  var achievement=root.querySelector('.tz-achievement');
  if(achievement){achievement.setAttribute('role','button');achievement.setAttribute('tabindex','0');achievement.setAttribute('aria-label','Buka rating pencapaian teknisi')}
  root.addEventListener('click',function(e){
   var t=e.target.closest('[data-tz-toggle]');
   if(t&&root.contains(t)&&['tzTtsPanel','tzQuizPanel'].indexOf(t.getAttribute('data-tz-toggle'))>=0&&!state.profile){
-   e.preventDefault();e.stopImmediatePropagation();
-   if(state.ready)openProfile(t);else loadProfile().then(function(){if(state.profile)t.click();else openProfile(t)});
-   return;
+   e.preventDefault();e.stopImmediatePropagation();openProfile(t);return;
   }
   var achievementTarget=e.target.closest('.tz-achievement');
   if(achievementTarget&&root.contains(achievementTarget)){e.preventDefault();e.stopImmediatePropagation();showRating()}
  },true);
  if(achievement)achievement.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();showRating()}});
- modalMarkup();
- state.deviceKey=deviceKey();
- loadProfile();
+ modalMarkup();renderSummary();
+ client.auth.onAuthStateChange(function(event){
+  if(event==='SIGNED_OUT'){clearActiveProfile();closeProfile()}
+ });
 })();
 </script>
 </body>
