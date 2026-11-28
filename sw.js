@@ -1,11 +1,16 @@
 /* Service worker: membuat aplikasi bisa dibuka tanpa sinyal.
    Naikkan angka versi di bawah setiap kali index.html diubah, supaya HP mengambil versi baru. */
-var CACHE = 'laporan-cctv-v158';
+var CACHE = 'laporan-cctv-v159';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo-copy-computer.PNG', 'copycomputer-tech-bg.jpg', 'assets/backgrounds/app-background.webp', 'assets/backgrounds/app-background-mobile.png', 'cctv.html', 'servisan/index.html', 'servisan/app.html', 'servisan/manifest.webmanifest', 'nota.html', 'operasional.html', 'jadwal.html', 'absensi.html', 'cek-servisan.html'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
-    caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); })
+    caches.open(CACHE).then(function (c) {
+      // Jangan gagalkan pemasangan SW hanya karena satu aset opsional gagal di-cache.
+      return Promise.all(SHELL.map(function (url) {
+        return c.add(url).catch(function () { return null; });
+      }));
+    }).then(function () { return self.skipWaiting(); })
   );
 });
 
