@@ -2405,6 +2405,21 @@ body.app-menu-view main>.welcome-brand .date-time-row{
 </style>
 
 <style id="tech-zone-quiz-retry-style">#techZone #tzQuizRetry[hidden]{display:none!important}#techZone #tzQuizRetry{display:block;width:100%;min-height:42px;margin-top:9px;border:1px solid #4bdcff;border-radius:11px;background:linear-gradient(110deg,#087fc9,#0752a8);color:#fff;font-weight:800}#techZone #tzTtsRetry[hidden]{display:none!important}#techZone #tzTtsRetry{display:block;width:100%;min-height:42px;margin-top:9px;border:1px solid #4bdcff;border-radius:11px;background:linear-gradient(110deg,#087fc9,#0752a8);color:#fff;font-weight:800}</style>
+
+<style id="tech-zone-leaderboard-v3">
+#tzRatingModal .tz-rating-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tzRatingModal .tz-podium-1{border-color:rgba(255,207,67,.9);box-shadow:0 0 22px rgba(255,196,48,.14)}
+#tzRatingModal .tz-podium-2{border-color:rgba(190,218,239,.7)}
+#tzRatingModal .tz-podium-3{border-color:rgba(198,139,89,.75)}
+#tzRatingModal .tz-rank-tabs{display:flex;gap:7px;margin:0 0 10px}
+#tzRatingModal .tz-rank-tabs button{flex:1;min-height:38px;border:1px solid rgba(66,197,255,.4);border-radius:10px;background:rgba(5,36,91,.75);color:#bceaff;font-weight:800;font-size:11px}
+#tzRatingModal .tz-rank-tabs button.is-active{background:linear-gradient(110deg,#078bd0,#0757b6);color:#fff;border-color:#51dfff}
+#tzRatingModal .tz-my-rank{margin:0 0 8px;padding:9px 10px;border:1px solid rgba(73,215,255,.4);border-radius:10px;background:rgba(4,35,85,.65);color:#78e8ff;font-size:12px;font-weight:850}
+#tzRatingModal .tz-leader-row.is-me{background:rgba(14,128,190,.2);border-radius:8px;padding-left:7px;padding-right:7px}
+#tzRatingModal .tz-leader-row.is-me .tz-leader-name{color:#73e8ff;font-weight:900}
+@media(max-width:760px){#tzRatingModal .tz-rating-cards{grid-template-columns:repeat(3,minmax(0,1fr))}#tzRatingModal .tz-rank-card{padding:11px 7px}#tzRatingModal .tz-rank-avatar{width:62px;height:62px}}
+@media(max-width:390px){#tzRatingModal .tz-rating-dialog{padding:12px}#tzRatingModal .tz-rank-card h3{font-size:11px}#tzRatingModal .tz-rank-points{font-size:12px}}
+</style>
 </head>
 <body class="app-booting login-view">
 <main>
@@ -2810,7 +2825,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
  var root=document.getElementById('techZone');
  if(!root||!window.supabase||!window.supabase.createClient)return;
  var client=window.CC_TechSupabase||window.supabase.createClient('https://ogolkyowgvypstjmxxde.supabase.co','sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn');
- var state={profile:null,profiles:[],events:[],pendingToggle:null};
+ var state={profile:null,profiles:[],events:[],pendingToggle:null,range:'all',channel:null,refreshTimer:null};
  function el(id){return document.getElementById(id)}
  function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  function levelInfo(xp){
@@ -2833,12 +2848,18 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   profile.innerHTML='<section class="tz-dialog" role="dialog" aria-modal="true" aria-labelledby="tzProfileTitle"><div class="tz-dialog-head"><h3 id="tzProfileTitle">Pilih Profil Teknisi</h3><button class="tz-dialog-close" type="button" data-tz-close-profile aria-label="Tutup">×</button></div><div id="tzProfileContent"></div></section>';
   document.body.appendChild(profile);
   var rating=document.createElement('div');rating.id='tzRatingModal';
-  rating.innerHTML='<section class="tz-dialog tz-rating-dialog" role="dialog" aria-modal="true" aria-labelledby="tzRatingHeading"><div class="tz-rating-top"><div class="tz-rating-brand"><div class="tz-rating-brand-icon">🎮</div><div><h2 id="tzRatingHeading">TECH <span style="color:#26d7ff">ZONE</span></h2><p>Belajar, Bermain dan Tingkatkan Skillmu!</p></div></div><button class="tz-dialog-close" type="button" data-tz-close-rating aria-label="Tutup">×</button></div><div class="tz-rating-nav"><span>🏆 Rating Teknisi</span><span>▥ Kuis & TTS</span><span>★ Pencapaian</span></div><div class="tz-rating-title"><strong>🏆 Rating Pencapaian Teknisi</strong><span>Prestasi dan aktivitas setiap teknisi Copy Computer</span></div><div class="tz-rating-cards" id="tzRatingCards"></div><div class="tz-rating-lower"><section class="tz-rating-box"><h3>▥ Peringkat Teknisi</h3><div id="tzLeaderboard"></div></section><section class="tz-rating-box"><h3>▥ Statistik Pencapaian · 7 Hari</h3><div class="tz-stat-grid" id="tzRatingStats"></div><div class="tz-rating-foot"><span id="tzRatingCurrent">Pencapaian tersimpan online di akun Copy Computer.</span><button class="tz-rating-cta" type="button" id="tzCreateProfileFromRating">Tambah Profil</button></div></section></div></section>';
+  rating.innerHTML='<section class="tz-dialog tz-rating-dialog" role="dialog" aria-modal="true" aria-labelledby="tzRatingHeading"><div class="tz-rating-top"><div class="tz-rating-brand"><div class="tz-rating-brand-icon">🎮</div><div><h2 id="tzRatingHeading">TECH <span style="color:#26d7ff">ZONE</span></h2><p>Belajar, Bermain dan Tingkatkan Skillmu!</p></div></div><button class="tz-dialog-close" type="button" data-tz-close-rating aria-label="Tutup">×</button></div><div class="tz-rating-nav"><span>🏆 Rating Teknisi</span><span>▥ Kuis & TTS</span><span>★ Pencapaian</span></div><div class="tz-rating-title"><strong>🏆 Leaderboard TECH ZONE</strong><span id="tzRatingStatus">Menghubungkan ke database online...</span></div><div class="tz-rating-cards" id="tzRatingCards"></div><div class="tz-rating-lower"><section class="tz-rating-box"><h3>🏆 Peringkat Teknisi</h3><div class="tz-rank-tabs"><button type="button" class="is-active" data-tz-rank-range="all">Keseluruhan</button><button type="button" data-tz-rank-range="week">Minggu Ini</button></div><p class="tz-my-rank" id="tzMyRank">Memuat posisi kamu...</p><div id="tzLeaderboard"></div></section><section class="tz-rating-box"><h3>▥ Statistik Pencapaian · 7 Hari</h3><div class="tz-stat-grid" id="tzRatingStats"></div><div class="tz-rating-foot"><span id="tzRatingCurrent">Pencapaian tersimpan online di akun Copy Computer.</span><button class="tz-rating-cta" type="button" id="tzCreateProfileFromRating">Tambah Profil</button></div></section></div></section>';
   document.body.appendChild(rating);
   profile.querySelector('[data-tz-close-profile]').addEventListener('click',closeProfile);
   profile.addEventListener('click',function(e){if(e.target===profile)closeProfile()});
   rating.querySelector('[data-tz-close-rating]').addEventListener('click',closeRating);
   rating.addEventListener('click',function(e){if(e.target===rating)closeRating()});
+  el('tzLeaderboard').addEventListener('click',function(e){
+   var btn=e.target.closest('[data-tz-rank-range]');
+   if(!btn)return;
+   state.range=btn.getAttribute('data-tz-rank-range')==='week'?'week':'all';
+   renderRating();
+  });
   el('tzCreateProfileFromRating').addEventListener('click',function(){closeRating();openCreateProfile(null)});
   profile.addEventListener('click',function(e){
    var choice=e.target.closest('[data-tz-profile-choice]');
@@ -2939,25 +2960,54 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   var ev=await client.from('tech_zone_xp_events').select('profile_id,activity_type,points,created_at').gte('created_at',since);
   if(ev.error)throw ev.error;state.events=ev.data||[];
  }
+ function ensureBoardRealtime(){
+  if(state.channel)return;
+  state.channel=client.channel('tech-zone-leaderboard-live')
+   .on('postgres_changes',{event:'*',schema:'public',table:'tech_zone_profiles'},function(){scheduleBoardRefresh()})
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'tech_zone_xp_events'},function(){scheduleBoardRefresh()})
+   .subscribe();
+ }
+ function scheduleBoardRefresh(){
+  if(state.refreshTimer)clearTimeout(state.refreshTimer);
+  state.refreshTimer=setTimeout(function(){
+   state.refreshTimer=null;
+   if(el('tzRatingModal').classList.contains('is-open'))refreshBoard().then(renderRating).catch(function(){var status=el('tzRatingStatus');if(status)status.textContent='Koneksi terputus. Menampilkan data terakhir.'});
+  },450);
+ }
  function renderRating(){
-  var list=state.profiles.slice().sort(function(a,b){return Number(b.total_xp)-Number(a.total_xp)}),top=list.slice(0,5),cards=el('tzRatingCards'),leaders=el('tzLeaderboard'),cardHtml='';
-  for(var i=0;i<5;i++){
-   var p=top[i];
-   if(!p){cardHtml+='<article class="tz-rank-card"><div class="tz-rank-empty"><span style="font-size:28px">👤</span><strong>Slot Teknisi '+(i+1)+'</strong><span>Menunggu profil dibuat</span></div></article>';continue}
-   var info=levelInfo(p.total_xp);
-   cardHtml+='<article class="tz-rank-card"><span class="tz-rank-number">'+(i+1)+'</span><div class="tz-rank-avatar">'+(p.avatar_url?'<img src="'+escapeHtml(p.avatar_url)+'" alt="Foto '+escapeHtml(p.display_name)+'">':'👤')+'</div><h3>'+escapeHtml(p.display_name)+'</h3><div class="tz-rank-points"><b>★</b> '+Number(p.total_xp||0).toLocaleString('id-ID')+' Poin</div><div class="tz-rank-bar"><i style="width:'+info.pct+'%"></i></div><span class="tz-rank-level">'+escapeHtml(info.name)+'</span></article>';
+  var list=state.profiles.slice(),weekly={};
+  state.events.forEach(function(x){weekly[x.profile_id]=(weekly[x.profile_id]||0)+Number(x.points||0)});
+  list.forEach(function(p){p.week_xp=weekly[p.id]||0});
+  list.sort(function(a,b){
+   var diff=state.range==='week'?b.week_xp-a.week_xp:Number(b.total_xp||0)-Number(a.total_xp||0);
+   return diff||new Date(a.created_at)-new Date(b.created_at);
+  });
+  var top=list.slice(0,3),cards=el('tzRatingCards'),leaders=el('tzLeaderboard'),cardHtml='';
+  for(var i=0;i<3;i++){
+   var p=top[i],points=p?(state.range==='week'?p.week_xp:Number(p.total_xp||0)):0;
+   if(!p){cardHtml+='<article class="tz-rank-card"><div class="tz-rank-empty"><span style="font-size:28px">👤</span><strong>Posisi '+(i+1)+'</strong><span>Menunggu teknisi</span></div></article>';continue}
+   var info=levelInfo(p.total_xp),medal=['🥇','🥈','🥉'][i];
+   cardHtml+='<article class="tz-rank-card tz-podium-'+(i+1)+'"><span class="tz-rank-number">'+medal+'</span><div class="tz-rank-avatar">'+(p.avatar_url?'<img src="'+escapeHtml(p.avatar_url)+'" alt="Foto '+escapeHtml(p.display_name)+'">':'👤')+'</div><h3>'+escapeHtml(p.display_name)+'</h3><div class="tz-rank-points">'+points.toLocaleString('id-ID')+' XP</div><div class="tz-rank-bar"><i style="width:'+info.pct+'%"></i></div><span class="tz-rank-level">Level '+info.level+' · '+escapeHtml(info.name)+'</span></article>';
   }
   cards.innerHTML=cardHtml;
-  leaders.innerHTML=list.slice(0,5).map(function(p,i){return '<div class="tz-leader-row"><span class="tz-leader-rank">'+(i+1)+'</span><span class="tz-leader-name">'+escapeHtml(p.display_name)+'</span><span class="tz-leader-points">'+Number(p.total_xp||0).toLocaleString('id-ID')+' XP</span></div>'}).join('')||'<p class="tz-profile-hint">Belum ada profil. Jadilah teknisi pertama yang memulai!</p>';
+  leaders.innerHTML=list.map(function(p,i){
+   var points=state.range==='week'?p.week_xp:Number(p.total_xp||0),mine=state.profile&&p.id===state.profile.id;
+   return '<div class="tz-leader-row'+(mine?' is-me':'')+'"><span class="tz-leader-rank">'+(i+1)+'</span><span class="tz-leader-name">'+escapeHtml(p.display_name)+(mine?' <b>(Kamu)</b>':'')+'</span><span class="tz-leader-points">'+points.toLocaleString('id-ID')+' XP</span></div>';
+  }).join('')||'<p class="tz-profile-hint">Belum ada profil teknisi. Buat profil pertama untuk memulai ranking!</p>';
+  var myIndex=state.profile?list.findIndex(function(p){return p.id===state.profile.id}):-1,myRank=el('tzMyRank');
+  if(myRank)myRank.textContent=myIndex>=0?'Posisi kamu: #'+(myIndex+1)+' dari '+list.length+' teknisi · '+(state.range==='week'?list[myIndex].week_xp:Number(list[myIndex].total_xp||0)).toLocaleString('id-ID')+' XP':'Pilih profil teknisi untuk melihat posisi kamu.';
   var events=state.events,quiz=events.filter(function(x){return x.activity_type==='quiz_correct'}).length,tts=events.filter(function(x){return x.activity_type==='tts_complete'}).length,total=events.reduce(function(a,x){return a+Number(x.points||0)},0);
   var avg=list.length?Math.round(list.reduce(function(a,p){return a+levelInfo(p.total_xp).pct},0)/list.length):0;
-  el('tzRatingStats').innerHTML='<div class="tz-stat"><strong>'+avg+'%</strong><span>Rata-rata progres level</span></div><div class="tz-stat"><strong>'+(quiz+tts)+'</strong><span>Aktivitas selesai</span></div><div class="tz-stat"><strong>'+total.toLocaleString('id-ID')+'</strong><span>XP · 7 hari</span></div>';
-  el('tzRatingCurrent').textContent=state.profile?'Profil aktif: '+state.profile.display_name:'Pencapaian semua teknisi tersimpan online.';
+  el('tzRatingStats').innerHTML='<div class="tz-stat"><strong>'+avg+'%</strong><span>Rata-rata progres level</span></div><div class="tz-stat"><strong>'+(quiz+tts)+'</strong><span>Aktivitas 7 hari</span></div><div class="tz-stat"><strong>'+total.toLocaleString('id-ID')+'</strong><span>XP · 7 hari</span></div>';
+  el('tzRatingCurrent').textContent=state.profile?'Profil aktif: '+state.profile.display_name:'Pencapaian teknisi tersimpan online.';
   el('tzCreateProfileFromRating').hidden=list.length>=5;
- }
+  var status=el('tzRatingStatus');if(status)status.textContent='● ONLINE · Data terbaru dari Supabase';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tz-rank-range]'),function(btn){btn.classList.toggle('is-active',btn.getAttribute('data-tz-rank-range')===state.range)});
+ } 
  async function showRating(){
   el('tzRatingModal').classList.add('is-open');el('tzRatingCards').innerHTML='<p class="tz-profile-hint">Memuat peringkat teknisi...</p>';
-  try{await refreshBoard();renderRating()}catch(e){el('tzRatingCards').innerHTML='<p class="tz-profile-error">Data peringkat belum dapat dimuat. Periksa koneksi lalu coba lagi.</p>'}
+  ensureBoardRealtime();
+  try{await refreshBoard();renderRating()}catch(e){el('tzRatingCards').innerHTML='<p class="tz-profile-error">Data peringkat belum dapat dimuat. Periksa koneksi lalu coba lagi.</p>';var status=el('tzRatingStatus');if(status)status.textContent='OFFLINE · Data gagal dimuat'}
  }
  async function award(type,key){
   if(!state.profile)throw new Error('Pilih profil teknisi dan masukkan PIN terlebih dahulu.');
