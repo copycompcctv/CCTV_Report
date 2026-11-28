@@ -1200,6 +1200,49 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-tech-zone">
+#techZone{width:min(1180px,100%);margin:34px auto 18px;padding:0 2px;color:#eaf7ff}
+#techZone .tz-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 15px}
+#techZone .tz-kicker{display:block;color:#55dfff;font-size:11px;font-weight:850;letter-spacing:.2em;margin-bottom:4px}
+#techZone h2,#techZone h3,#techZone p{margin-top:0}
+#techZone .tz-heading h2{margin:0;color:#fff;font-size:clamp(23px,3vw,30px);font-weight:850;letter-spacing:-.04em}
+#techZone .tz-heading p{margin:4px 0 0;color:#b7d9f5;font-size:13px}
+#techZone .tz-xp{min-width:132px;padding:10px 13px;border:1px solid rgba(83,207,255,.35);border-radius:15px;background:linear-gradient(145deg,rgba(13,65,137,.82),rgba(4,25,72,.92));text-align:right;box-shadow:inset 0 1px rgba(255,255,255,.08)}
+#techZone .tz-xp strong{display:block;color:#63e4ff;font-size:20px;line-height:1.15}
+#techZone .tz-xp span{font-size:10px;color:#b7d9f5;letter-spacing:.1em;font-weight:800}
+#techZone .tz-progress{height:5px;margin-top:7px;border-radius:10px;background:rgba(255,255,255,.13);overflow:hidden}
+#techZone .tz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#13bde8,#77f1ff);border-radius:inherit;transition:width .25s}
+#techZone .tz-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#techZone .tz-card{position:relative;min-width:0;padding:16px;border:1px solid rgba(67,190,255,.5);border-radius:19px;background:linear-gradient(145deg,rgba(12,57,126,.92),rgba(3,25,73,.95));box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 22px rgba(0,10,40,.16);overflow:hidden}
+#techZone .tz-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 40%,rgba(65,193,255,.07) 60%,transparent 75%)}
+#techZone .tz-card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+#techZone .tz-icon{width:39px;height:39px;flex:none;display:grid;place-items:center;border:1px solid rgba(71,208,255,.36);border-radius:12px;background:linear-gradient(145deg,#1269b8,#07316f);color:#64e9ff;font-size:21px}
+#techZone .tz-card h3{margin:0;color:#fff;font-size:15px;font-weight:800}
+#techZone .tz-card p{margin:0;color:#b9d8f4;font-size:12px;line-height:1.5}
+#techZone .tz-card button,#techZone .tz-action{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;margin-top:12px;padding:8px 12px;border:1px solid rgba(75,210,255,.55);border-radius:10px;background:linear-gradient(110deg,#087dbd,#0752a4);color:#fff;font:750 12px system-ui;text-decoration:none;cursor:pointer}
+#techZone .tz-card button:active{transform:scale(.98)}
+#techZone .tz-wide{grid-column:span 2}
+#techZone .tz-panel{display:none;position:relative;z-index:2;margin-top:13px;padding-top:12px;border-top:1px solid rgba(111,205,255,.2)}
+#techZone .tz-panel.is-open{display:block}
+#techZone .tz-question{color:#fff;font-size:13px;font-weight:750;margin:0 0 10px}
+#techZone .tz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#techZone .tz-options button{margin:0;justify-content:flex-start;text-align:left;background:rgba(9,39,89,.88);min-height:39px}
+#techZone .tz-options button[disabled]{opacity:.55;cursor:default}
+#techZone .tz-feedback{min-height:18px;margin-top:9px;color:#75e9ff;font-size:12px;font-weight:700}
+#techZone .tz-answer-row{display:flex;gap:7px;align-items:center}
+#techZone .tz-answer-row input{width:100%;min-width:0;height:39px;padding:0 11px;border:1px solid rgba(98,199,255,.45);border-radius:10px;background:#061c48;color:#fff;font:600 13px system-ui;outline:none}
+#techZone .tz-answer-row input::placeholder{color:#8eafd1}
+#techZone .tz-answer-row button{flex:none;margin:0}
+#techZone .tz-tip{padding:10px 0;border-bottom:1px solid rgba(111,205,255,.18)}
+#techZone .tz-tip:last-child{border-bottom:0}
+#techZone .tz-tip strong{display:block;color:#fff;font-size:12px;margin-bottom:3px}
+#techZone .tz-tip span{display:block;color:#b9d8f4;font-size:12px;line-height:1.5}
+#techZone .tz-note{margin:12px 2px 0;color:#8fb8dd;font-size:11px;text-align:center}
+@media(max-width:760px){#techZone{margin:28px auto 12px;padding:0 1px}#techZone .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#techZone .tz-card{padding:13px;border-radius:16px}#techZone .tz-wide{grid-column:span 2}}
+@media(max-width:390px){#techZone .tz-heading{align-items:flex-start;flex-direction:column}#techZone .tz-xp{width:100%;text-align:left}#techZone .tz-options{grid-template-columns:1fr}}
+</style>
+
 </head>
 <body class="login-view">
 <main>
@@ -1259,6 +1302,69 @@ body.app-menu-view::before{
     <h2>Absensi <span>Teknisi</span></h2>
   </a>
 </nav>
+
+<section id="techZone" aria-labelledby="techZoneTitle">
+  <div class="tz-heading">
+    <div>
+      <span class="tz-kicker">BEYOND WORK · LEARN & PLAY</span>
+      <h2 id="techZoneTitle">TECH <span style="color:#50ddff">ZONE</span></h2>
+      <p>Asah kemampuan, cari inspirasi, dan isi waktu luang.</p>
+    </div>
+    <div class="tz-xp" aria-live="polite">
+      <span>TECH POINTS</span>
+      <strong id="tzXp">0 XP</strong>
+      <div class="tz-progress"><i id="tzProgress"></i></div>
+    </div>
+  </div>
+  <div class="tz-grid">
+    <article class="tz-card">
+      <div class="tz-card-head"><div class="tz-icon">✦</div><div><h3>Tantangan Harian</h3><p>Kuis singkat seputar IT</p></div></div>
+      <p id="tzQuizIntro">Uji pengetahuanmu hari ini dan kumpulkan poin.</p>
+      <button type="button" data-tz-toggle="tzQuizPanel">Mulai kuis <span>→</span></button>
+      <div class="tz-panel" id="tzQuizPanel">
+        <p class="tz-question" id="tzQuestion"></p>
+        <div class="tz-options" id="tzOptions"></div>
+        <div class="tz-feedback" id="tzQuizFeedback" aria-live="polite"></div>
+      </div>
+    </article>
+    <article class="tz-card">
+      <div class="tz-card-head"><div class="tz-icon">▦</div><div><h3>TTS Teknisi</h3><p>Tebak istilah teknologi</p></div></div>
+      <p>Jawab 3 petunjuk komputer dan jaringan. Dapatkan bonus poin jika semuanya benar.</p>
+      <button type="button" data-tz-toggle="tzTtsPanel">Main TTS <span>→</span></button>
+      <div class="tz-panel" id="tzTtsPanel">
+        <div class="tz-tip"><strong>1. Perangkat pembagi koneksi jaringan</strong><span>6 huruf</span></div>
+        <div class="tz-answer-row"><input id="tzTts1" autocomplete="off" placeholder="Jawaban 1"><button type="button" data-tz-check="1">Cek</button></div>
+        <div class="tz-tip"><strong>2. Otak utama komputer</strong><span>9 huruf</span></div>
+        <div class="tz-answer-row"><input id="tzTts2" autocomplete="off" placeholder="Jawaban 2"><button type="button" data-tz-check="2">Cek</button></div>
+        <div class="tz-tip"><strong>3. Kamera pengawas</strong><span>3 huruf</span></div>
+        <div class="tz-answer-row"><input id="tzTts3" autocomplete="off" placeholder="Jawaban 3"><button type="button" data-tz-check="3">Cek</button></div>
+        <div class="tz-feedback" id="tzTtsFeedback" aria-live="polite">Jawab semua petunjuk untuk menyelesaikan tantangan.</div>
+      </div>
+    </article>
+    <article class="tz-card">
+      <div class="tz-card-head"><div class="tz-icon">⌘</div><div><h3>Tips Teknisi</h3><p>Pengetahuan praktis</p></div></div>
+      <p>Trik troubleshooting, perawatan perangkat, CCTV, dan jaringan.</p>
+      <button type="button" data-tz-toggle="tzTipsPanel">Baca tips <span>→</span></button>
+      <div class="tz-panel" id="tzTipsPanel">
+        <div class="tz-tip"><strong>Komputer terasa lambat?</strong><span>Periksa penggunaan CPU, RAM, dan aplikasi startup sebelum memutuskan upgrade perangkat.</span></div>
+        <div class="tz-tip"><strong>CCTV tidak tampil?</strong><span>Periksa suplai daya kamera, konektor, kabel jaringan, lalu status koneksi NVR secara berurutan.</span></div>
+        <div class="tz-tip"><strong>Wi-Fi sering putus?</strong><span>Periksa posisi router, interferensi kanal, dan jumlah perangkat yang terhubung.</span></div>
+      </div>
+    </article>
+    <article class="tz-card">
+      <div class="tz-card-head"><div class="tz-icon">◉</div><div><h3>Tech News</h3><p>Ikuti perkembangan IT</p></div></div>
+      <p>Jelajahi berita terbaru tentang AI, komputer, gadget, keamanan siber, dan teknologi.</p>
+      <a class="tz-action" href="https://news.google.com/search?q=teknologi%20komputer%20AI%20CCTV&hl=id&gl=ID&ceid=ID%3Aid" target="_blank" rel="noopener noreferrer">Buka berita <span>↗</span></a>
+    </article>
+    <article class="tz-card tz-wide">
+      <div class="tz-card-head"><div class="tz-icon">♧</div><div><h3>Level Teknisi</h3><p>Terus belajar, naikkan levelmu</p></div></div>
+      <p id="tzLevelText">Mulai kumpulkan Tech Points dari kuis dan TTS.</p>
+      <div class="tz-note" id="tzLevelProgress">Level 1 · Junior Technician</div>
+    </article>
+  </div>
+  <p class="tz-note">TECH ZONE adalah ruang santai dan belajar. Fitur pekerjaan utama tetap seperti semula.</p>
+</section>
+
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
