@@ -1948,6 +1948,42 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-inline-datetime-fix-v2">
+@media(max-width:680px){
+  /* Dashboard: remove both legacy time/date cards entirely. */
+  body.app-menu-view .welcome-info .date-time-row,
+  body.app-menu-view .welcome-info .date-time-row *{
+    display:none!important;visibility:hidden!important;
+  }
+  body.app-menu-view>.welcome-brand .welcome-info{
+    position:static!important;inset:auto!important;
+    display:block!important;width:0!important;height:0!important;
+    min-width:0!important;min-height:0!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+  }
+  /* One compact date/time line directly below the top-right logout button. */
+  body.app-menu-view>.welcome-brand .date-time-compact{
+    position:fixed!important;
+    top:calc(max(5px,env(safe-area-inset-top)) + 40px)!important;
+    right:max(12px,env(safe-area-inset-right))!important;
+    left:auto!important;z-index:1002!important;
+    display:block!important;width:max-content!important;
+    max-width:calc(100vw - 24px)!important;
+    margin:0!important;padding:0!important;
+    color:#b9eaff!important;
+    font-size:clamp(9px,2.55vw,11px)!important;
+    line-height:1.15!important;font-weight:650!important;
+    letter-spacing:.015em!important;white-space:nowrap!important;
+    text-align:right!important;pointer-events:none!important;
+    text-shadow:0 1px 7px rgba(0,10,45,.85)!important;
+  }
+}
+@media(min-width:681px){
+  .date-time-compact{display:none!important}
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
