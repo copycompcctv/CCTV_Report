@@ -183,3 +183,44 @@ with check (
   bucket_id = 'tech-zone-avatars'
   and (storage.foldername(name))[1] = (select auth.uid())::text
 );
+
+-- Registrasi profil: device_key selalu dibuat sebagai UUID native di database.
+-- Hindari pengiriman device_key dari browser agar tipe data tidak berubah menjadi text.
+create or replace function public.register_tech_zone_profile(
+  p_display_name text,
+  p_avatar_url text,
+  p_pin text
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $function$
+declare
+  v_uid uuid := (select auth.uid());
+  v_device_key uuid := pg_catalog.gen_random_uuid();
+  v_profile public.tech_zone_profiles%rowtype;
+begin
+  if v_uid is null then raise exception 'Silakan login kembali.'; end if;
+  if char_length(btrim(coalesce(p_display_name,''))) < 2 or char_length(btrim(p_display_name)) > 40 then raise exception 'Nama teknisi harus 2–40 karakter.'; end if;
+  if coalesce(p_pin,'') !~ '^[0-9]{4}$' then raise exception 'PIN harus tepat 4 angka.'; end if;
+  if coalesce(p_avatar_url,'') = '' then raise exception 'Foto profil wajib diunggah.'; end if;
+  if exists(select 1 from public.tech_zone_profiles where created_by=v_uid and lower(display_name)=lower(btrim(p_display_name))) then raise exception 'Nama profil sudah digunakan. Gunakan nama lain.'; end if;
+  if (select count(*) from public.tech_zone_profiles where created_by=v_uid) >= 5 then raise exception 'Maksimal 5 profil teknisi sudah tercapai.'; end if;
+
+  insert into public.tech_zone_profiles(created_by,device_key,display_name,avatar_url,pin_hash)
+  values(v_uid,v_device_key::uuid,btrim(p_display_name),p_avatar_url,extensions.crypt(p_pin,extensions.gen_salt('bf',10)))
+  returning * into v_profile;
+
+  return jsonb_build_object('success',true,'profile',jsonb_build_object(
+    'id',v_profile.id,
+    'display_name',v_profile.display_name,
+    'avatar_url',v_profile.avatar_url,
+    'total_xp',v_profile.total_xp,
+    'created_at',v_profile.created_at
+  ));
+end;
+$function$;
+
+revoke all on function public.register_tech_zone_profile(text,text,text) from public, anon;
+grant execute on function public.register_tech_zone_profile(text,text,text) to authenticated;
