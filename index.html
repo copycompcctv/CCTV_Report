@@ -1910,6 +1910,44 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-inline-datetime-v1">
+@media(max-width:680px){
+  /* Give the complete dashboard header one extra line of breathing room. */
+  body.app-menu-view>main{
+    padding-top:calc(max(3px,env(safe-area-inset-top)) + 10px)!important;
+  }
+  /* Keep the original login-page date/time chips; use one compact line on the dashboard. */
+  body.app-menu-view>.welcome-brand .date-time-row{display:none!important}
+  body.app-menu-view>.welcome-brand .welcome-info{
+    position:fixed!important;
+    top:calc(max(5px,env(safe-area-inset-top)) + 48px)!important;
+    right:max(12px,env(safe-area-inset-right))!important;
+    left:auto!important;
+    z-index:1001!important;
+    display:block!important;width:auto!important;max-width:calc(100vw - 24px)!important;
+    margin:0!important;padding:0!important;
+    pointer-events:none!important;
+  }
+  body.app-menu-view>.welcome-brand .date-time-compact{
+    display:block!important;
+    padding:0!important;margin:0!important;
+    color:#b9eaff!important;
+    font-size:clamp(9px,2.55vw,11px)!important;
+    line-height:1.15!important;font-weight:650!important;
+    letter-spacing:.015em!important;white-space:nowrap!important;
+    text-align:right!important;
+    text-shadow:0 1px 7px rgba(0,10,45,.85)!important;
+  }
+  #menuPanel>.menu-toolbar{
+    top:calc(max(5px,env(safe-area-inset-top)) + 10px)!important;
+  }
+}
+@media(min-width:681px){
+  .date-time-compact{display:none!important}
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
@@ -1920,6 +1958,7 @@ body.app-menu-view::before{
     <div class="date-chip"><span class="mini-icon">◷</span><div><small>WAKTU</small><strong id="welcomeTime">--:--:--</strong></div></div>
     <div class="date-chip date-chip-right"><span class="mini-icon">▦</span><div><small>HARI & TANGGAL</small><strong id="welcomeDate">Memuat...</strong></div></div>
   </div>
+  <div class="date-time-compact" id="welcomeDateTime" aria-label="Tanggal dan waktu Indonesia Barat"></div>
 </div>
 
 </section>
@@ -2065,7 +2104,7 @@ body.app-menu-view::before{
 <script>
 (function(){
 'use strict';
-function updateWelcomeClock(){var d=new Date();var opt={timeZone:'Asia/Jakarta'};var time=document.getElementById('welcomeTime');var date=document.getElementById('welcomeDate');if(time)time.textContent=new Intl.DateTimeFormat('id-ID',{...opt,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);if(date)date.textContent=new Intl.DateTimeFormat('id-ID',{...opt,weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(d)}updateWelcomeClock();setInterval(updateWelcomeClock,1000);
+function updateWelcomeClock(){var d=new Date();var opt={timeZone:'Asia/Jakarta'};var time=document.getElementById('welcomeTime');var date=document.getElementById('welcomeDate');var compact=document.getElementById('welcomeDateTime');if(time)time.textContent=new Intl.DateTimeFormat('id-ID',{...opt,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);if(date)date.textContent=new Intl.DateTimeFormat('id-ID',{...opt,weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(d);if(compact){var day=new Intl.DateTimeFormat('id-ID',{...opt,weekday:'short',day:'numeric',month:'short',year:'2-digit'}).format(d);var clock=new Intl.DateTimeFormat('id-ID',{...opt,hour:'2-digit',minute:'2-digit',hour12:false}).format(d);compact.textContent=day+' | '+clock+' WIB'}}updateWelcomeClock();setInterval(updateWelcomeClock,1000);
 var weatherLabels={0:['Cerah','☀️'],1:['Cerah berawan','🌤️'],2:['Berawan sebagian','⛅'],3:['Berawan','☁️'],45:['Berkabut','🌫️'],48:['Kabut tebal','🌫️'],51:['Gerimis ringan','🌦️'],53:['Gerimis','🌦️'],55:['Gerimis lebat','🌧️'],56:['Gerimis beku','🌧️'],57:['Gerimis beku lebat','🌧️'],61:['Hujan ringan','🌦️'],63:['Hujan','🌧️'],65:['Hujan lebat','🌧️'],66:['Hujan beku','🌧️'],67:['Hujan beku lebat','🌧️'],71:['Salju ringan','🌨️'],73:['Salju','🌨️'],75:['Salju lebat','❄️'],77:['Butiran salju','🌨️'],80:['Hujan lokal','🌦️'],81:['Hujan lokal','🌧️'],82:['Hujan lokal lebat','⛈️'],85:['Hujan salju','🌨️'],86:['Hujan salju lebat','🌨️'],95:['Badai petir','⛈️'],96:['Badai petir & hujan es','⛈️'],99:['Badai petir kuat','⛈️']};
 async function loadJeparaWeather(){var temp=document.getElementById('weatherTemp'),desc=document.getElementById('weatherDesc'),icon=document.getElementById('weatherIcon');try{var url='https://api.open-meteo.com/v1/forecast?latitude=-6.59&longitude=110.67&current=temperature_2m,weather_code,is_day&temperature_unit=celsius&timezone=Asia%2FJakarta';var res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('weather unavailable');var data=await res.json();var cur=data.current;if(!cur||typeof cur.temperature_2m!=='number')throw new Error('weather data unavailable');var info=weatherLabels[cur.weather_code]||['Kondisi cuaca terkini','🌤️'];temp.textContent=Math.round(cur.temperature_2m)+'°C';desc.textContent=info[0];icon.textContent=info[1]}catch(e){desc.textContent='Cuaca belum tersedia';icon.textContent='🌤️';temp.textContent='--°C'}}loadJeparaWeather();setInterval(loadJeparaWeather,15*60*1000);
 
