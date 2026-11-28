@@ -2072,6 +2072,38 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-only-date-gap-and-logout-visibility-v1">
+@media(max-width:680px){
+  /* Keep the existing logout control outside the scroll-clipped menu panel. */
+  body:not(.app-menu-view) main>.menu-toolbar{display:none!important}
+  body.app-menu-view main>.menu-toolbar{
+    position:fixed!important;
+    top:calc(max(5px,env(safe-area-inset-top)) + 10px)!important;
+    right:max(12px,env(safe-area-inset-right))!important;
+    left:auto!important;
+    z-index:1100!important;
+    display:flex!important;visibility:visible!important;opacity:1!important;
+    width:auto!important;height:36px!important;min-height:36px!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+    pointer-events:auto!important;
+  }
+  body.app-menu-view main>.menu-toolbar .lock-btn{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:34px!important;height:34px!important;padding:4px 12px!important;
+    gap:6px!important;border-radius:12px!important;
+    background:rgba(3,35,91,.94)!important;
+    border:1px solid rgba(71,197,255,.8)!important;
+    color:#f2faff!important;font-size:12px!important;font-weight:800!important;
+    box-shadow:0 4px 14px rgba(0,10,45,.28)!important;
+  }
+  body.app-menu-view main>.menu-toolbar .lock-btn svg{display:block!important;width:16px!important;height:16px!important}
+  body.app-menu-view main>.menu-toolbar .lock-btn svg *{stroke:#ff454f!important}
+  /* One clear spacer between the compact date line and the first menu card. */
+  body.app-menu-view #menuPanel>.menu{margin-top:10px!important}
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
@@ -2108,8 +2140,9 @@ body.app-menu-view::before{
   </div>
   <div class="welcome-footer"><strong>COPY COMPUTER</strong><span>IT SOLUTIONS © 2026</span></div>
 </section>
+<div class="menu-toolbar"><button id="lockButton" class="lock-btn" type="button" title="Keluar" aria-label="Keluar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.2 5.8a9 9 0 1 0 11.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keluar</span></button></div>
 <section id="menuPanel" hidden>
-  <div class="menu-toolbar"><button id="lockButton" class="lock-btn" type="button" title="Keluar" aria-label="Keluar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.2 5.8a9 9 0 1 0 11.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keluar</span></button></div>
+  
 <nav class="menu" aria-label="Menu aplikasi">
   <a class="module" href="./cctv.html" aria-label="CCTV Report">
     <div class="symbol" aria-hidden="true"><svg class="cctv-symbol-svg" viewBox="0 0 64 64" fill="none" focusable="false" aria-hidden="true">
