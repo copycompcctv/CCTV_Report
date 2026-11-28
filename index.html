@@ -1710,6 +1710,86 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-dashboard-visible-toolbar-fill-v4">
+@media(max-width:680px){
+  /* Keep the logout control visible in the header instead of clipping it above menuPanel. */
+  body.app-menu-view>#menuPanel{position:relative!important;overflow:visible!important;flex:1 1 0!important;min-height:0!important;height:auto!important}
+  #menuPanel>.menu-toolbar{
+    position:absolute!important;top:-126px!important;right:0!important;left:auto!important;
+    z-index:30!important;display:flex!important;visibility:visible!important;opacity:1!important;
+    width:auto!important;height:30px!important;min-height:30px!important;overflow:visible!important;
+    margin:0!important;padding:0!important;pointer-events:auto!important;
+  }
+  #menuPanel>.menu-toolbar .lock-btn{
+    display:inline-flex!important;visibility:visible!important;opacity:1!important;
+    height:29px!important;min-height:29px!important;padding:3px 10px!important;
+    font-size:10px!important;border-radius:10px!important;
+  }
+  #menuPanel>.menu-toolbar .lock-btn svg{width:14px!important;height:14px!important}
+  #menuPanel>.menu{
+    grid-auto-rows:clamp(65px,8.1svh,74px)!important;
+    gap:clamp(5px,.75svh,7px)!important;
+  }
+  #menuPanel>.menu>.module{
+    min-height:0!important;height:100%!important;
+    padding:5px 11px!important;border-radius:17px!important;
+    grid-template-columns:50px minmax(0,1fr) 16px!important;
+    column-gap:10px!important;
+  }
+  #menuPanel>.menu>.module .symbol,
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol{
+    width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+    border-radius:14px!important;
+  }
+  #menuPanel>.menu>.module .symbol svg,
+  #menuPanel>.menu>.module[href="./cctv.html"] .symbol svg{
+    width:41px!important;height:41px!important;max-width:41px!important;max-height:41px!important;
+  }
+  #menuPanel>.menu>.module h2{font-size:clamp(15px,4.2vw,18px)!important}
+  #techZone{
+    flex:1 1 0!important;min-height:0!important;height:auto!important;
+    margin:clamp(6px,.9svh,9px) auto 0!important;
+  }
+  #techZone .tz-shell{
+    min-height:0!important;height:100%!important;
+    padding:9px 10px!important;gap:8px!important;border-radius:17px!important;
+  }
+  #techZone .tz-heading{margin:0!important;gap:8px!important}
+  #techZone .tz-game-icon{width:39px!important;height:37px!important;flex-basis:39px!important;font-size:23px!important}
+  #techZone .tz-kicker{font-size:7px!important}
+  #techZone .tz-heading h2{font-size:20px!important}
+  #techZone .tz-heading p{font-size:9px!important}
+  #techZone .tz-new{padding:5px 9px!important;font-size:9px!important}
+  #techZone .tz-grid{gap:7px!important}
+  #techZone .tz-card{
+    padding:8px 9px!important;border-radius:13px!important;
+    grid-template-columns:34px minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,1fr) 24px!important;
+    column-gap:8px!important;row-gap:4px!important;
+  }
+  #techZone .tz-card-art{width:32px!important;height:32px!important;font-size:25px!important}
+  #techZone .tz-card h3{font-size:clamp(11px,3vw,13px)!important}
+  #techZone .tz-card button,#techZone .tz-card .tz-action{
+    min-height:22px!important;height:22px!important;padding:3px 9px!important;
+    font-size:9px!important;border-radius:8px!important;
+  }
+  #techZone .tz-achievement{
+    min-height:46px!important;max-height:52px!important;
+    margin:0!important;padding:6px 8px!important;gap:8px!important;
+  }
+  #techZone .tz-trophy{width:30px!important;flex-basis:30px!important;font-size:24px!important}
+  #techZone .tz-achievement-copy h3{font-size:10px!important}
+  #techZone .tz-achievement-copy strong{font-size:17px!important}
+  #techZone .tz-achievement-copy span{font-size:8px!important}
+  #techZone .tz-progress{height:6px!important}
+  #techZone .tz-achievement-progress small{font-size:7px!important}
+}
+@media(max-width:680px) and (max-height:740px){
+  #menuPanel>.menu{grid-auto-rows:clamp(59px,7.6svh,66px)!important}
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
