@@ -2404,7 +2404,7 @@ body.app-menu-view main>.welcome-brand .date-time-row{
 #techZone #tzQuizPanel{height:auto!important;min-height:0!important;overflow:visible!important}
 </style>
 
-<style id="tech-zone-quiz-retry-style">#techZone #tzQuizRetry[hidden]{display:none!important}#techZone #tzQuizRetry{display:block;width:100%;min-height:42px;margin-top:9px;border:1px solid #4bdcff;border-radius:11px;background:linear-gradient(110deg,#087fc9,#0752a8);color:#fff;font-weight:800}</style>
+<style id="tech-zone-quiz-retry-style">#techZone #tzQuizRetry[hidden]{display:none!important}#techZone #tzQuizRetry{display:block;width:100%;min-height:42px;margin-top:9px;border:1px solid #4bdcff;border-radius:11px;background:linear-gradient(110deg,#087fc9,#0752a8);color:#fff;font-weight:800}#techZone #tzTtsRetry[hidden]{display:none!important}#techZone #tzTtsRetry{display:block;width:100%;min-height:42px;margin-top:9px;border:1px solid #4bdcff;border-radius:11px;background:linear-gradient(110deg,#087fc9,#0752a8);color:#fff;font-weight:800}
 </head>
 <body class="app-booting login-view">
 <main>
@@ -2511,6 +2511,7 @@ body.app-menu-view main>.welcome-brand .date-time-row{
           <div class="tz-tip"><strong>3. Istilah kamera CCTV</strong><span>3 huruf · CAM / IPC / PTZ</span></div>
           <div class="tz-answer-row"><input id="tzTts3" autocomplete="off" placeholder="Jawaban 3"><button type="button" data-tz-check="3">Cek</button></div>
           <div class="tz-feedback" id="tzTtsFeedback" aria-live="polite">Jawab semua petunjuk untuk menyelesaikan tantangan.</div>
+          <button type="button" id="tzTtsRetry" hidden>Coba simpan XP lagi</button>
         </div>
       </article>
       <article class="tz-card">
@@ -2726,6 +2727,21 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
       if(feedback)feedback.textContent='Jawaban sudah benar, tetapi XP belum tersimpan: '+(error&&error.message?error.message:'Periksa koneksi lalu coba lagi.');
     }
   }
+  async function finishTts(){
+    var feedback=document.getElementById('tzTtsFeedback'),retry=document.getElementById('tzTtsRetry');
+    if(retry){retry.hidden=false;retry.disabled=true;retry.textContent='Menyimpan XP...'}
+    if(feedback)feedback.textContent='Semua jawaban benar. Sedang menyimpan bonus +15 XP...';
+    try{
+      if(!window.CC_TechProfile)throw new Error('Profil teknisi belum siap. Pilih profil teknisi lalu coba lagi.');
+      var result=await window.CC_TechProfile.award('tts_complete','tts:'+todayKey()+':v2');
+      setVal('cc_tech_tts_v2_done_'+todayKey(),1);
+      if(retry)retry.hidden=true;
+      if(feedback)feedback.textContent=result.awarded?'Semua jawaban benar! Bonus +15 XP berhasil disimpan.':'Tantangan TTS hari ini sudah mendapat XP sebelumnya.';
+    }catch(error){
+      if(retry){retry.hidden=false;retry.disabled=false;retry.textContent='Coba simpan XP lagi'}
+      if(feedback)feedback.textContent='Jawaban benar, tetapi XP belum tersimpan: '+(error&&error.message?error.message:'Periksa koneksi lalu coba lagi.');
+    }
+  }
   root.addEventListener('click',function(e){
     var toggle=e.target.closest('[data-tz-toggle]');
     if(toggle&&root.contains(toggle)){
@@ -2765,6 +2781,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
       if(quizIndex<quizBank.length-1){quizIndex++;drawQuiz()}
       return;
     }
+    var retryTts=e.target.closest('#tzTtsRetry');
+    if(retryTts&&root.contains(retryTts)){finishTts();return}
     var check=e.target.closest('[data-tz-check]');
     if(check){
       var id=check.getAttribute('data-tz-check'),field=document.getElementById('tzTts'+id),feedback=document.getElementById('tzTtsFeedback');
@@ -2775,8 +2793,8 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
       else{feedback.textContent='Belum tepat. Periksa lagi jawabannya.';field.focus()}
       var fields=[1,2,3].map(function(n){return document.getElementById('tzTts'+n)});
       if(fields.every(function(x){return x&&x.disabled})){
-        var key='cc_tech_tts_done_'+todayKey();
-        if(!getNum(key)){setVal(key,1);if(window.CC_TechProfile)window.CC_TechProfile.award('tts_complete','tts:'+todayKey()).then(function(r){feedback.textContent=r.awarded?'Semua jawaban benar! Bonus +15 XP. Mantap!':'Tantangan ini sudah mendapat XP sebelumnya.'}).catch(function(){feedback.textContent='Semua jawaban benar, tetapi XP belum tersimpan. Muat ulang lalu coba lagi.'});else feedback.textContent='Profil teknisi belum siap. Muat ulang aplikasi.'}
+        var key='cc_tech_tts_v2_done_'+todayKey();
+        if(!getNum(key))finishTts();
         else feedback.textContent='Semua jawaban benar! Tantangan TTS hari ini sudah pernah mendapat poin.';
       }
     }
