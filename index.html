@@ -2704,7 +2704,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
    var response=await fetch(BANK_URL+'?v='+Date.now(),{cache:'no-store'});
    if(!response.ok)throw new Error('HTTP '+response.status);
    var data=await response.json();
-   if(!data||!Array.isArray(data.tts)||!Array.isArray(data.quiz)||data.tts.length<300||data.quiz.length<300)throw new Error('Format bank soal tidak valid');
+   if(!data||!Array.isArray(data.tts)||!Array.isArray(data.quiz)||data.tts.length<1000||data.quiz.length<1000)throw new Error('Format bank soal tidak valid');
    bank=data;
   }catch(err){
    if(status)status.textContent='Bank soal online belum dapat dimuat. Periksa koneksi internet lalu buka kembali.';
@@ -2731,7 +2731,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
  }
  async function refreshBankForExhaustion(type){
   var feedback=document.getElementById(type==='tts'?'tzTtsFeedback':'tzQuizFeedback');
-  if(feedback)feedback.textContent='300 soal sudah digunakan. Memeriksa pembaruan bank soal online...';
+  if(feedback)feedback.textContent='1.000 soal sudah digunakan. Memeriksa pembaruan bank soal online...';
   try{
    var r=await fetch(BANK_URL+'?refresh='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Tidak dapat mengambil bank online');
    var newer=await r.json();if(!newer||!Array.isArray(newer.tts)||!Array.isArray(newer.quiz))throw new Error('Format bank tidak valid');
