@@ -2104,6 +2104,33 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-login-date-and-password-final-fix">
+/* Compact date/time is exclusive to the unlocked dashboard, never the login screen. */
+body.login-view #welcomeDateTime{
+  display:none!important;
+  visibility:hidden!important;
+}
+/* Match the welcome password field to the navy/cyan glass UI. */
+body.login-view #loginPanel .password-wrap{
+  background:linear-gradient(115deg,rgba(4,47,112,.96),rgba(3,31,83,.98))!important;
+  border:1px solid rgba(57,183,255,.76)!important;
+  box-shadow:inset 0 1px 0 rgba(177,228,255,.14),0 0 0 3px rgba(0,139,255,.10)!important;
+}
+body.login-view #loginPanel .password-wrap input{
+  background:transparent!important;
+  color:#f4faff!important;
+  -webkit-text-fill-color:#f4faff!important;
+  caret-color:#55d5ff!important;
+}
+body.login-view #loginPanel .password-wrap input::placeholder{
+  color:#a8c8e9!important;
+  -webkit-text-fill-color:#a8c8e9!important;
+  opacity:1!important;
+}
+body.login-view #loginPanel .password-wrap button{color:#63d7ff!important}
+</style>
+
 </head>
 <body class="login-view">
 <main>
