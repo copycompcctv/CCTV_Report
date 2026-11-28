@@ -822,6 +822,43 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-branding-polish">
+/* Brand dashboard: softer blue typography and cleaner CCTV symbol. */
+.app-menu-view .welcome-brand::after{
+  content:"COPY COMPUTER\A BUSINESS MANAGEMENT SYSTEM"!important;
+  color:#91d9ff!important;
+  font-weight:800!important;
+  letter-spacing:.035em!important;
+  text-shadow:0 1px 9px rgba(0,25,75,.55)!important;
+}
+@media(max-width:680px){
+  .app-menu-view .welcome-brand::after{
+    color:#91d9ff!important;
+    font-size:clamp(15px,4.2vw,18px)!important;
+    letter-spacing:.025em!important;
+    padding-right:76px!important;
+  }
+}
+/* Remove the pale circular backing baked into the CCTV menu artwork by cropping only its outer rim. */
+.app-menu-view .module[href="./cctv.html"] .symbol{
+  overflow:hidden!important;
+  background:linear-gradient(145deg,rgba(0,117,255,.20),rgba(3,47,119,.24))!important;
+  border:1px solid rgba(64,184,255,.28)!important;
+  box-shadow:0 0 18px rgba(0,137,255,.14)!important;
+}
+.app-menu-view .module[href="./cctv.html"] .symbol img{
+  width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;
+  border-radius:0!important;
+  clip-path:inset(10% round 12px)!important;
+  mix-blend-mode:multiply!important;
+  filter:contrast(1.18) saturate(1.2) drop-shadow(0 2px 4px rgba(0,15,60,.28))!important;
+}
+/* Remove the obsolete IT Solutions footer line on the welcome screen. */
+.welcome-footer span{display:none!important}
+</style>
+
 </head>
 <body class="login-view">
 <main>
