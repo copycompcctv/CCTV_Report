@@ -2214,6 +2214,53 @@ body.login-view #loginPanel .welcome-footer span:before{
 }
 </style>
 
+<style id="copy-computer-centered-login-status-v2">
+/* Login only: center the complete brand + date + login card as one group. */
+html,body.login-view{min-height:100%!important}
+body.login-view>main{
+  box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+  min-height:100svh!important;min-height:100dvh!important;height:auto!important;
+  margin:0 auto!important;
+  padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right))!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;
+}
+body.login-view>main>.welcome-brand{
+  flex:0 0 auto!important;width:min(440px,100%)!important;
+  margin:0 auto 14px!important;padding:0 5px!important;
+  align-self:center!important;
+}
+body.login-view>main>.welcome-brand .welcome-info{
+  width:100%!important;margin:9px 0 0!important;padding:0!important;
+}
+body.login-view>main>.welcome-brand #welcomeDateTime{
+  display:block!important;width:100%!important;
+  text-align:left!important;padding:0!important;margin:0!important;
+}
+body.login-view>main>#loginPanel{
+  flex:0 0 auto!important;align-self:center!important;
+  width:min(440px,100%)!important;margin:0 auto!important;
+}
+/* Keep the real, existing Copy Computer logo; use a cyan/blue light bloom, never a white disc. */
+body.login-view>main>.welcome-brand .welcome-logo{
+  position:relative!important;isolation:isolate!important;overflow:visible!important;
+}
+body.login-view>main>.welcome-brand .welcome-logo::before{
+  content:""!important;display:block!important;position:absolute!important;
+  top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;width:205%!important;height:225%!important;
+  border:0!important;border-radius:50%!important;
+  background:radial-gradient(ellipse at center,rgba(0,220,255,.30) 0%,rgba(0,145,255,.20) 34%,rgba(0,92,220,.09) 62%,rgba(0,75,190,0) 82%)!important;
+  box-shadow:none!important;filter:blur(10px)!important;z-index:0!important;
+}
+body.login-view>main>.welcome-brand .welcome-logo img{
+  position:relative!important;z-index:1!important;
+  filter:brightness(1.12) saturate(1.16) drop-shadow(0 0 5px rgba(65,220,255,.78)) drop-shadow(0 0 13px rgba(0,125,255,.58))!important;
+}
+@media(max-width:680px){
+  body.login-view>main>.welcome-brand{margin-bottom:14px!important}
+  body.login-view>main>.welcome-brand .welcome-logo::before{width:220%!important;height:235%!important;filter:blur(9px)!important}
+}
+</style>
 </head>
 <body class="login-view">
 <main>
