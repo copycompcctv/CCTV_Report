@@ -937,6 +937,221 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-reference-dashboard-v1">
+/* Dashboard mobile: reproduce the supplied navy/cyan glass reference using existing markup and assets only. */
+@media(max-width:680px){
+  .app-menu-view main{
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto!important;
+    padding:12px max(14px,env(safe-area-inset-left)) max(26px,env(safe-area-inset-bottom))!important;
+  }
+  .app-menu-view .welcome-brand{
+    display:grid!important;
+    grid-template-columns:72px minmax(0,1fr)!important;
+    grid-template-areas:"logo brand-title" "logo brand-subtitle" "info info"!important;
+    align-items:center!important;
+    column-gap:12px!important;
+    row-gap:3px!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 auto 17px!important;
+    padding:0!important;
+    text-align:left!important;
+  }
+  .app-menu-view .welcome-brand .welcome-logo{
+    grid-area:logo!important;
+    justify-self:start!important;
+    align-self:center!important;
+    width:70px!important;height:52px!important;
+    margin:0!important;padding:0!important;
+    overflow:visible!important;
+    border:0!important;border-radius:0!important;
+    background:transparent!important;box-shadow:none!important;
+  }
+  .app-menu-view .welcome-brand .welcome-logo::before{content:none!important;display:none!important}
+  .app-menu-view .welcome-brand .welcome-logo img{
+    display:block!important;width:100%!important;height:100%!important;
+    max-width:100%!important;max-height:100%!important;
+    object-fit:contain!important;object-position:center!important;
+    filter:drop-shadow(0 2px 8px rgba(0,16,65,.32))!important;
+  }
+  .app-menu-view .welcome-brand::before{
+    content:"COPY COMPUTER"!important;
+    grid-area:brand-title!important;
+    display:block!important;align-self:end!important;
+    padding:0 94px 0 0!important;
+    color:#39d9ff!important;
+    font-size:clamp(19px,5.15vw,23px)!important;
+    line-height:1.06!important;font-weight:850!important;
+    letter-spacing:.005em!important;text-align:left!important;
+    white-space:nowrap!important;
+    text-shadow:0 2px 10px rgba(0,15,55,.55)!important;
+  }
+  .app-menu-view .welcome-brand::after{
+    content:"BUSINESS MANAGEMENT SYSTEM"!important;
+    grid-area:brand-subtitle!important;
+    display:block!important;align-self:start!important;
+    padding:0 94px 0 0!important;
+    color:#71e5ff!important;
+    font-size:clamp(8.5px,2.45vw,10px)!important;
+    line-height:1.15!important;font-weight:800!important;
+    letter-spacing:.012em!important;text-align:left!important;
+    white-space:nowrap!important;
+    text-shadow:0 1px 8px rgba(0,20,65,.55)!important;
+  }
+  .app-menu-view .welcome-brand .welcome-info{
+    grid-area:info!important;
+    display:block!important;
+    width:100%!important;max-width:none!important;
+    margin:8px 0 0!important;
+  }
+  .app-menu-view .welcome-info .date-time-row{
+    display:grid!important;
+    grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
+    gap:9px!important;width:100%!important;
+  }
+  .app-menu-view .welcome-info .date-chip{
+    display:flex!important;align-items:center!important;
+    min-width:0!important;min-height:62px!important;
+    box-sizing:border-box!important;padding:9px 10px!important;
+    gap:9px!important;
+    border:1px solid rgba(65,190,255,.55)!important;
+    border-radius:18px!important;
+    background:linear-gradient(115deg,rgba(5,48,117,.94),rgba(3,31,86,.91))!important;
+    color:#f4fbff!important;
+    box-shadow:0 7px 18px rgba(0,14,60,.24),inset 0 1px 0 rgba(170,226,255,.13)!important;
+    backdrop-filter:blur(13px) saturate(135%)!important;
+    -webkit-backdrop-filter:blur(13px) saturate(135%)!important;
+  }
+  .app-menu-view .welcome-info .date-chip>div{
+    display:grid!important;gap:2px!important;flex:1!important;min-width:0!important;
+  }
+  .app-menu-view .welcome-info .date-chip small{
+    color:#85dfff!important;font-size:9px!important;
+    line-height:1.1!important;letter-spacing:.09em!important;font-weight:800!important;
+  }
+  .app-menu-view .welcome-info .date-chip strong,
+  .app-menu-view .welcome-info .date-chip-right strong{
+    color:#fff!important;font-size:clamp(10px,3vw,12px)!important;
+    line-height:1.2!important;font-weight:800!important;white-space:nowrap!important;
+  }
+  .app-menu-view .welcome-info .mini-icon{
+    display:grid!important;place-items:center!important;
+    width:38px!important;height:38px!important;flex:0 0 38px!important;
+    border:1px solid rgba(70,190,255,.18)!important;border-radius:12px!important;
+    background:linear-gradient(145deg,rgba(0,135,255,.46),rgba(0,67,159,.5))!important;
+    color:#5ce4ff!important;font-size:20px!important;
+    box-shadow:0 0 16px rgba(0,153,255,.16)!important;
+  }
+  .app-menu-view #menuPanel{position:relative!important}
+  .app-menu-view .menu-toolbar{
+    position:absolute!important;top:-126px!important;right:0!important;
+    z-index:5!important;width:auto!important;height:auto!important;
+    margin:0!important;padding:0!important;
+  }
+  .app-menu-view .menu-toolbar .lock-btn{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    min-height:40px!important;padding:7px 11px!important;gap:6px!important;
+    border:1px solid rgba(48,192,255,.82)!important;border-radius:14px!important;
+    background:linear-gradient(115deg,rgba(5,51,119,.96),rgba(3,32,86,.96))!important;
+    color:#f5fbff!important;font-size:12px!important;font-weight:800!important;
+    box-shadow:0 6px 18px rgba(0,15,60,.28),inset 0 1px 0 rgba(160,226,255,.16)!important;
+    backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+  }
+  .app-menu-view .menu-toolbar .lock-btn svg{
+    width:17px!important;height:17px!important;
+    color:#ff5252!important;stroke:#ff5252!important;
+  }
+  .app-menu-view .menu-toolbar .lock-btn svg *{stroke:#ff5252!important}
+  .app-menu-view .menu{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    width:100%!important;max-width:100%!important;
+    margin:0 auto!important;gap:12px!important;
+  }
+  .app-menu-view .module{
+    position:relative!important;isolation:isolate!important;overflow:hidden!important;
+    display:grid!important;
+    grid-template-columns:82px minmax(0,1fr) 22px!important;
+    grid-template-rows:auto!important;
+    align-items:center!important;column-gap:15px!important;
+    min-width:0!important;min-height:112px!important;
+    box-sizing:border-box!important;padding:13px 16px!important;
+    border:1.5px solid rgba(30,190,255,.94)!important;
+    border-radius:24px!important;
+    background:
+      linear-gradient(132deg,transparent 57%,rgba(94,190,255,.075) 57.3%,rgba(94,190,255,.025) 68%,transparent 68.3%),
+      linear-gradient(112deg,rgba(4,54,132,.96) 0%,rgba(3,39,105,.94) 55%,rgba(2,25,76,.97) 100%)!important;
+    box-shadow:0 8px 22px rgba(0,17,67,.32),0 0 10px rgba(0,161,255,.18),inset 0 1px 0 rgba(180,235,255,.17)!important;
+    backdrop-filter:blur(14px) saturate(140%)!important;
+    -webkit-backdrop-filter:blur(14px) saturate(140%)!important;
+    text-decoration:none!important;
+  }
+  .app-menu-view .module::before{
+    content:""!important;position:absolute!important;inset:0!important;
+    z-index:-1!important;pointer-events:none!important;border-radius:inherit!important;
+    background:linear-gradient(115deg,rgba(56,172,255,.13),transparent 42%,rgba(0,10,48,.13))!important;
+  }
+  .app-menu-view .module .symbol{
+    grid-column:1!important;grid-row:1!important;
+    display:grid!important;place-items:center!important;
+    position:relative!important;z-index:1!important;
+    width:80px!important;height:80px!important;margin:0!important;
+    border:1px solid rgba(40,177,255,.32)!important;
+    border-radius:23px!important;
+    background:linear-gradient(145deg,rgba(0,111,244,.54),rgba(2,38,105,.72))!important;
+    box-shadow:0 0 19px rgba(0,133,255,.23),inset 0 1px 0 rgba(170,230,255,.15)!important;
+  }
+  .app-menu-view .module .symbol svg{
+    width:62px!important;height:62px!important;display:block!important;
+    filter:drop-shadow(0 3px 5px rgba(0,12,55,.3))!important;
+  }
+  .app-menu-view .module .symbol img{
+    display:block!important;width:88px!important;height:88px!important;
+    max-width:none!important;max-height:none!important;
+    object-fit:contain!important;object-position:center!important;
+    border-radius:0!important;clip-path:none!important;
+    background:transparent!important;mix-blend-mode:multiply!important;
+    filter:none!important;
+  }
+  /* CCTV artwork has no white tile; let its white pixels blend into the navy card. */
+  .app-menu-view .module[href="./cctv.html"] .symbol{
+    overflow:visible!important;background:transparent!important;
+    border:0!important;box-shadow:none!important;
+  }
+  .app-menu-view .module[href="./cctv.html"] .symbol img{
+    width:88px!important;height:88px!important;
+    mix-blend-mode:multiply!important;
+  }
+  .app-menu-view .module h2{
+    position:relative!important;z-index:1!important;
+    grid-column:2!important;grid-row:1!important;
+    margin:0!important;padding:0!important;
+    color:#f5faff!important;
+    font-size:clamp(19px,5.15vw,23px)!important;
+    line-height:1.18!important;font-weight:850!important;
+    letter-spacing:-.035em!important;text-align:left!important;
+    text-shadow:0 2px 8px rgba(0,12,55,.35)!important;
+  }
+  .app-menu-view .module h2 span{color:#21c8ff!important}
+  .app-menu-view .module::after{
+    content:"›"!important;display:block!important;
+    position:relative!important;z-index:1!important;
+    grid-column:3!important;grid-row:1!important;
+    align-self:center!important;justify-self:center!important;
+    color:#4de0ff!important;font-size:42px!important;
+    line-height:1!important;font-weight:400!important;
+    text-shadow:0 0 12px rgba(0,185,255,.55)!important;
+  }
+  .app-menu-view .module:hover{
+    transform:translateY(-1px)!important;
+    border-color:rgba(80,222,255,.98)!important;
+    box-shadow:0 10px 25px rgba(0,18,75,.36),0 0 16px rgba(0,173,255,.24)!important;
+  }
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
