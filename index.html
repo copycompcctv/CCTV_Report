@@ -2011,12 +2011,12 @@ body.app-menu-view::before{
   }
 
   /* Let the menu panel scroll naturally so four full-width Tech Zone rows are never clipped. */
-  body.app-menu-view>#menuPanel{
+  body.app-menu-view>main>#menuPanel{
     overflow-x:hidden!important;overflow-y:auto!important;
     -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
     scrollbar-width:none!important;
   }
-  body.app-menu-view>#menuPanel::-webkit-scrollbar{display:none!important}
+  body.app-menu-view>main>#menuPanel::-webkit-scrollbar{display:none!important}
   #menuPanel>.menu{flex:0 0 auto!important}
   #techZone{
     flex:0 0 auto!important;height:auto!important;min-height:0!important;
