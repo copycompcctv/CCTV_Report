@@ -2522,7 +2522,7 @@ var weatherLabels={0:['Cerah','☀️'],1:['Cerah berawan','🌤️'],2:['Berawa
 async function loadJeparaWeather(){var temp=document.getElementById('weatherTemp'),desc=document.getElementById('weatherDesc'),icon=document.getElementById('weatherIcon');try{var url='https://api.open-meteo.com/v1/forecast?latitude=-6.59&longitude=110.67&current=temperature_2m,weather_code,is_day&temperature_unit=celsius&timezone=Asia%2FJakarta';var res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('weather unavailable');var data=await res.json();var cur=data.current;if(!cur||typeof cur.temperature_2m!=='number')throw new Error('weather data unavailable');var info=weatherLabels[cur.weather_code]||['Kondisi cuaca terkini','🌤️'];temp.textContent=Math.round(cur.temperature_2m)+'°C';desc.textContent=info[0];icon.textContent=info[1]}catch(e){desc.textContent='Cuaca belum tersedia';icon.textContent='🌤️';temp.textContent='--°C'}}loadJeparaWeather();setInterval(loadJeparaWeather,15*60*1000);
 
 var URL='https://ogolkyowgvypstjmxxde.supabase.co',KEY='sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn',EMAIL='cctv@copycomputer.app';
-var sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,experimental:{passkey:true}}});
+var sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,experimental:{passkey:true}}});window.CC_TechSupabase=sb;
 var login=$('loginPanel'),menu=$('menuPanel'),form=$('welcomeForm'),msg=$('welcomeMessage'),pass=$('welcomePassword');
 function $(id){return document.getElementById(id)}
 function showLogin(message){document.body.classList.remove('app-menu-view');document.body.classList.add('login-view');login.hidden=false;menu.hidden=true;msg.textContent=message||'';pass.value=''}
@@ -2702,7 +2702,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){navig
  'use strict';
  var root=document.getElementById('techZone');
  if(!root||!window.supabase||!window.supabase.createClient)return;
- var client=window.supabase.createClient('https://ogolkyowgvypstjmxxde.supabase.co','sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn');
+ var client=window.CC_TechSupabase||window.supabase.createClient('https://ogolkyowgvypstjmxxde.supabase.co','sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn');
  var state={profile:null,deviceKey:null,profiles:[],events:[],ready:false,pendingToggle:null};
  function el(id){return document.getElementById(id)}
  function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
