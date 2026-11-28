@@ -307,9 +307,69 @@ body .status-card textarea::placeholder{
 }
 </style>
 
+
+<style id="copy-computer-shared-status-brand-header-v1">
+/* Header cek-servisan mengikuti header login/dashboard; fungsi pencarian tetap. */
+body .status-main{
+  width:min(440px,calc(100% - 28px))!important;max-width:440px!important;
+  margin:clamp(14px,3vh,28px) auto 24px!important;padding:0!important;
+}
+body .status-brand{
+  width:100%!important;max-width:100%!important;
+  display:grid!important;grid-template-columns:70px minmax(0,1fr)!important;
+  grid-template-areas:"logo title" "date date"!important;
+  align-items:center!important;column-gap:10px!important;row-gap:8px!important;
+  margin:0 auto 14px!important;padding:0 5px!important;text-align:left!important;
+}
+body .status-logo{
+  grid-area:logo!important;width:66px!important;height:48px!important;
+  margin:0!important;padding:0!important;display:grid!important;place-items:center!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;overflow:visible!important;
+}
+body .status-logo:before{display:none!important;content:none!important}
+body .status-logo img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;object-fit:contain!important;
+  filter:none!important;
+}
+body .status-brand-title{
+  grid-area:title!important;min-width:0!important;display:flex!important;
+  flex-direction:column!important;justify-content:center!important;gap:3px!important;
+}
+body .status-brand-title strong{
+  color:#35d9ff!important;font-size:clamp(19px,5vw,24px)!important;
+  font-weight:900!important;letter-spacing:-.035em!important;line-height:1!important;
+  white-space:nowrap!important;text-shadow:0 1px 8px rgba(0,15,55,.6)!important;
+}
+body .status-brand-title span{
+  color:#b8eaff!important;font-size:clamp(8px,2.35vw,11px)!important;
+  font-weight:800!important;letter-spacing:.045em!important;line-height:1.15!important;
+  white-space:nowrap!important;text-shadow:0 1px 7px rgba(0,15,55,.65)!important;
+}
+body .status-info{
+  grid-area:date!important;width:100%!important;max-width:none!important;
+  margin:0!important;padding:0 2px!important;
+}
+body .status-date-compact{
+  color:#aeeaff!important;font-size:12px!important;font-weight:750!important;
+  line-height:1.25!important;letter-spacing:.015em!important;text-align:right!important;
+  white-space:nowrap!important;text-shadow:0 1px 6px rgba(0,10,45,.9)!important;
+}
+body .status-card{margin-top:0!important}
+@media(max-width:680px){
+  body .status-main{width:calc(100% - 28px)!important;max-width:440px!important;margin:14px auto 24px!important;padding:0!important}
+  body .status-brand{grid-template-columns:58px minmax(0,1fr)!important;column-gap:9px!important;row-gap:8px!important;margin-bottom:14px!important;padding:0 3px!important}
+  body .status-logo{width:56px!important;height:42px!important}
+  body .status-brand-title strong{font-size:clamp(18px,5.1vw,22px)!important}
+  body .status-brand-title span{font-size:clamp(7px,2.25vw,9px)!important;letter-spacing:.035em!important}
+  body .status-date-compact{font-size:10px!important}
+}
+</style>
+
 </head><body>
 <main class="status-main">
-<section class="status-brand" aria-label="Logo dan informasi waktu"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-info"><div class="status-date-time"><div class="status-date-chip"><span class="status-mini-icon">◷</span><div><small>WAKTU</small><strong id="statusTime">--:--:--</strong></div></div><div class="status-date-chip"><span class="status-mini-icon">▦</span><div><small>HARI & TANGGAL</small><strong id="statusDate">Memuat...</strong></div></div></div></div></section>
+<section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
 <section class="card status-card">
 <div class="status-divider"></div>
 <h1>Cek Status Servisan</h1><p class="muted">Masukkan nomor antrian dan PIN yang diberikan oleh teknisi.</p>
@@ -326,7 +386,7 @@ body .status-card textarea::placeholder{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 const sb=window.supabase.createClient('https://ogolkyowgvypstjmxxde.supabase.co','sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn');
 const $=id=>document.getElementById(id);
-function updateStatusClock(){const d=new Date(),tz={timeZone:'Asia/Jakarta'};const t=$('statusTime'),dt=$('statusDate');if(t)t.textContent=new Intl.DateTimeFormat('id-ID',{...tz,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(d);if(dt)dt.textContent=new Intl.DateTimeFormat('id-ID',{...tz,weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(d)}updateStatusClock();setInterval(updateStatusClock,1000);
+function updateStatusClock(){const d=new Date(),tz={timeZone:'Asia/Jakarta'};const el=$('statusDateTime');if(el){const day=new Intl.DateTimeFormat('id-ID',{...tz,weekday:'short',day:'numeric',month:'short',year:'2-digit'}).format(d);const clock=new Intl.DateTimeFormat('id-ID',{...tz,hour:'2-digit',minute:'2-digit',hour12:false}).format(d);el.textContent=day+' | '+clock+' WIB'}}updateStatusClock();setInterval(updateStatusClock,1000);
 
 let activeTicket='',activePin='',chatTimer=null,chatBusy=false;
 function safeText(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
