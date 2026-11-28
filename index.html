@@ -1633,12 +1633,13 @@ body.app-menu-view::before{
   }
 
   #techZone{
+    display:flex!important;flex-direction:column!important;
     flex:1 1 auto!important;min-height:0!important;max-height:none!important;
     width:100%!important;margin:clamp(5px,.9svh,8px) auto 0!important;padding:0!important;
     overflow:hidden!important;
   }
   #techZone .tz-shell{
-    box-sizing:border-box!important;width:100%!important;height:100%!important;min-height:0!important;
+    box-sizing:border-box!important;flex:1 1 auto!important;width:100%!important;height:100%!important;min-height:0!important;
     padding:7px 8px!important;border:1px solid rgba(55,190,255,.75)!important;
     border-radius:15px!important;
     display:flex!important;flex-direction:column!important;justify-content:space-between!important;
