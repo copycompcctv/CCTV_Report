@@ -2261,6 +2261,14 @@ body.login-view>main>.welcome-brand .welcome-logo img{
   body.login-view>main>.welcome-brand .welcome-logo::before{width:220%!important;height:235%!important;filter:blur(9px)!important}
 }
 </style>
+
+<style id="copy-computer-date-under-brand-login-v3">
+/* Tanggal/jam tepat di bawah BUSINESS MANAGEMENT SYSTEM, sejajar kiri dengan teks brand. */
+body.login-view main>.welcome-brand{grid-template-columns:68px minmax(0,1fr)!important;grid-template-areas:"logo brand-title" "logo brand-subtitle" "logo info"!important;align-items:center!important;row-gap:2px!important}
+body.login-view main>.welcome-brand .welcome-info{grid-area:info!important;width:100%!important;margin:2px 0 0!important;padding:0!important;align-self:start!important;text-align:left!important}
+body.login-view main>.welcome-brand #welcomeDateTime{display:block!important;width:100%!important;margin:0!important;padding:0!important;text-align:left!important;white-space:nowrap!important}
+@media(max-width:680px){body.login-view main>.welcome-brand{grid-template-columns:58px minmax(0,1fr)!important;grid-template-areas:"logo brand-title" "logo brand-subtitle" "logo info"!important}body.login-view main>.welcome-brand .welcome-info{margin-top:2px!important}}
+</style>
 </head>
 <body class="login-view">
 <main>
