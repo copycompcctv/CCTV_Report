@@ -2606,7 +2606,9 @@ if(homeInstallBtn&&!isStandalone){
 
 (async function init(){try{var x=await sb.auth.getSession(),last=Number(localStorage.getItem('cc_last_activity'))||0,active=sessionStorage.getItem('cc_app_unlocked')==='1'&&last>0&&Date.now()-last<IDLE_LIMIT;if(x.data.session&&(x.data.session.user.email||'').toLowerCase()===EMAIL&&active){showMenu()}else{sessionStorage.removeItem('cc_app_unlocked');localStorage.removeItem('cc_last_activity');try{await sb.auth.signOut({scope:'local'})}catch(ignore){}showLogin('')}}catch(e){showLogin('Tidak dapat memeriksa sesi. Periksa koneksi internet.')}})();
 })();
-if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){})})}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){
+  navigator.serviceWorker.register('./sw.js').then(function(reg){return reg.update()}).catch(function(){});
+})}
 </script>
 
 <script id="copy-computer-tech-zone-logic">
