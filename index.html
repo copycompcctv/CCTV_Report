@@ -1173,6 +1173,33 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-cctv-asset-blend-correction">
+@media(max-width:680px){
+  /* The white tile is baked into the CCTV artwork. Blend the complete icon layer into its blue card. */
+  .app-menu-view .module[href="./cctv.html"] .symbol{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    isolation:auto!important;
+    mix-blend-mode:multiply!important;
+    -webkit-mix-blend-mode:multiply!important;
+    overflow:visible!important;
+  }
+  .app-menu-view .module[href="./cctv.html"] .symbol img{
+    display:block!important;
+    background:transparent!important;
+    mix-blend-mode:multiply!important;
+    -webkit-mix-blend-mode:multiply!important;
+    isolation:auto!important;
+    filter:contrast(1.08) saturate(1.15)!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
