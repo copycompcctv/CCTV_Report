@@ -1152,6 +1152,27 @@ body.app-menu-view::before{
 }
 </style>
 
+
+<style id="copy-computer-cctv-icon-white-tile-fix">
+@media(max-width:680px){
+  /* Remove the icon wrapper's own layer so the artwork can blend with the navy menu card. */
+  .app-menu-view .menu .module[href="./cctv.html"] .symbol{
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+    isolation:auto!important;
+    overflow:visible!important;
+  }
+  .app-menu-view .menu .module[href="./cctv.html"] .symbol img{
+    background:transparent!important;
+    mix-blend-mode:multiply!important;
+    isolation:auto!important;
+    opacity:1!important;
+    filter:contrast(1.16) saturate(1.18)!important;
+  }
+}
+</style>
+
 </head>
 <body class="login-view">
 <main>
