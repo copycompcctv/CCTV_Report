@@ -33,12 +33,12 @@ h2{margin:0 0 12px;font-size:17px;color:var(--navy)}
 .progress{height:7px;margin:13px 0 5px;border-radius:10px;background:#e7effb;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#087cf5,#12c4d5);transition:width .2s}
 .meta{font-size:10px;color:#7185a5}.count{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .note-status{min-height:18px;margin:10px 0 0;color:var(--green);font-size:11px}
-.history-area{display:none;margin-top:12px;padding:12px;border:1px solid #dce8f8;border-radius:13px;background:#f8fbff}.history-area.open{display:block}
-.footer-actions{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px -18px -18px;padding:13px 18px calc(13px + env(safe-area-inset-bottom));border-top:1px solid #dce7f5;border-radius:0 0 19px 19px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
-.footer-actions .action{min-width:0;padding:11px 5px;font-size:11px}
+.history-area{margin-top:14px}.history-list{display:grid;gap:10px}.history-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px;border:1px solid #dce8f8;border-radius:13px;background:#fbfdff}.history-item strong{display:block;font-size:13px;color:#173c70}.history-item small{display:block;margin-top:3px;color:#7185a5;font-size:10px}.history-tools{display:flex;gap:6px}.icon-btn{display:grid;place-items:center;width:34px;height:34px;border:1px solid #cbdcf4;border-radius:9px;background:#f1f6ff;color:#20549a;cursor:pointer}.icon-btn svg,.action svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.icon-btn.danger{color:#bd3345;border-color:#f0d4d9;background:#fff8f8}.history-empty{padding:18px;text-align:center;color:#7185a5;font-size:12px}
+.footer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px -18px -18px;padding:13px 18px calc(13px + env(safe-area-inset-bottom));border-top:1px solid #dce7f5;border-radius:0 0 19px 19px;background:rgba(255,255,255,.96)}
+.footer-actions .action{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px;font-size:12px}
 .action:disabled{opacity:.5;cursor:not-allowed}
 .foot{text-align:center;color:#8192ad;font-size:10px;margin-top:18px}
-@media(max-width:520px){.wrap{padding:12px 12px 26px}.hero{padding:18px;border-radius:18px}.panel{padding:14px}.top{margin-bottom:12px}.footer-actions{margin:14px -14px -14px;padding:11px 10px calc(11px + env(safe-area-inset-bottom));gap:5px}.footer-actions .action{font-size:10px;padding:10px 2px;border-radius:9px}}
+@media(max-width:520px){.wrap{padding:12px 12px 26px}.hero{padding:18px;border-radius:18px}.panel{padding:14px}.top{margin-bottom:12px}.footer-actions{margin:14px -14px -14px;padding:11px 10px calc(11px + env(safe-area-inset-bottom));gap:8px}.footer-actions .action{font-size:12px;padding:11px 5px;border-radius:10px}.history-item{grid-template-columns:minmax(0,1fr);gap:9px}.history-tools{justify-content:flex-start}}
 @media print{body{background:#fff}.top,.tabs,.footer-actions,.history-area,.foot{display:none!important}.wrap{padding:0}.hero{box-shadow:none}.panel{box-shadow:none;break-inside:avoid}}
 
 .view-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,20,48,.62);backdrop-filter:blur(5px)}
@@ -83,18 +83,15 @@ h2{margin:0 0 12px;font-size:17px;color:var(--navy)}
 <div class="field"><label for="result">Hasil akhir pekerjaan</label><select id="result"><option>Normal / selesai</option><option>Selesai sementara - perlu pemantauan</option><option>Belum selesai - perlu kunjungan ulang</option><option>Menunggu spare part</option></select></div>
 <p class="note-status" id="status" aria-live="polite">Menghubungkan ke database online...</p>
 
-<div class="history-area" id="historyArea">
-<div class="field"><label for="historySelect">Pilih riwayat pekerjaan</label><select id="historySelect"><option value="">Memuat riwayat...</option></select></div>
-<div class="meta">Pilih salah satu riwayat untuk memuat seluruh checklist dan catatannya ke formulir.</div>
+<div class="footer-actions" aria-label="Aksi formulir">
+<button class="action" id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+<button class="action primary" id="save" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Simpan</button>
 </div>
+</section>
 
-<div class="footer-actions" aria-label="Aksi pekerjaan">
-<button class="action primary" id="save" type="button">Simpan</button>
-<button class="action" id="reset" type="button">Reset</button>
-<button class="action" id="view" type="button">Lihat</button>
-<button class="action" id="edit" type="button" disabled>Edit</button>
-<button class="action" id="delete" type="button" disabled>Hapus</button>
-</div>
+<section class="panel history-area">
+<h2>History</h2>
+<div id="historyList" class="history-list"><div class="history-empty">Memuat riwayat pekerjaan...</div></div>
 </section>
 <p class="foot">COPY COMPUTER · CHECKLIST & CATATAN PEKERJAAN</p>
 <div class="view-modal" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
@@ -129,24 +126,21 @@ function currentChecklist(){return [...$('checks').querySelectorAll('input')].ma
 function updateProgress(){const boxes=[...$('checks').querySelectorAll('input')],done=boxes.filter(x=>x.checked).length,pct=boxes.length?Math.round(done/boxes.length*100):0;$('count').textContent=done+' dari '+boxes.length+' pemeriksaan selesai';$('percent').textContent=pct+'%';$('bar').style.width=pct+'%'}
 function renderChecklist(saved=[]){$('checks').innerHTML=lists[type].map((label,i)=>'<label class="check"><input type="checkbox" data-i="'+i+'" '+(saved[i]&&saved[i].checked?'checked':'')+'><span>'+escapeHtml(label)+'</span></label>').join('');updateProgress()}
 function setType(next,saved=[]){type=next;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('active',b.dataset.type===type));renderChecklist(saved)}
-function setBusy(value){saving=value;$('save').disabled=value;$('edit').disabled=value||!currentRecordId;$('delete').disabled=value||!currentRecordId}
-async function loadHistory(){const {data,error}=await db.from('technician_work_records').select('id,work_type,customer_name,device_name,work_date,checklist,findings,actions_taken,result,updated_at').order('updated_at',{ascending:false}).limit(100);if(error)throw error;records=data||[];$('historySelect').innerHTML='<option value="">Pilih riwayat pekerjaan...</option>'+records.map(r=>'<option value="'+r.id+'">'+escapeHtml(r.work_date||'')+' · '+escapeHtml(r.customer_name||'Tanpa nama')+' · '+escapeHtml(r.device_name||r.work_type)+'</option>').join('')}
-function fillRecord(r){currentRecordId=r.id;$('customer').value=r.customer_name||'';$('device').value=r.device_name||'';$('date').value=r.work_date||new Date().toISOString().slice(0,10);$('findings').value=r.findings||'';$('actionsTaken').value=r.actions_taken||'';$('result').value=r.result||'Normal / selesai';setType(r.work_type||'cctv',Array.isArray(r.checklist)?r.checklist:[]);$('historySelect').value=r.id;$('edit').disabled=false;$('delete').disabled=false;setStatus('Data pekerjaan dimuat. Tekan Edit untuk menyimpan perubahan.')}
-function resetForm(){currentRecordId=null;$('customer').value='';$('device').value='';$('date').value=new Date().toISOString().slice(0,10);$('findings').value='';$('actionsTaken').value='';$('result').value='Normal / selesai';$('historySelect').value='';setType('cctv',[]);$('edit').disabled=true;$('delete').disabled=true;setStatus('Formulir pekerjaan baru siap diisi.')}
+function setBusy(value){saving=value;$('save').disabled=value}
+async function loadHistory(){const {data,error}=await db.from('technician_work_records').select('id,work_type,customer_name,device_name,work_date,checklist,findings,actions_taken,result,updated_at').order('updated_at',{ascending:false}).limit(100);if(error)throw error;records=data||[];renderHistory()}
+function fillRecord(r,asCopy=false){currentRecordId=asCopy?null:r.id;$('customer').value=r.customer_name||'';$('device').value=r.device_name||'';$('date').value=r.work_date||new Date().toISOString().slice(0,10);$('findings').value=r.findings||'';$('actionsTaken').value=r.actions_taken||'';$('result').value=r.result||'Normal / selesai';setType(r.work_type||'cctv',Array.isArray(r.checklist)?r.checklist:[]);$('save').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>'+(asCopy?'Simpan Salinan':'Update');setStatus(asCopy?'Salinan dimuat. Simpan untuk membuat riwayat baru.':'Riwayat dimuat. Ubah data lalu tekan Update untuk menyimpan perubahan.');$('customer').scrollIntoView({behavior:'smooth',block:'center'})}
+function resetForm(){currentRecordId=null;$('customer').value='';$('device').value='';$('date').value=new Date().toISOString().slice(0,10);$('findings').value='';$('actionsTaken').value='';$('result').value='Normal / selesai';$('save').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>Simpan';setType('cctv',[]);setStatus('Formulir pekerjaan baru siap diisi.')}
 function payload(){return {work_type:type,customer_name:$('customer').value.trim(),device_name:$('device').value.trim(),work_date:$('date').value||new Date().toISOString().slice(0,10),checklist:currentChecklist(),findings:$('findings').value.trim(),actions_taken:$('actionsTaken').value.trim(),result:$('result').value}}
-async function saveNew(){if(saving)return;setBusy(true);setStatus('Menyimpan pekerjaan baru ke database online...');try{const dataToSave=payload();if(!dataToSave.customer_name)throw new Error('Isi nama pelanggan atau lokasi terlebih dahulu.');const {data,error}=await db.from('technician_work_records').insert(dataToSave).select().single();if(error)throw error;if(!data)throw new Error('Server tidak mengembalikan data pekerjaan.');currentRecordId=data.id;await loadHistory();$('historySelect').value=currentRecordId;$('edit').disabled=false;$('delete').disabled=false;setStatus('Checklist dan catatan berhasil disimpan sebagai satu riwayat pekerjaan.')}catch(e){setStatus(e.message||'Gagal menyimpan pekerjaan.',true)}finally{setBusy(false)}}
-async function updateRecord(){if(saving)return;if(!currentRecordId)return setStatus('Pilih riwayat melalui tombol Lihat terlebih dahulu.',true);setBusy(true);setStatus('Memperbarui pekerjaan di database online...');try{const dataToSave=payload();if(!dataToSave.customer_name)throw new Error('Isi nama pelanggan atau lokasi terlebih dahulu.');const {data,error}=await db.from('technician_work_records').update(dataToSave).eq('id',currentRecordId).select().single();if(error)throw error;if(!data)throw new Error('Data pekerjaan tidak ditemukan atau tidak dapat diperbarui.');await loadHistory();$('historySelect').value=currentRecordId;setStatus('Checklist dan catatan pekerjaan berhasil diperbarui.')}catch(e){setStatus(e.message||'Gagal memperbarui pekerjaan.',true)}finally{setBusy(false)}}
-async function deleteRecord(){if(saving)return;if(!currentRecordId)return setStatus('Pilih riwayat pekerjaan melalui tombol Lihat terlebih dahulu.',true);if(!confirm('Hapus seluruh checklist dan catatan pada pekerjaan ini? Data yang dihapus tidak dapat dikembalikan.'))return;setBusy(true);try{const {error}=await db.from('technician_work_records').delete().eq('id',currentRecordId);if(error)throw error;await loadHistory();resetForm();setStatus('Riwayat pekerjaan berhasil dihapus dari server.')}catch(e){setStatus(e.message||'Gagal menghapus pekerjaan.',true)}finally{setBusy(false)}}
+async function saveNew(){if(saving)return;setBusy(true);setStatus('Menyimpan pekerjaan baru ke database online...');try{const dataToSave=payload();if(!dataToSave.customer_name)throw new Error('Isi nama pelanggan atau lokasi terlebih dahulu.');const {data,error}=await db.from('technician_work_records').insert(dataToSave).select().single();if(error)throw error;if(!data)throw new Error('Server tidak mengembalikan data pekerjaan.');await loadHistory();resetForm();setStatus('Checklist dan catatan berhasil disimpan ke History.')}catch(e){setStatus(e.message||'Gagal menyimpan pekerjaan.',true)}finally{setBusy(false)}}
+async function updateRecord(){if(saving)return;if(!currentRecordId)return saveNew();setBusy(true);setStatus('Memperbarui pekerjaan di database online...');try{const dataToSave=payload();if(!dataToSave.customer_name)throw new Error('Isi nama pelanggan atau lokasi terlebih dahulu.');const id=currentRecordId;const {data,error}=await db.from('technician_work_records').update(dataToSave).eq('id',id).select().single();if(error)throw error;if(!data)throw new Error('Data pekerjaan tidak ditemukan atau tidak dapat diperbarui.');await loadHistory();resetForm();setStatus('Checklist dan catatan pekerjaan berhasil diperbarui.')}catch(e){setStatus(e.message||'Gagal memperbarui pekerjaan.',true)}finally{setBusy(false)}}
+async function deleteHistoryRecord(id){if(saving)return;if(!confirm('Hapus catatan pekerjaan ini dari History? Data yang dihapus tidak dapat dikembalikan.'))return;setBusy(true);try{const {error}=await db.from('technician_work_records').delete().eq('id',id);if(error)throw error;await loadHistory();if(currentRecordId===id)resetForm();setStatus('Riwayat pekerjaan berhasil dihapus.')}catch(e){setStatus(e.message||'Gagal menghapus pekerjaan.',true)}finally{setBusy(false)}}
+function renderHistory(){const host=$('historyList');if(!records.length){host.innerHTML='<div class="history-empty">Belum ada checklist dan catatan tersimpan.</div>';return}host.innerHTML=records.map(r=>'<article class="history-item"><div><strong>'+escapeHtml(r.customer_name||'Tanpa nama')+'</strong><small>'+escapeHtml(r.work_date||'-')+' · '+escapeHtml((r.work_type||'').toUpperCase())+' · '+escapeHtml(r.device_name||'Perangkat tidak dicantumkan')+'</small></div><div class="history-tools"><button class="icon-btn" type="button" title="Lihat" aria-label="Lihat" data-history-action="view" data-id="'+escapeHtml(r.id)+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-btn" type="button" title="Salin" aria-label="Salin" data-history-action="copy" data-id="'+escapeHtml(r.id)+'"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><button class="icon-btn" type="button" title="Edit" aria-label="Edit" data-history-action="edit" data-id="'+escapeHtml(r.id)+'"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15z"/></svg></button><button class="icon-btn danger" type="button" title="Hapus" aria-label="Hapus" data-history-action="delete" data-id="'+escapeHtml(r.id)+'"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></article>').join('')}
 async function boot(){if(!await checkAuth())return;try{await loadHistory();resetForm();setStatus('Terhubung ke Supabase. Checklist dan catatan siap digunakan.')}catch(e){setStatus('Belum dapat terhubung ke database: '+(e.message||''),true)}}
 $('types').addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(!b)return;if(currentRecordId){if(!confirm('Mengganti jenis pekerjaan akan mengganti daftar checklist. Lanjutkan?'))return}setType(b.dataset.type,[])});
 $('checks').addEventListener('change',updateProgress);
-$('save').onclick=saveNew;
+$('save').onclick=()=>currentRecordId?updateRecord():saveNew();
 $('reset').onclick=()=>{if(!confirm('Kosongkan formulir dan mulai pekerjaan baru?'))return;resetForm()};
 
-function showViewList(){
- $('viewTitle').textContent='Riwayat Pekerjaan';
- $('viewBody').innerHTML=records.length?'<div class="view-list">'+records.map(r=>'<div class="view-record"><div><strong>'+escapeHtml(r.customer_name||'Tanpa nama')+'</strong><small>'+escapeHtml(r.work_date||'-')+' · '+escapeHtml((r.work_type||'').toUpperCase())+' · '+escapeHtml(r.device_name||'Perangkat tidak dicantumkan')+'</small></div><button class="view-open" type="button" data-view-id="'+escapeHtml(r.id)+'">Lihat Detail</button></div>').join('')+'</div>':'<div class="view-empty">Belum ada riwayat pekerjaan tersimpan.</div>';
-}
 function showViewDetail(r){
  const checks=Array.isArray(r.checklist)?r.checklist:[];
  $('viewTitle').textContent='Detail Pekerjaan';
@@ -157,15 +151,12 @@ function showViewDetail(r){
  '<section class="view-section"><h3>Tindakan yang Dilakukan</h3><div class="view-value">'+escapeHtml(r.actions_taken||'Tidak ada catatan.')+'</div></section>'+
  '<section class="view-section"><h3>Hasil Akhir</h3><div class="view-value">'+escapeHtml(r.result||'-')+'</div></section></div>';
 }
-$('viewBody').addEventListener('click',e=>{const b=e.target.closest('[data-view-id]');if(!b)return;const r=records.find(x=>String(x.id)===b.dataset.viewId);if(r){fillRecord(r);showViewDetail(r)}});
+
 $('viewClose').onclick=()=>$('viewModal').classList.remove('open');
 $('viewModal').addEventListener('click',e=>{if(e.target===$('viewModal'))$('viewModal').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('viewModal').classList.remove('open')});
-$('view').onclick=async()=>{const modalEl=$('viewModal');modalEl.classList.add('open');$('viewBody').innerHTML='<div class="view-empty">Memuat riwayat pekerjaan...</div>';try{await loadHistory();showViewList()}catch(e){$('viewBody').innerHTML='<div class="view-empty">Gagal memuat riwayat: '+escapeHtml(e.message||'')+'</div>'}};
+$('historyList').addEventListener('click',async e=>{const b=e.target.closest('[data-history-action]');if(!b)return;const r=records.find(x=>String(x.id)===b.dataset.id);if(!r)return;const action=b.dataset.historyAction;if(action==='view'){showViewDetail(r);$('viewModal').classList.add('open')}else if(action==='copy'){fillRecord(r,true)}else if(action==='edit'){fillRecord(r,false)}else if(action==='delete'){await deleteHistoryRecord(r.id)}});
 
-$('historySelect').onchange=()=>{const r=records.find(x=>x.id===$('historySelect').value);if(r)fillRecord(r)};
-$('edit').onclick=updateRecord;
-$('delete').onclick=deleteRecord;
 $('date').value=new Date().toISOString().slice(0,10);
 renderChecklist();
 boot();
