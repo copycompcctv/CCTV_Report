@@ -2988,6 +2988,15 @@ body.login-view main>.welcome-brand .welcome-logo img{
 }
 </style>
 
+
+<style id="copy-computer-main-menu-chat-shortcut-v1">
+body.app-menu-view main>.menu-toolbar{gap:8px!important}
+body.app-menu-view main>.menu-toolbar .menu-chat-shortcut{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:42px!important;min-width:42px!important;height:38px!important;min-height:38px!important;padding:0!important;overflow:visible!important;text-decoration:none!important}
+body.app-menu-view main>.menu-toolbar .menu-chat-shortcut svg{display:block!important;width:16px!important;height:16px!important;stroke:#34517f!important}
+.menu-chat-unread-badge{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;z-index:2!important;min-width:16px!important;height:16px!important;padding:0 3px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;border:1.5px solid #fff!important;border-radius:999px!important;background:#e11d48!important;color:#fff!important;font-size:9px!important;font-weight:800!important;line-height:1!important;font-variant-numeric:tabular-nums!important;pointer-events:none!important}
+.menu-chat-unread-badge[hidden]{display:none!important}
+@media(max-width:680px){body.app-menu-view main>.menu-toolbar .menu-chat-shortcut{width:34px!important;min-width:34px!important;height:33px!important;min-height:33px!important;padding:0!important}body.app-menu-view main>.menu-toolbar .menu-chat-shortcut svg{width:14px!important;height:14px!important}.menu-chat-unread-badge{min-width:15px!important;height:15px!important;font-size:8px!important}}
+</style>
 </head>
 <body class="app-booting login-view">
 <main>
@@ -3025,7 +3034,7 @@ body.login-view main>.welcome-brand .welcome-logo img{
   </div>
   <div class="welcome-footer"><strong>COPY COMPUTER</strong><span>IT SOLUTION © 2026</span></div>
 </section>
-<div class="menu-toolbar"><button id="lockButton" class="lock-btn" type="button" title="Keluar" aria-label="Keluar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.2 5.8a9 9 0 1 0 11.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keluar</span></button></div>
+<div class="menu-toolbar"><a id="menuChatShortcut" class="lock-btn menu-chat-shortcut" href="./servisan/#jobs" title="Chat pelanggan" aria-label="Buka chat pelanggan"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="m4 7 8 7 8-7"/></svg><span id="menuChatUnreadBadge" class="menu-chat-unread-badge" hidden>0</span></a><button id="lockButton" class="lock-btn" type="button" title="Keluar" aria-label="Keluar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.2 5.8a9 9 0 1 0 11.6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Keluar</span></button></div>
 <section id="menuPanel" hidden>
   
 <nav class="menu" aria-label="Menu aplikasi">
@@ -3179,7 +3188,11 @@ var login=$('loginPanel'),menu=$('menuPanel'),form=$('welcomeForm'),msg=$('welco
 function $(id){return document.getElementById(id)}
 function showLogin(message){document.body.classList.remove('app-booting','app-menu-view');document.body.classList.add('login-view');login.hidden=false;menu.hidden=true;msg.textContent=message||'';pass.value=''}
 var IDLE_LIMIT=5*60*1000,lastTouch=0,locking=false;
-function showMenu(){document.body.classList.remove('app-booting','login-view');document.body.classList.add('app-menu-view');login.hidden=true;menu.hidden=false;sessionStorage.setItem('cc_app_unlocked','1');localStorage.setItem('cc_last_activity',String(Date.now()))}
+var menuChatUnreadTimer=null,menuChatUnreadBusy=false;
+async function refreshMenuChatUnread(){if(menuChatUnreadBusy||!sb)return;menuChatUnreadBusy=true;try{var result=await sb.rpc('staff_service_chat_unread_counts');if(result.error)throw result.error;var total=(result.data||[]).reduce(function(sum,row){return sum+(Number(row.unread_count)||0)},0);var badge=$('menuChatUnreadBadge');if(badge){badge.textContent=total>99?'99+':String(total);badge.hidden=total<=0}}catch(e){console.warn('Penghitung chat menu utama:',e)}finally{menuChatUnreadBusy=false}}
+function startMenuChatUnreadPolling(){if(menuChatUnreadTimer)clearInterval(menuChatUnreadTimer);refreshMenuChatUnread();menuChatUnreadTimer=setInterval(refreshMenuChatUnread,5000)}
+function stopMenuChatUnreadPolling(){if(menuChatUnreadTimer){clearInterval(menuChatUnreadTimer);menuChatUnreadTimer=null}var badge=$('menuChatUnreadBadge');if(badge)badge.hidden=true}
+function showMenu(){document.body.classList.remove('app-booting','login-view');document.body.classList.add('app-menu-view');login.hidden=true;menu.hidden=false;sessionStorage.setItem('cc_app_unlocked','1');localStorage.setItem('cc_last_activity',String(Date.now()));startMenuChatUnreadPolling()}
 async function lock(message){if(locking)return;locking=true;sessionStorage.removeItem('cc_app_unlocked');localStorage.removeItem('cc_last_activity');try{await sb.auth.signOut({scope:'local'})}catch(e){}showLogin(message||'Sesi berakhir setelah 5 menit tidak aktif. Masukkan password kembali.');locking=false}
 function activity(){if(sessionStorage.getItem('cc_app_unlocked')==='1'){var now=Date.now();if(now-lastTouch>900){localStorage.setItem('cc_last_activity',String(now));lastTouch=now}}}
 function checkIdle(){if(sessionStorage.getItem('cc_app_unlocked')==='1'){var last=Number(localStorage.getItem('cc_last_activity'))||0;if(!last||Date.now()-last>=IDLE_LIMIT)lock()}}
