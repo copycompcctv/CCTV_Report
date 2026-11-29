@@ -3687,3 +3687,19 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
   }
 }
 </style>
+
+
+<style id="dashboard-logo-remove-white-effects-final">
+/* Final override: hilangkan seluruh halo/pantulan putih pada logo dashboard. */
+body.app-menu-view .welcome-brand .welcome-logo::before,
+body.app-menu-view .welcome-brand .welcome-logo::after{
+  content:none!important;display:none!important;filter:none!important;
+}
+body.app-menu-view .welcome-brand .welcome-logo{
+  background:linear-gradient(145deg,rgba(8,83,165,.96),rgba(3,35,99,.98))!important;
+  box-shadow:0 0 0 1px rgba(30,181,255,.18),0 0 14px rgba(0,174,255,.22)!important;
+}
+body.app-menu-view .welcome-brand .welcome-logo img{
+  filter:brightness(1.18) contrast(1.14) saturate(1.16) drop-shadow(0 2px 5px rgba(0,12,45,.65))!important;
+}
+</style>
