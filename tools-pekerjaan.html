@@ -40,7 +40,21 @@ h2{margin:0 0 12px;font-size:17px;color:var(--navy)}
 .foot{text-align:center;color:#8192ad;font-size:10px;margin-top:18px}
 @media(max-width:520px){.wrap{padding:12px 12px 26px}.hero{padding:18px;border-radius:18px}.panel{padding:14px}.top{margin-bottom:12px}.footer-actions{margin:14px -14px -14px;padding:11px 10px calc(11px + env(safe-area-inset-bottom));gap:5px}.footer-actions .action{font-size:10px;padding:10px 2px;border-radius:9px}}
 @media print{body{background:#fff}.top,.tabs,.footer-actions,.history-area,.foot{display:none!important}.wrap{padding:0}.hero{box-shadow:none}.panel{box-shadow:none;break-inside:avoid}}
-</style>
+
+.view-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(5,20,48,.62);backdrop-filter:blur(5px)}
+.view-modal.open{display:flex}
+.view-dialog{width:min(760px,100%);max-height:min(88vh,900px);overflow:auto;border:1px solid #d7e5f8;border-radius:20px;background:#f8fbff;box-shadow:0 24px 70px #061b3d55}
+.view-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;color:#fff;background:linear-gradient(110deg,#06265f,#0874c6)}
+.view-head h2{margin:0;color:#fff;font-size:17px}.view-close{border:1px solid #ffffff55;border-radius:9px;padding:7px 11px;background:#ffffff18;color:white;font-weight:800;cursor:pointer}
+.view-body{padding:16px}.view-list{display:grid;gap:9px}.view-record{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid #dce8f8;border-radius:13px;background:white}
+.view-record strong{display:block;color:#173c70;font-size:13px}.view-record small{display:block;margin-top:3px;color:#7185a5;font-size:10px}
+.view-open{flex:none;border:1px solid #cbdcf4;border-radius:9px;padding:8px 11px;background:#edf5ff;color:#1456b5;font:750 11px system-ui;cursor:pointer}
+.view-detail{display:grid;gap:11px}.view-back{border:0;background:transparent;color:#1768c8;font:750 12px system-ui;text-align:left;padding:2px 0;cursor:pointer}
+.view-section{padding:12px;border:1px solid #dce8f8;border-radius:12px;background:white}.view-section h3{margin:0 0 8px;color:#31527f;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.view-value{white-space:pre-wrap;overflow-wrap:anywhere;color:#203d68;font-size:12px}.view-checks{display:grid;gap:7px}.view-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#263f67}.view-check .mark{flex:none;color:#16845d;font-weight:900}
+.view-empty{padding:22px;text-align:center;color:#7185a5;font-size:12px}
+@media(max-width:520px){.view-modal{padding:9px}.view-dialog{max-height:92vh;border-radius:16px}.view-head{padding:13px 14px}.view-body{padding:12px}.view-record{align-items:flex-start}.view-open{padding:8px}}
+\n</style>
 </head>
 <body>
 <main class="wrap">
@@ -82,7 +96,14 @@ h2{margin:0 0 12px;font-size:17px;color:var(--navy)}
 <button class="action" id="delete" type="button" disabled>Hapus</button>
 </div>
 </section>
-<p class="foot">COPY COMPUTER · CHECKLIST & CATATAN PEKERJAAN</p>
+<p class="foot">COPY COMPUTER · CHECKLIST & CATATAN PEKERJAAN</p>\n
+<div class="view-modal" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+ <div class="view-dialog">
+  <div class="view-head"><h2 id="viewTitle">Riwayat Pekerjaan</h2><button class="view-close" id="viewClose" type="button">Tutup ✕</button></div>
+  <div class="view-body" id="viewBody"><div class="view-empty">Memuat riwayat pekerjaan...</div></div>
+ </div>
+</div>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
@@ -121,7 +142,28 @@ $('types').addEventListener('click',e=>{const b=e.target.closest('button[data-ty
 $('checks').addEventListener('change',updateProgress);
 $('save').onclick=saveNew;
 $('reset').onclick=()=>{if(!confirm('Kosongkan formulir dan mulai pekerjaan baru?'))return;resetForm()};
-$('view').onclick=async()=>{const area=$('historyArea');area.classList.toggle('open');if(area.classList.contains('open')){try{await loadHistory();setStatus('Pilih riwayat pekerjaan untuk melihat checklist dan catatannya.')}catch(e){setStatus('Gagal memuat riwayat: '+e.message,true)}}};
+
+function showViewList(){
+ $('viewTitle').textContent='Riwayat Pekerjaan';
+ $('viewBody').innerHTML=records.length?'<div class="view-list">'+records.map(r=>'<div class="view-record"><div><strong>'+escapeHtml(r.customer_name||'Tanpa nama')+'</strong><small>'+escapeHtml(r.work_date||'-')+' · '+escapeHtml((r.work_type||'').toUpperCase())+' · '+escapeHtml(r.device_name||'Perangkat tidak dicantumkan')+'</small></div><button class="view-open" type="button" data-view-id="'+escapeHtml(r.id)+'">Lihat Detail</button></div>').join('')+'</div>':'<div class="view-empty">Belum ada riwayat pekerjaan tersimpan.</div>';
+}
+function showViewDetail(r){
+ const checks=Array.isArray(r.checklist)?r.checklist:[];
+ $('viewTitle').textContent='Detail Pekerjaan · Read Only';
+ $('viewBody').innerHTML='<div class="view-detail"><button class="view-back" id="viewBack" type="button">← Kembali ke riwayat</button>'+
+ '<section class="view-section"><h3>Data Pekerjaan</h3><div class="view-value"><b>Jenis:</b> '+escapeHtml((r.work_type||'-').toUpperCase())+'\n<b>Pelanggan / Lokasi:</b> '+escapeHtml(r.customer_name||'-')+'\n<b>Perangkat:</b> '+escapeHtml(r.device_name||'-')+'\n<b>Tanggal:</b> '+escapeHtml(r.work_date||'-')+'</div></section>'+
+ '<section class="view-section"><h3>Checklist Pemeriksaan</h3><div class="view-checks">'+(checks.length?checks.map(x=>'<div class="view-check"><span class="mark">'+(x.checked?'✓':'○')+'</span><span>'+escapeHtml(x.label||'Pemeriksaan')+'</span></div>').join(''):'<div class="view-value">Tidak ada checklist.</div>')+'</div></section>'+
+ '<section class="view-section"><h3>Temuan Pemeriksaan</h3><div class="view-value">'+escapeHtml(r.findings||'Tidak ada catatan.')+'</div></section>'+
+ '<section class="view-section"><h3>Tindakan yang Dilakukan</h3><div class="view-value">'+escapeHtml(r.actions_taken||'Tidak ada catatan.')+'</div></section>'+
+ '<section class="view-section"><h3>Hasil Akhir</h3><div class="view-value">'+escapeHtml(r.result||'-')+'</div></section></div>';
+ $('viewBack').onclick=showViewList;
+}
+$('viewBody').addEventListener('click',e=>{const b=e.target.closest('[data-view-id]');if(!b)return;const r=records.find(x=>String(x.id)===b.dataset.viewId);if(r)showViewDetail(r)});
+$('viewClose').onclick=()=>$('viewModal').classList.remove('open');
+$('viewModal').addEventListener('click',e=>{if(e.target===$('viewModal'))$('viewModal').classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('viewModal').classList.remove('open')});
+$('view').onclick=async()=>{const modalEl=$('viewModal');modalEl.classList.add('open');$('viewBody').innerHTML='<div class="view-empty">Memuat riwayat pekerjaan...</div>';try{await loadHistory();showViewList()}catch(e){$('viewBody').innerHTML='<div class="view-empty">Gagal memuat riwayat: '+escapeHtml(e.message||'')+'</div>'}};
+
 $('historySelect').onchange=()=>{const r=records.find(x=>x.id===$('historySelect').value);if(r)fillRecord(r)};
 $('edit').onclick=updateRecord;
 $('delete').onclick=deleteRecord;
