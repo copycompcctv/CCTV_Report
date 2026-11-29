@@ -1372,10 +1372,12 @@ async function syncCctvQueue(){
     var files=op.values.files||[];
     for(var j=0;j<files.length;j++){
      var file=files[j];var safe=String(file.name||'lampiran').replace(/[^a-zA-Z0-9._-]+/g,'_').slice(-90);
-     var path=currentUser.id+'/'+report.id+'/'+uid()+'-'+safe;
+     var path=currentUser.id+'/'+report.id+'/'+op.opId+'-'+j+'-'+safe;
      var up=await sb.storage.from('report-attachments').upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
-     if(up.error)throw up.error;
-     report.attachments=report.attachments||[];report.attachments.push({path:path,name:file.name||safe,type:file.type||'',size:file.size||0});
+     if(up.error){var exists=await sb.storage.from('report-attachments').createSignedUrl(path,60);if(exists.error)throw up.error}
+     report.attachments=report.attachments||[];
+     if(!report.attachments.some(function(a){return a.path===path}))report.attachments.push({path:path,name:file.name||safe,type:file.type||'',size:file.size||0});
+     op.values={report:report,files:files.slice(j+1)};await CCOfflineStore.updateOp(op);
     }
     var saved=await saveOneCloudReport(report);
     var local=db.reports.find(function(x){return String(x.id)===String(report.id)});
