@@ -443,7 +443,7 @@ const URL='https://ogolkyowgvypstjmxxde.supabase.co',KEY='sb_publishable_8NQAMLU
 const sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const TECHS=['Huda','Arif','Hermanto','Yazid'];
  let currentUserId=null;
- async function syncWorkOps(){if(!navigator.onLine||!currentUserId)return;const ops=await CCOfflineStore.listOps();for(const op of ops){if(!['schedule','attendance'].includes(op.scope))continue;try{let result;if(op.action==='upsert')result=await sb.from(op.table).upsert(op.values,{onConflict:op.conflict||'id'});else if(op.action==='update')result=await sb.from(op.table).update(op.values).eq('id',op.recordId);else if(op.action==='delete')result=await sb.from(op.table).delete().eq('id',op.recordId);if(result&&result.error)throw result.error;await CCOfflineStore.removeOp(op.opId)}catch(e){console.warn('Sinkronisasi tertunda:',e);break}}}
+ async function syncWorkOps(){if(!navigator.onLine||!currentUserId)return false;const ops=await CCOfflineStore.listOps();for(const op of ops){if(!['schedule','attendance'].includes(op.scope))continue;try{let result;if(op.action==='upsert')result=await sb.from(op.table).upsert(op.values,{onConflict:op.conflict||'id'});else if(op.action==='update')result=await sb.from(op.table).update(op.values).eq('id',op.recordId);else if(op.action==='delete')result=await sb.from(op.table).delete().eq('id',op.recordId);if(result&&result.error)throw result.error;await CCOfflineStore.removeOp(op.opId)}catch(e){console.warn('Sinkronisasi tertunda:',e);break}}return !(await CCOfflineStore.listOps()).some(op=>['schedule','attendance'].includes(op.scope))}
  async function queueWork(scope,table,action,recordId,values,conflict){return CCOfflineStore.enqueue({scope,table,action,recordId,values,conflict})}
 const $=id=>document.getElementById(id);
 // Satu tanggal untuk seluruh jadwal; setiap kartu berikutnya mengulang form tanpa tanggal.
@@ -556,7 +556,7 @@ $('scheduleForm').addEventListener('submit',async e=>{
  try{
   const id=$('editId').value;const rows=payloads.map(p=>Object.assign({},p,{id:id||crypto.randomUUID()},id?{}:{status:'Terjadwal'}));
   for(const row of rows)await queueWork('schedule','work_schedules','upsert',row.id,row,'id');
-  resetSchedule();await loadSchedules();if(navigator.onLine){await syncWorkOps();await loadSchedules();alert(id?'Jadwal berhasil diperbarui.':rows.length+' jadwal berhasil disimpan.')}else alert('Jadwal tersimpan di perangkat dan akan otomatis disinkronkan saat internet kembali.');
+  resetSchedule();await loadSchedules();if(navigator.onLine){const synced=await syncWorkOps();await loadSchedules();alert(synced?(id?'Jadwal berhasil diperbarui.':rows.length+' jadwal berhasil disimpan.'):'Jadwal tersimpan di perangkat dan menunggu sinkronisasi.');}else alert('Jadwal tersimpan di perangkat dan akan otomatis disinkronkan saat internet kembali.');
  }catch(err){alert('Jadwal belum tersimpan: '+err.message)}finally{btn.disabled=false}
 });
 
