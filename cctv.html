@@ -1821,7 +1821,7 @@ document.addEventListener('click',function(e){
     case 'remove-attachment':{
       var ai=+b.dataset.index,att=(r.attachments||[])[ai];if(!att)break;
       (async function(){try{
-        r.attachments.splice(ai,1);saveNow();
+        r.attachments.splice(ai,1);saveNow();clearTimeout(cloudTimer);delete cloudPending[r.id];
         await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'remove_attachment',recordId:r.id,path:att.path,report:JSON.parse(JSON.stringify(r))});
         if(navigator.onLine&&cloudReady){await syncCctvQueue();await refreshCloudHistory()}
         renderAttachments();toast(navigator.onLine?'Lampiran dihapus dan disinkronkan':'Lampiran dihapus lokal · menunggu internet');
