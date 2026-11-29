@@ -34,21 +34,19 @@ def ipconfig_details():
     gateway = None
     prefix = None
     mask = None
-    for line in raw.splitlines():
-        m = re.search(r"Default Gateway[ .]*:\s*([0-9.]+)", line, re.I)
-        if m and m.group(1) and m.group(1) != "0.0.0.0":
-            gateway = m.group(1)
-        m = re.search(r"IPv4 Address[ .]*:\s*(?:[^0-9]*)([0-9.]+)", line, re.I)
-        if m:
-            candidate = m.group(1)
-            try:
-                if ipaddress.ip_address(candidate).is_private:
-                    mask = None
-            except ValueError:
-                pass
-        m = re.search(r"Subnet Mask[ .]*:\s*([0-9.]+)", line, re.I)
-        if m:
-            mask = m.group(1)
+    current = local_ip()
+    # Read only the adapter block that owns the active IPv4 address.
+    for block in re.split(r"\n\s*\n", raw):
+        if current not in block:
+            continue
+        for line in block.splitlines():
+            m = re.search(r"Default Gateway[ .]*:\s*([0-9.]+)", line, re.I)
+            if m and m.group(1) and m.group(1) != "0.0.0.0":
+                gateway = m.group(1)
+            m = re.search(r"Subnet Mask[ .]*:\s*([0-9.]+)", line, re.I)
+            if m:
+                mask = m.group(1)
+        break
     if mask:
         try:
             prefix = ipaddress.ip_network("0.0.0.0/" + mask).prefixlen
