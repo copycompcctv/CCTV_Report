@@ -54,7 +54,7 @@ h2{margin:0 0 12px;font-size:17px;color:var(--navy)}
 .view-value{white-space:pre-wrap;overflow-wrap:anywhere;color:#203d68;font-size:12px}.view-checks{display:grid;gap:7px}.view-check{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#263f67}.view-check .mark{flex:none;color:#16845d;font-weight:900}
 .view-empty{padding:22px;text-align:center;color:#7185a5;font-size:12px}
 @media(max-width:520px){.view-modal{padding:9px}.view-dialog{max-height:92vh;border-radius:16px}.view-head{padding:13px 14px}.view-body{padding:12px}.view-record{align-items:flex-start}.view-open{padding:8px}}
-\n</style>
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -63,9 +63,9 @@ h2{margin:0 0 12px;font-size:17px;color:var(--navy)}
 
 <section class="panel">
 <h2>Data Pekerjaan</h2>
-<div class="tabs" id="types" aria-label="Jenis pekerjaan"><button class="active" data-type="cctv">CCTV</button><button data-type="komputer">Komputer</button><button data-type="jaringan">Jaringan</button><button data-type="printer">Printer</button></div>
+<div class="tabs" id="types" aria-label="Jenis pekerjaan"><button class="active" data-type="cctv">CCTV</button><button data-type="komputer">Komputer / Laptop</button><button data-type="jaringan">Jaringan</button><button data-type="printer">Printer</button></div>
 <div class="field"><label for="customer">Nama pelanggan / lokasi</label><input id="customer" placeholder="Contoh: Toko ABC - Jepara"></div>
-<div class="field"><label for="device">Perangkat yang diperiksa</label><input id="device" placeholder="Contoh: DVR 16 Channel"></div>
+<div class="field"><label for="device">Perangkat yang diperiksa</label><input id="device" placeholder="Contoh: Laptop ASUS / PC Desktop"></div>
 <div class="field"><label for="date">Tanggal pekerjaan</label><input id="date" type="date"></div>
 </section>
 
@@ -96,7 +96,7 @@ h2{margin:0 0 12px;font-size:17px;color:var(--navy)}
 <button class="action" id="delete" type="button" disabled>Hapus</button>
 </div>
 </section>
-<p class="foot">COPY COMPUTER · CHECKLIST & CATATAN PEKERJAAN</p>\n
+<p class="foot">COPY COMPUTER · CHECKLIST & CATATAN PEKERJAAN</p>
 <div class="view-modal" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
  <div class="view-dialog">
   <div class="view-head"><h2 id="viewTitle">Riwayat Pekerjaan</h2><button class="view-close" id="viewClose" type="button">Tutup ✕</button></div>
@@ -119,7 +119,7 @@ let lastTouch=Date.now();['pointerdown','keydown','touchstart','click','scroll']
 setInterval(async()=>{if(Date.now()-lastTouch>5*60*1000){try{await db.auth.signOut({scope:'local'})}catch(e){}location.replace('./index.html')}},15000);
 const lists={
 cctv:['Periksa sumber daya kamera dan adaptor / PoE','Periksa konektor BNC / RJ45 dan kondisi kabel','Periksa indikator kamera dan perangkat perekam DVR / NVR','Uji tampilan kamera pada monitor','Periksa channel dan konfigurasi perekaman','Periksa kapasitas HDD dan status kesehatan disk','Uji akses jaringan / aplikasi pelanggan','Dokumentasikan perangkat atau komponen yang perlu diganti'],
-komputer:['Periksa kabel daya, adaptor, dan kondisi fisik','Periksa proses boot dan pesan error','Periksa kesehatan HDD / SSD','Periksa penggunaan CPU, RAM, dan suhu','Periksa sistem operasi, driver, dan update','Uji keyboard, mouse, monitor, dan port','Periksa antivirus dan aplikasi startup','Uji perangkat setelah tindakan perbaikan'],
+komputer:['Periksa kondisi fisik casing, layar, engsel, ventilasi, dan kebersihan perangkat','Periksa adaptor / charger, konektor daya, dan kondisi baterai (untuk laptop)','Uji proses boot, BIOS / UEFI, dan catat pesan error','Periksa kesehatan HDD / SSD serta kapasitas penyimpanan','Periksa penggunaan CPU, RAM, suhu, kipas, dan sirkulasi udara','Uji layar, keyboard, touchpad / mouse, audio, kamera, dan port USB','Periksa sistem operasi, driver, update, antivirus, dan aplikasi startup','Uji koneksi Wi-Fi / LAN serta perangkat eksternal yang digunakan','Uji ulang seluruh fungsi perangkat setelah pemeriksaan atau perbaikan'],
 jaringan:['Periksa modem, router, switch, dan access point','Periksa sumber daya dan indikator link','Periksa konektor RJ45 dan kondisi kabel LAN','Uji IP address, subnet mask, gateway, dan DNS','Uji koneksi gateway dan internet','Periksa DHCP dan konflik IP','Periksa kualitas Wi-Fi dan interferensi kanal','Uji koneksi dari perangkat pengguna'],
 printer:['Periksa kabel daya dan koneksi USB / jaringan','Periksa kertas, tray, dan kondisi roller','Periksa tinta / toner dan unit drum','Periksa pesan error pada panel printer','Uji nozzle / test page','Periksa driver dan antrean cetak','Uji cetak dari komputer pengguna','Catat komponen yang perlu dibersihkan / diganti']
 };
@@ -151,7 +151,7 @@ function showViewDetail(r){
  const checks=Array.isArray(r.checklist)?r.checklist:[];
  $('viewTitle').textContent='Detail Pekerjaan';
  $('viewBody').innerHTML='<div class="view-detail">'+
- '<section class="view-section"><h3>Data Pekerjaan</h3><div class="view-value"><b>Jenis:</b> '+escapeHtml((r.work_type||'-').toUpperCase())+'\n<b>Pelanggan / Lokasi:</b> '+escapeHtml(r.customer_name||'-')+'\n<b>Perangkat:</b> '+escapeHtml(r.device_name||'-')+'\n<b>Tanggal:</b> '+escapeHtml(r.work_date||'-')+'</div></section>'+
+ '<section class="view-section"><h3>Data Pekerjaan</h3><div class="view-value"><b>Jenis:</b> '+escapeHtml((r.work_type||'-').toUpperCase())+'<b>Pelanggan / Lokasi:</b> '+escapeHtml(r.customer_name||'-')+'<b>Perangkat:</b> '+escapeHtml(r.device_name||'-')+'<b>Tanggal:</b> '+escapeHtml(r.work_date||'-')+'</div></section>'+
  '<section class="view-section"><h3>Checklist Pemeriksaan</h3><div class="view-checks">'+(checks.length?checks.map(x=>'<div class="view-check"><span class="mark">'+(x.checked?'✓':'○')+'</span><span>'+escapeHtml(x.label||'Pemeriksaan')+'</span></div>').join(''):'<div class="view-value">Tidak ada checklist.</div>')+'</div></section>'+
  '<section class="view-section"><h3>Temuan Pemeriksaan</h3><div class="view-value">'+escapeHtml(r.findings||'Tidak ada catatan.')+'</div></section>'+
  '<section class="view-section"><h3>Tindakan yang Dilakukan</h3><div class="view-value">'+escapeHtml(r.actions_taken||'Tidak ada catatan.')+'</div></section>'+
