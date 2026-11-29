@@ -15,7 +15,7 @@ async function copyTree(from,to){
  }
 }
 await copyTree(rootDir,siteDir);
-// Inject a desktop-only layer into the bundled copy. Hosted web pages are untouched.
+// Desktop-only assets are injected into the packaged copy; hosted web pages stay untouched.
 async function injectDesktopTheme(dir){
  for(const entry of await readdir(dir,{withFileTypes:true})){
   const file=path.join(dir,entry.name);
@@ -24,10 +24,13 @@ async function injectDesktopTheme(dir){
   let html=await readFile(file,"utf8");
   if(!html.includes('data-copy-computer-desktop="true"')){
    html=html.replace(/<body(\s|>)/i,'<body data-copy-computer-desktop="true"$1');
-   html=html.replace(/<\/head>/i,'  <link rel="stylesheet" href="./desktop-theme.css">\n</head>');
+   html=html.replace(/<\/head>/i,'  <link rel="stylesheet" href="/desktop-theme.css">\n</head>');
+   if(path.relative(siteDir,file).replaceAll("\\","/")==="index.html"){
+    html=html.replace(/<\/body>/i,'  <script src="/desktop-launcher.js"></script>\n</body>');
+   }
    await writeFile(file,html,"utf8");
   }
  }
 }
 await injectDesktopTheme(siteDir);
-console.log("Copy Computer pages staged with desktop-only Tech Modern theme.");
+console.log("Copy Computer pages staged with desktop-only Tech Modern launcher.");
