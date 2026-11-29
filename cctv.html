@@ -1392,6 +1392,7 @@ async function syncCctvQueue(){
    await CCOfflineStore.removeOp(op.opId);
   }catch(e){console.warn('Antrean CCTV menunggu sinkronisasi:',e);toast('Sinkronisasi tertunda: '+(e.message||'periksa koneksi'));break}
  }
+ return (await CCOfflineStore.listOps('cctv')).length===0;
 }
 async function saveCloudNow(forceId){
   if(!cloudReady||!currentUser)throw new Error('Belum login ke database online');
@@ -1804,7 +1805,7 @@ document.addEventListener('click',function(e){
           await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'upsert',recordId:report.id,values:{report:JSON.parse(JSON.stringify(report)),files:files}});
           delete pendingFiles[report.id];
           renderHistory();
-          if(navigator.onLine&&cloudReady){await syncCctvQueue();await refreshCloudHistory();toast('Laporan berhasil disimpan dan disinkronkan.')}
+          if(navigator.onLine&&cloudReady){var synced=await syncCctvQueue();await refreshCloudHistory();toast(synced?'Laporan berhasil disimpan dan disinkronkan.':'Laporan tersimpan · sinkronisasi masih tertunda.')}
           else toast('Laporan tersimpan di perangkat · otomatis disinkronkan saat internet kembali.');
           renderHistory();renderAttachments();
         }catch(err){
@@ -1823,8 +1824,8 @@ document.addEventListener('click',function(e){
       (async function(){try{
         r.attachments.splice(ai,1);saveNow();clearTimeout(cloudTimer);delete cloudPending[r.id];
         await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'remove_attachment',recordId:r.id,path:att.path,report:JSON.parse(JSON.stringify(r))});
-        if(navigator.onLine&&cloudReady){await syncCctvQueue();await refreshCloudHistory()}
-        renderAttachments();toast(navigator.onLine?'Lampiran dihapus dan disinkronkan':'Lampiran dihapus lokal · menunggu internet');
+        var synced=false;if(navigator.onLine&&cloudReady){synced=await syncCctvQueue();await refreshCloudHistory()}
+        renderAttachments();toast(synced?'Lampiran dihapus dan disinkronkan':'Lampiran dihapus lokal · menunggu sinkronisasi');
       }catch(err){toast('Gagal mengantre penghapusan lampiran: '+err.message)}})();break;
     }
     case 'pdf':sharePdf(b);break;
@@ -1901,7 +1902,7 @@ document.addEventListener('click',function(e){
           if(!db.reports.length){db.reports.push(blankReport())}
           if(db.currentId===id)db.currentId=db.reports[0].id;
           save();renderHistory();
-          if(navigator.onLine&&cloudReady){await syncCctvQueue();await refreshCloudHistory();toast('Laporan dihapus dan sinkron ke perangkat lain.')}
+          if(navigator.onLine&&cloudReady){var synced=await syncCctvQueue();await refreshCloudHistory();toast(synced?'Laporan dihapus dan sinkron ke perangkat lain.':'Penghapusan tersimpan · sinkronisasi masih tertunda.')}
           else toast('Laporan dihapus di perangkat ini · penghapusan menunggu internet.');
         }catch(err){toast('Penghapusan belum tersimpan: '+(err.message||'periksa penyimpanan'));await refreshCloudHistory()}
       })();break;
