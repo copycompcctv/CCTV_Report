@@ -1,11 +1,133 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10265a"><title>Tools Pekerjaan · Copy Computer</title><style>
-:root{--navy:#10265a;--blue:#1768e8;--cyan:#42d8f5;--line:#cfe0f8;--muted:#627797;--soft:#f3f7ff}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:14px}body{margin:0;min-height:100vh;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);background:linear-gradient(135deg,#eaf4ff,#f8fbff 55%,#e4f1ff)}.wrap{width:min(920px,100%);margin:auto;padding:20px 16px 42px}.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}.back{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1456b5;text-decoration:none;font-weight:750}.brand{margin-left:auto;text-align:right}.brand b{display:block;color:#1262ce;font-size:14px;letter-spacing:.04em}.brand small{color:#7185a5;font-size:9px;letter-spacing:.13em}.hero{padding:22px;border-radius:22px;background:linear-gradient(120deg,#06265f,#0759ad 65%,#0788c7);color:white;box-shadow:0 12px 28px #174d8b24}.eyebrow{font-size:9px;letter-spacing:.16em;font-weight:850;color:#7eeaff}.hero h1{margin:5px 0;font-size:clamp(24px,5vw,32px);letter-spacing:-.04em}.hero p{margin:0;color:#d2edff;font-size:12px}.panel{scroll-margin-top:14px;margin-top:16px;padding:18px;border:1px solid #d9e7fa;border-radius:19px;background:rgba(255,255,255,.94);box-shadow:0 7px 22px rgba(24,78,160,.07)}h2{margin:0 0 12px;font-size:17px;color:var(--navy)}.tabs button,.action{border:1px solid #cbdcf4;border-radius:10px;padding:8px 11px;background:#f5f8ff;color:#24518c;font:700 11px system-ui;cursor:pointer}.tabs button.active,.action.primary{background:linear-gradient(110deg,#087cf5,#1245b4);border-color:#087cf5;color:#fff}.checklist{display:grid;gap:8px}.check{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border:1px solid #e2ebf8;border-radius:12px;background:#fbfdff}.check input{width:18px;height:18px;margin:1px 0 0;accent-color:#1768e8;flex:none}.check span{font-size:12px;color:#263f67}.check input:checked+span{text-decoration:line-through;color:#8190a8}.progress{height:7px;margin:13px 0 5px;border-radius:10px;background:#e7effb;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#087cf5,#12c4d5);transition:width .2s}.meta{font-size:10px;color:#7185a5}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:11px;font-weight:800;color:#31527f}.field input,.field textarea,.field select{width:100%;min-width:0;border:1px solid #d5e2f4;border-radius:11px;background:#fbfdff;padding:10px 11px;font:13px system-ui;color:#17345f;outline:none}.field textarea{min-height:100px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.note-status{min-height:17px;margin:8px 0 0;color:#18845e;font-size:11px}.foot{text-align:center;color:#8192ad;font-size:10px;margin-top:18px}@media(max-width:520px){.wrap{padding:12px 12px 30px}.hero{padding:18px;border-radius:18px}.panel{padding:14px}.top{margin-bottom:12px}}
-@media print{body{background:#fff}.top,.tabs,.section-nav,.actions,.foot{display:none!important}.wrap{padding:0}.hero{box-shadow:none}.panel{box-shadow:none;break-inside:avoid}}
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10265a">
+<title>Checklist & Catatan Pekerjaan · Copy Computer</title>
+<style>
+:root{--navy:#10265a;--blue:#1768e8;--cyan:#42d8f5;--line:#cfe0f8;--muted:#627797;--soft:#f3f7ff;--green:#16845d;--red:#bd3345}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:14px}
+body{margin:0;min-height:100vh;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);background:linear-gradient(135deg,#eaf4ff,#f8fbff 55%,#e4f1ff)}
+.wrap{width:min(920px,100%);margin:auto;padding:20px 16px 36px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1456b5;text-decoration:none;font-weight:750}
+.brand{margin-left:auto;text-align:right}.brand b{display:block;color:#1262ce;font-size:14px;letter-spacing:.04em}.brand small{color:#7185a5;font-size:9px;letter-spacing:.13em}
+.hero{padding:22px;border-radius:22px;background:linear-gradient(120deg,#06265f,#0759ad 65%,#0788c7);color:white;box-shadow:0 12px 28px #174d8b24}
+.eyebrow{font-size:9px;letter-spacing:.16em;font-weight:850;color:#7eeaff}
+.hero h1{margin:5px 0;font-size:clamp(24px,5vw,32px);letter-spacing:-.04em}.hero p{margin:0;color:#d2edff;font-size:12px}
+.panel{margin-top:16px;padding:18px;border:1px solid #d9e7fa;border-radius:19px;background:rgba(255,255,255,.94);box-shadow:0 7px 22px rgba(24,78,160,.07)}
+h2{margin:0 0 12px;font-size:17px;color:var(--navy)}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.tabs button,.action{border:1px solid #cbdcf4;border-radius:10px;padding:9px 12px;background:#f5f8ff;color:#24518c;font:700 11px system-ui;cursor:pointer}
+.tabs button.active,.action.primary{background:linear-gradient(110deg,#087cf5,#1245b4);border-color:#087cf5;color:#fff}
+.field{display:grid;gap:5px;margin:11px 0}.field label{font-size:11px;font-weight:800;color:#31527f}
+.field input,.field textarea,.field select{width:100%;min-width:0;border:1px solid #d5e2f4;border-radius:11px;background:#fbfdff;padding:11px;font:13px system-ui;color:#17345f;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#69a5f5;box-shadow:0 0 0 3px #1768e817}
+.field textarea{min-height:88px;resize:vertical}
+.checklist{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border:1px solid #e2ebf8;border-radius:12px;background:#fbfdff}
+.check input{width:18px;height:18px;margin:1px 0 0;accent-color:#1768e8;flex:none}
+.check span{font-size:12px;color:#263f67}.check input:checked+span{text-decoration:line-through;color:#8190a8}
+.progress{height:7px;margin:13px 0 5px;border-radius:10px;background:#e7effb;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#087cf5,#12c4d5);transition:width .2s}
+.meta{font-size:10px;color:#7185a5}.count{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.note-status{min-height:18px;margin:10px 0 0;color:var(--green);font-size:11px}
+.history-area{display:none;margin-top:12px;padding:12px;border:1px solid #dce8f8;border-radius:13px;background:#f8fbff}.history-area.open{display:block}
+.footer-actions{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px -18px -18px;padding:13px 18px calc(13px + env(safe-area-inset-bottom));border-top:1px solid #dce7f5;border-radius:0 0 19px 19px;background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
+.footer-actions .action{min-width:0;padding:11px 5px;font-size:11px}
+.action:disabled{opacity:.5;cursor:not-allowed}
+.foot{text-align:center;color:#8192ad;font-size:10px;margin-top:18px}
+@media(max-width:520px){.wrap{padding:12px 12px 26px}.hero{padding:18px;border-radius:18px}.panel{padding:14px}.top{margin-bottom:12px}.footer-actions{margin:14px -14px -14px;padding:11px 10px calc(11px + env(safe-area-inset-bottom));gap:5px}.footer-actions .action{font-size:10px;padding:10px 2px;border-radius:9px}}
+@media print{body{background:#fff}.top,.tabs,.footer-actions,.history-area,.foot{display:none!important}.wrap{padding:0}.hero{box-shadow:none}.panel{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="top"><a class="back" href="./index.html">← Menu Utama</a><div class="brand"><b>COPY COMPUTER</b><small>STANDARD UI 1 · FIELD TOOLS</small></div></div>
+<header class="hero"><span class="eyebrow">FIELD OPERATIONS</span><h1>Checklist & Catatan Pekerjaan</h1><p>Checklist pemeriksaan, temuan, tindakan perbaikan, dan hasil pekerjaan dalam satu laporan.</p></header>
 
-.menu-link{display:flex;align-items:center;gap:13px;margin-top:13px;padding:15px 16px;border:1px solid #d9e7fa;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 7px 22px rgba(24,78,160,.07);text-decoration:none;color:var(--navy)}.menu-icon{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:14px;background:#edf6ff;font-size:25px}.menu-copy{min-width:0;flex:1}.menu-copy b{display:block;font-size:15px;color:var(--navy)}.menu-copy small{display:block;margin-top:2px;color:#7185a5;font-size:11px}.menu-arrow{font-size:28px;color:#1768e8;font-weight:300}
-@media(min-width:651px){.menu-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}}
-</style></head><body><main class="wrap"><div class="top"><a class="back" href="./index.html">← Dashboard</a><div class="brand"><b>COPY COMPUTER</b><small>STANDARD UI 1 · FIELD TOOLS</small></div></div><header class="hero"><span class="eyebrow">FIELD OPERATIONS</span><h1>Tools Pekerjaan</h1><p>Checklist pemeriksaan dan catatan pekerjaan teknisi di lapangan.</p></header>
-<nav class="menu-list" aria-label="Menu Tools Pekerjaan">
-<a class="menu-link" href="./checklist-pekerjaan.html"><span class="menu-icon">☑</span><span class="menu-copy"><b>Checklist Pekerjaan</b><small>Daftar pemeriksaan teknisi untuk CCTV, komputer, jaringan, dan printer.</small></span><span class="menu-arrow">›</span></a>
-<a class="menu-link" href="./catatan-pekerjaan.html"><span class="menu-icon">✎</span><span class="menu-copy"><b>Catatan Pekerjaan</b><small>Catat temuan, tindakan perbaikan, dan hasil akhir pekerjaan.</small></span><span class="menu-arrow">›</span></a>
-</nav><p class="foot">COPY COMPUTER · TOOLS PEKERJAAN</p></main></body></html>
+<section class="panel">
+<h2>Data Pekerjaan</h2>
+<div class="tabs" id="types" aria-label="Jenis pekerjaan"><button class="active" data-type="cctv">CCTV</button><button data-type="komputer">Komputer</button><button data-type="jaringan">Jaringan</button><button data-type="printer">Printer</button></div>
+<div class="field"><label for="customer">Nama pelanggan / lokasi</label><input id="customer" placeholder="Contoh: Toko ABC - Jepara"></div>
+<div class="field"><label for="device">Perangkat yang diperiksa</label><input id="device" placeholder="Contoh: DVR 16 Channel"></div>
+<div class="field"><label for="date">Tanggal pekerjaan</label><input id="date" type="date"></div>
+</section>
+
+<section class="panel">
+<h2>Checklist Pemeriksaan</h2>
+<div class="checklist" id="checks"></div>
+<div class="progress"><i id="bar"></i></div>
+<div class="count"><span class="meta" id="count">0 dari 0 pemeriksaan selesai</span><span class="meta" id="percent">0%</span></div>
+</section>
+
+<section class="panel">
+<h2>Catatan Pekerjaan</h2>
+<div class="field"><label for="findings">Temuan pemeriksaan</label><textarea id="findings" placeholder="Tuliskan kondisi awal, gejala kerusakan, atau temuan di lokasi..."></textarea></div>
+<div class="field"><label for="actionsTaken">Tindakan yang dilakukan</label><textarea id="actionsTaken" placeholder="Tuliskan langkah pemeriksaan, perbaikan, penggantian komponen, dan pengujian..."></textarea></div>
+<div class="field"><label for="result">Hasil akhir pekerjaan</label><select id="result"><option>Normal / selesai</option><option>Selesai sementara - perlu pemantauan</option><option>Belum selesai - perlu kunjungan ulang</option><option>Menunggu spare part</option></select></div>
+<p class="note-status" id="status" aria-live="polite">Menghubungkan ke database online...</p>
+
+<div class="history-area" id="historyArea">
+<div class="field"><label for="historySelect">Pilih riwayat pekerjaan</label><select id="historySelect"><option value="">Memuat riwayat...</option></select></div>
+<div class="meta">Pilih salah satu riwayat untuk memuat seluruh checklist dan catatannya ke formulir.</div>
+</div>
+
+<div class="footer-actions" aria-label="Aksi pekerjaan">
+<button class="action primary" id="save" type="button">Simpan</button>
+<button class="action" id="reset" type="button">Reset</button>
+<button class="action" id="view" type="button">Lihat</button>
+<button class="action" id="edit" type="button" disabled>Edit</button>
+<button class="action" id="delete" type="button" disabled>Hapus</button>
+</div>
+</section>
+<p class="foot">COPY COMPUTER · CHECKLIST & CATATAN PEKERJAAN</p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.105.0"></script>
+<script>
+const SUPABASE_URL='https://ogolkyowgvypstjmxxde.supabase.co';
+const SUPABASE_KEY='sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn';
+const APP_EMAIL='cctv@copycomputer.app';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const $=id=>document.getElementById(id);
+function escapeHtml(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+async function checkAuth(){const {data:{session},error}=await db.auth.getSession();if(error||!session||String(session.user.email||'').toLowerCase()!==APP_EMAIL){location.replace('./index.html');return false}return true}
+let lastTouch=Date.now();['pointerdown','keydown','touchstart','click','scroll'].forEach(ev=>document.addEventListener(ev,()=>{lastTouch=Date.now()},{passive:true}));
+setInterval(async()=>{if(Date.now()-lastTouch>5*60*1000){try{await db.auth.signOut({scope:'local'})}catch(e){}location.replace('./index.html')}},15000);
+const lists={
+cctv:['Periksa sumber daya kamera dan adaptor / PoE','Periksa konektor BNC / RJ45 dan kondisi kabel','Periksa indikator kamera dan perangkat perekam DVR / NVR','Uji tampilan kamera pada monitor','Periksa channel dan konfigurasi perekaman','Periksa kapasitas HDD dan status kesehatan disk','Uji akses jaringan / aplikasi pelanggan','Dokumentasikan perangkat atau komponen yang perlu diganti'],
+komputer:['Periksa kabel daya, adaptor, dan kondisi fisik','Periksa proses boot dan pesan error','Periksa kesehatan HDD / SSD','Periksa penggunaan CPU, RAM, dan suhu','Periksa sistem operasi, driver, dan update','Uji keyboard, mouse, monitor, dan port','Periksa antivirus dan aplikasi startup','Uji perangkat setelah tindakan perbaikan'],
+jaringan:['Periksa modem, router, switch, dan access point','Periksa sumber daya dan indikator link','Periksa konektor RJ45 dan kondisi kabel LAN','Uji IP address, subnet mask, gateway, dan DNS','Uji koneksi gateway dan internet','Periksa DHCP dan konflik IP','Periksa kualitas Wi-Fi dan interferensi kanal','Uji koneksi dari perangkat pengguna'],
+printer:['Periksa kabel daya dan koneksi USB / jaringan','Periksa kertas, tray, dan kondisi roller','Periksa tinta / toner dan unit drum','Periksa pesan error pada panel printer','Uji nozzle / test page','Periksa driver dan antrean cetak','Uji cetak dari komputer pengguna','Catat komponen yang perlu dibersihkan / diganti']
+};
+let type='cctv',currentRecordId=null,records=[],saving=false;
+function setStatus(message,isError=false){$('status').textContent=message;$('status').style.color=isError?'#b42318':'#18845e'}
+function currentChecklist(){return [...$('checks').querySelectorAll('input')].map((el,i)=>({label:lists[type][i],checked:el.checked}))}
+function updateProgress(){const boxes=[...$('checks').querySelectorAll('input')],done=boxes.filter(x=>x.checked).length,pct=boxes.length?Math.round(done/boxes.length*100):0;$('count').textContent=done+' dari '+boxes.length+' pemeriksaan selesai';$('percent').textContent=pct+'%';$('bar').style.width=pct+'%'}
+function renderChecklist(saved=[]){$('checks').innerHTML=lists[type].map((label,i)=>'<label class="check"><input type="checkbox" data-i="'+i+'" '+(saved[i]&&saved[i].checked?'checked':'')+'><span>'+escapeHtml(label)+'</span></label>').join('');updateProgress()}
+function setType(next,saved=[]){type=next;document.querySelectorAll('#types button').forEach(b=>b.classList.toggle('active',b.dataset.type===type));renderChecklist(saved)}
+function setBusy(value){saving=value;$('save').disabled=value;$('edit').disabled=value||!currentRecordId;$('delete').disabled=value||!currentRecordId}
+async function loadHistory(){const {data,error}=await db.from('technician_work_records').select('id,work_type,customer_name,device_name,work_date,checklist,findings,actions_taken,result,updated_at').order('updated_at',{ascending:false}).limit(100);if(error)throw error;records=data||[];$('historySelect').innerHTML='<option value="">Pilih riwayat pekerjaan...</option>'+records.map(r=>'<option value="'+r.id+'">'+escapeHtml(r.work_date||'')+' · '+escapeHtml(r.customer_name||'Tanpa nama')+' · '+escapeHtml(r.device_name||r.work_type)+'</option>').join('')}
+function fillRecord(r){currentRecordId=r.id;$('customer').value=r.customer_name||'';$('device').value=r.device_name||'';$('date').value=r.work_date||new Date().toISOString().slice(0,10);$('findings').value=r.findings||'';$('actionsTaken').value=r.actions_taken||'';$('result').value=r.result||'Normal / selesai';setType(r.work_type||'cctv',Array.isArray(r.checklist)?r.checklist:[]);$('historySelect').value=r.id;$('edit').disabled=false;$('delete').disabled=false;setStatus('Data pekerjaan dimuat. Tekan Edit untuk menyimpan perubahan.')}
+function resetForm(){currentRecordId=null;$('customer').value='';$('device').value='';$('date').value=new Date().toISOString().slice(0,10);$('findings').value='';$('actionsTaken').value='';$('result').value='Normal / selesai';$('historySelect').value='';setType('cctv',[]);$('edit').disabled=true;$('delete').disabled=true;setStatus('Formulir pekerjaan baru siap diisi.')}
+function payload(){return {work_type:type,customer_name:$('customer').value.trim(),device_name:$('device').value.trim(),work_date:$('date').value||new Date().toISOString().slice(0,10),checklist:currentChecklist(),findings:$('findings').value.trim(),actions_taken:$('actionsTaken').value.trim(),result:$('result').value}}
+async function saveNew(){if(saving)return;setBusy(true);setStatus('Menyimpan pekerjaan baru ke database online...');try{const dataToSave=payload();if(!dataToSave.customer_name)throw new Error('Isi nama pelanggan atau lokasi terlebih dahulu.');const {data,error}=await db.from('technician_work_records').insert(dataToSave).select().single();if(error)throw error;if(!data)throw new Error('Server tidak mengembalikan data pekerjaan.');currentRecordId=data.id;await loadHistory();$('historySelect').value=currentRecordId;$('edit').disabled=false;$('delete').disabled=false;setStatus('Checklist dan catatan berhasil disimpan sebagai satu riwayat pekerjaan.')}catch(e){setStatus(e.message||'Gagal menyimpan pekerjaan.',true)}finally{setBusy(false)}}
+async function updateRecord(){if(saving)return;if(!currentRecordId)return setStatus('Pilih riwayat melalui tombol Lihat terlebih dahulu.',true);setBusy(true);setStatus('Memperbarui pekerjaan di database online...');try{const dataToSave=payload();if(!dataToSave.customer_name)throw new Error('Isi nama pelanggan atau lokasi terlebih dahulu.');const {data,error}=await db.from('technician_work_records').update(dataToSave).eq('id',currentRecordId).select().single();if(error)throw error;if(!data)throw new Error('Data pekerjaan tidak ditemukan atau tidak dapat diperbarui.');await loadHistory();$('historySelect').value=currentRecordId;setStatus('Checklist dan catatan pekerjaan berhasil diperbarui.')}catch(e){setStatus(e.message||'Gagal memperbarui pekerjaan.',true)}finally{setBusy(false)}}
+async function deleteRecord(){if(saving)return;if(!currentRecordId)return setStatus('Pilih riwayat pekerjaan melalui tombol Lihat terlebih dahulu.',true);if(!confirm('Hapus seluruh checklist dan catatan pada pekerjaan ini? Data yang dihapus tidak dapat dikembalikan.'))return;setBusy(true);try{const {error}=await db.from('technician_work_records').delete().eq('id',currentRecordId);if(error)throw error;await loadHistory();resetForm();setStatus('Riwayat pekerjaan berhasil dihapus dari server.')}catch(e){setStatus(e.message||'Gagal menghapus pekerjaan.',true)}finally{setBusy(false)}}
+async function boot(){if(!await checkAuth())return;try{await loadHistory();resetForm();setStatus('Terhubung ke Supabase. Checklist dan catatan siap digunakan.')}catch(e){setStatus('Belum dapat terhubung ke database: '+(e.message||''),true)}}
+$('types').addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(!b)return;if(currentRecordId){if(!confirm('Mengganti jenis pekerjaan akan mengganti daftar checklist. Lanjutkan?'))return}setType(b.dataset.type,[])});
+$('checks').addEventListener('change',updateProgress);
+$('save').onclick=saveNew;
+$('reset').onclick=()=>{if(!confirm('Kosongkan formulir dan mulai pekerjaan baru?'))return;resetForm()};
+$('view').onclick=async()=>{const area=$('historyArea');area.classList.toggle('open');if(area.classList.contains('open')){try{await loadHistory();setStatus('Pilih riwayat pekerjaan untuk melihat checklist dan catatannya.')}catch(e){setStatus('Gagal memuat riwayat: '+e.message,true)}}};
+$('historySelect').onchange=()=>{const r=records.find(x=>x.id===$('historySelect').value);if(r)fillRecord(r)};
+$('edit').onclick=updateRecord;
+$('delete').onclick=deleteRecord;
+$('date').value=new Date().toISOString().slice(0,10);
+renderChecklist();
+boot();
+</script>
+</body>
+</html>
