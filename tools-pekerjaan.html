@@ -149,14 +149,13 @@ function showViewList(){
 }
 function showViewDetail(r){
  const checks=Array.isArray(r.checklist)?r.checklist:[];
- $('viewTitle').textContent='Detail Pekerjaan · Read Only';
- $('viewBody').innerHTML='<div class="view-detail"><button class="view-back" id="viewBack" type="button">← Kembali ke riwayat</button>'+
+ $('viewTitle').textContent='Detail Pekerjaan';
+ $('viewBody').innerHTML='<div class="view-detail">'+
  '<section class="view-section"><h3>Data Pekerjaan</h3><div class="view-value"><b>Jenis:</b> '+escapeHtml((r.work_type||'-').toUpperCase())+'\n<b>Pelanggan / Lokasi:</b> '+escapeHtml(r.customer_name||'-')+'\n<b>Perangkat:</b> '+escapeHtml(r.device_name||'-')+'\n<b>Tanggal:</b> '+escapeHtml(r.work_date||'-')+'</div></section>'+
  '<section class="view-section"><h3>Checklist Pemeriksaan</h3><div class="view-checks">'+(checks.length?checks.map(x=>'<div class="view-check"><span class="mark">'+(x.checked?'✓':'○')+'</span><span>'+escapeHtml(x.label||'Pemeriksaan')+'</span></div>').join(''):'<div class="view-value">Tidak ada checklist.</div>')+'</div></section>'+
  '<section class="view-section"><h3>Temuan Pemeriksaan</h3><div class="view-value">'+escapeHtml(r.findings||'Tidak ada catatan.')+'</div></section>'+
  '<section class="view-section"><h3>Tindakan yang Dilakukan</h3><div class="view-value">'+escapeHtml(r.actions_taken||'Tidak ada catatan.')+'</div></section>'+
  '<section class="view-section"><h3>Hasil Akhir</h3><div class="view-value">'+escapeHtml(r.result||'-')+'</div></section></div>';
- $('viewBack').onclick=showViewList;
 }
 $('viewBody').addEventListener('click',e=>{const b=e.target.closest('[data-view-id]');if(!b)return;const r=records.find(x=>String(x.id)===b.dataset.viewId);if(r)showViewDetail(r)});
 $('viewClose').onclick=()=>$('viewModal').classList.remove('open');
