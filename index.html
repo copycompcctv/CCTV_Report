@@ -3078,6 +3078,19 @@ body.app-menu-view main>.menu-toolbar .menu-chat-shortcut svg{display:block!impo
   </a>
 </nav>
 
+<div class="coco-ai-shortcut-wrap">
+  <a class="coco-ai-shortcut" href="./coco-ai.html" aria-label="Buka Coco AI">
+    <span class="coco-ai-shortcut-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.2a7.2 7.2 0 0 0-4.1 13.1V19h8.2v-2.7A7.2 7.2 0 0 0 12 3.2Z"/>
+        <path d="M9.2 22h5.6M9.5 10.2h.01M14.5 10.2h.01M9.5 13.3c1.5 1.2 3.5 1.2 5 0M12 1v1"/>
+      </svg>
+    </span>
+    <span class="coco-ai-shortcut-label">Coco AI</span>
+    <span class="coco-ai-shortcut-arrow" aria-hidden="true">›</span>
+  </a>
+</div>
+
 <section id="ipCameraToolkit" class="cc-tool-group cc-tech-group" aria-labelledby="ipCameraToolkitTitle" hidden>
   <div class="cc-tool-heading"><span class="cc-tool-kicker">IP CAMERA & NETWORK UTILITIES</span><h2 id="ipCameraToolkitTitle">IP CAMERA <span>TOOLKIT</span></h2><p>Peralatan jaringan dan panduan konfigurasi perangkat CCTV.</p></div>
   <div class="cc-tool-grid">
@@ -3616,6 +3629,20 @@ if('serviceWorker' in navigator){window.addEventListener('load',function(){
  });
 })();
 </script>
+
+
+<style id="copy-computer-coco-ai-shortcut-v1">
+/* Compact Coco AI launcher, visually separate from the five main modules. */
+.app-menu-view .coco-ai-shortcut-wrap{display:flex!important;justify-content:center!important;width:100%!important;margin:18px auto 4px!important;padding:0 12px!important;box-sizing:border-box!important}
+.app-menu-view .coco-ai-shortcut{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:min(270px,100%)!important;min-height:48px!important;box-sizing:border-box!important;padding:8px 15px!important;border:1px solid rgba(61,190,255,.62)!important;border-radius:15px!important;background:linear-gradient(115deg,rgba(5,53,125,.94),rgba(3,34,91,.94))!important;color:#eafaff!important;text-decoration:none!important;box-shadow:0 6px 16px rgba(0,18,65,.18),inset 0 1px 0 rgba(170,230,255,.12)!important;transition:transform .15s ease,box-shadow .15s ease!important}
+.app-menu-view .coco-ai-shortcut:active{transform:scale(.985)!important}
+.app-menu-view .coco-ai-shortcut-icon{display:grid!important;place-items:center!important;width:27px!important;height:27px!important;flex:0 0 27px!important;color:#63e6ff!important}
+.app-menu-view .coco-ai-shortcut-icon svg{display:block!important;width:25px!important;height:25px!important}
+.app-menu-view .coco-ai-shortcut-label{color:#f2fbff!important;font-size:14px!important;line-height:1.2!important;font-weight:800!important;letter-spacing:.01em!important}
+.app-menu-view .coco-ai-shortcut-arrow{margin-left:auto!important;color:#75dcff!important;font-size:23px!important;line-height:1!important;font-weight:500!important}
+@media(max-width:680px){.app-menu-view .coco-ai-shortcut-wrap{margin:14px auto 2px!important;padding:0 4px!important}.app-menu-view .coco-ai-shortcut{width:min(250px,100%)!important;min-height:45px!important;border-radius:14px!important}.app-menu-view .coco-ai-shortcut-label{font-size:13px!important}}
+</style>
+
 </body>
 </html>
 
