@@ -35,3 +35,8 @@ body[data-copy-computer-desktop] .tz-shell{color:#eaf5ff!important}
 body[data-copy-computer-desktop] .tz-achievement{background:#102944!important;border-color:rgba(67,164,224,.22)!important}
 @media(max-width:1100px){body[data-copy-computer-desktop] .menu{grid-template-columns:repeat(3,minmax(0,1fr))!important}body[data-copy-computer-desktop] .cc-tool-grid,body[data-copy-computer-desktop] .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:760px){body[data-copy-computer-desktop] main{width:calc(100% - 32px)!important;padding-top:18px!important}body[data-copy-computer-desktop] .menu-toolbar{top:14px!important;right:16px!important}body[data-copy-computer-desktop] .menu{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}body[data-copy-computer-desktop] .menu .module{min-height:150px!important}body[data-copy-computer-desktop] .cc-tool-grid,body[data-copy-computer-desktop] .tz-grid{grid-template-columns:1fr!important}}
+
+body[data-copy-computer-desktop] .desktop-tool-module .symbol{font-size:36px!important;font-weight:700!important}
+body[data-copy-computer-desktop] .desktop-tool-module h2{font-size:15px!important}
+body[data-copy-computer-desktop] .cc-desktop-back{margin:0 0 20px;padding:11px 16px;border:1px solid rgba(18,216,232,.35);border-radius:12px;background:#102944;color:#dff8ff;font:600 14px "Segoe UI",sans-serif;cursor:pointer}
+body[data-copy-computer-desktop] #techZone[hidden],body[data-copy-computer-desktop] .cc-tool-group[hidden]{display:none!important}
