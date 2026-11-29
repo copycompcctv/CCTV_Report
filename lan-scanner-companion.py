@@ -27,26 +27,49 @@ def local_ip():
         s.close()
 
 def ipconfig_details():
+    current = local_ip()
+    # PowerShell network cmdlets are locale-independent on supported Windows versions.
     try:
-        raw = subprocess.check_output(["ipconfig"], text=True, errors="ignore", creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        command = (
+            "$a=Get-NetIPAddress -AddressFamily IPv4 -IPAddress '" + current + "' "
+            "-ErrorAction SilentlyContinue | Select-Object -First 1; "
+            "$g=Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue "
+            "| Sort-Object RouteMetric | Select-Object -First 1; "
+            "[pscustomobject]@{Prefix=$a.PrefixLength;Gateway=$g.NextHop} | ConvertTo-Json -Compress"
+        )
+        raw_json = subprocess.check_output(
+            ["powershell", "-NoProfile", "-Command", command],
+            text=True, errors="ignore", timeout=5,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        ).strip()
+        data = json.loads(raw_json) if raw_json else {}
+        prefix = int(data["Prefix"]) if data.get("Prefix") is not None else None
+        gateway = data.get("Gateway") or None
+        if gateway == "0.0.0.0":
+            gateway = None
+        return gateway, prefix
+    except Exception:
+        pass
+    # Fallback for systems where PowerShell networking cmdlets are unavailable.
+    try:
+        raw = subprocess.check_output(["ipconfig"], text=True, errors="ignore",
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except Exception:
         return None, None
     gateway = None
-    prefix = None
     mask = None
-    current = local_ip()
-    # Read only the adapter block that owns the active IPv4 address.
-    for block in re.split(r"\n\s*\n", raw):
+    for block in re.split(r"\\n\\s*\\n", raw):
         if current not in block:
             continue
         for line in block.splitlines():
-            m = re.search(r"Default Gateway[ .]*:\s*([0-9.]+)", line, re.I)
+            m = re.search(r"Default Gateway[ .]*:\\s*([0-9.]+)", line, re.I)
             if m and m.group(1) and m.group(1) != "0.0.0.0":
                 gateway = m.group(1)
-            m = re.search(r"Subnet Mask[ .]*:\s*([0-9.]+)", line, re.I)
+            m = re.search(r"Subnet Mask[ .]*:\\s*([0-9.]+)", line, re.I)
             if m:
                 mask = m.group(1)
         break
+    prefix = None
     if mask:
         try:
             prefix = ipaddress.ip_network("0.0.0.0/" + mask).prefixlen
