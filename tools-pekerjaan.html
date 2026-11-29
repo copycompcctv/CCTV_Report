@@ -157,7 +157,7 @@ function showViewDetail(r){
  '<section class="view-section"><h3>Tindakan yang Dilakukan</h3><div class="view-value">'+escapeHtml(r.actions_taken||'Tidak ada catatan.')+'</div></section>'+
  '<section class="view-section"><h3>Hasil Akhir</h3><div class="view-value">'+escapeHtml(r.result||'-')+'</div></section></div>';
 }
-$('viewBody').addEventListener('click',e=>{const b=e.target.closest('[data-view-id]');if(!b)return;const r=records.find(x=>String(x.id)===b.dataset.viewId);if(r)showViewDetail(r)});
+$('viewBody').addEventListener('click',e=>{const b=e.target.closest('[data-view-id]');if(!b)return;const r=records.find(x=>String(x.id)===b.dataset.viewId);if(r){fillRecord(r);showViewDetail(r)}});
 $('viewClose').onclick=()=>$('viewModal').classList.remove('open');
 $('viewModal').addEventListener('click',e=>{if(e.target===$('viewModal'))$('viewModal').classList.remove('open')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('viewModal').classList.remove('open')});
