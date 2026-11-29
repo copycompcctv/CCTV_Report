@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10265a">
+<title>Kalkulator Teknis · Copy Computer</title>
+<style>
+:root{--navy:#10265a;--blue:#1768e8;--cyan:#42d8f5;--line:#cfe0f8;--muted:#627797}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--navy);background:linear-gradient(135deg,#eaf4ff,#f8fbff 55%,#e4f1ff)}
+.wrap{width:min(960px,100%);margin:auto;padding:20px 16px 42px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{padding:9px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:#1456b5;text-decoration:none;font-weight:750}
+.brand{margin-left:auto;text-align:right}.brand b{display:block;color:#1262ce;font-size:14px}.brand small{color:#7185a5;font-size:9px;letter-spacing:.13em}
+.hero{padding:22px;border-radius:22px;background:linear-gradient(120deg,#06265f,#0759ad 65%,#0788c7);color:white;box-shadow:0 12px 28px #174d8b24}
+.eyebrow{font-size:9px;letter-spacing:.16em;font-weight:850;color:#7eeaff}
+.hero h1{margin:5px 0;font-size:clamp(24px,5vw,32px);letter-spacing:-.04em}.hero p{margin:0;color:#d2edff;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}
+.item{min-width:0;min-height:112px;display:grid;grid-template-columns:54px minmax(0,1fr) 18px;align-items:center;gap:13px;padding:15px;border:1px solid #c8ddf7;border-radius:18px;background:linear-gradient(145deg,#fff,#f2f8ff);box-shadow:0 7px 18px #174d8b12;color:var(--navy);text-decoration:none;transition:transform .16s,border-color .16s,box-shadow .16s}
+.item:hover{transform:translateY(-2px);border-color:#55b8f5;box-shadow:0 10px 24px #174d8b20}
+.icon{width:52px;height:52px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#e0f2ff,#d4f8ff);font-size:27px}
+.copy{display:grid;gap:4px}.copy strong{font-size:14px;line-height:1.25}.copy small{font-size:11px;color:#627797;line-height:1.4}
+.arrow{font-size:25px;color:#1688d8;text-align:right;font-weight:300}
+@media(max-width:600px){.grid{grid-template-columns:1fr;gap:9px}.item{min-height:86px;padding:11px}.wrap{padding-top:14px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+<a class="back" href="./index.html">← Menu Utama</a>
+<div class="brand"><b>COPY COMPUTER</b><small>TECH ZONE</small></div>
+</header>
+<section class="hero">
+<div class="eyebrow">TECHNICAL UTILITIES</div>
+<h1>Kalkulator Teknis</h1>
+<p>Pilih kalkulator yang ingin digunakan. Setiap kalkulator dibuka pada halaman kerja tersendiri.</p>
+</section>
+<nav class="grid" aria-label="Pilihan kalkulator">
+<a class="item" href="./ip-subnet-calculator.html"><span class="icon">🌐</span><span class="copy"><strong>Kalkulator IP &amp; Subnet</strong><small>Hitung network, broadcast, subnet mask, dan jumlah host.</small></span><span class="arrow">›</span></a>
+<a class="item" href="./hdd-cctv-calculator.html"><span class="icon">💾</span><span class="copy"><strong>Kalkulator HDD CCTV</strong><small>Estimasi kapasitas penyimpanan dan durasi rekaman.</small></span><span class="arrow">›</span></a>
+<a class="item" href="./bandwidth-calculator.html"><span class="icon">📶</span><span class="copy"><strong>Kalkulator Bandwidth</strong><small>Hitung kebutuhan bandwidth kamera dan total trafik.</small></span><span class="arrow">›</span></a>
+<a class="item" href="./poe-power-calculator.html"><span class="icon">⚡</span><span class="copy"><strong>Kalkulator PoE</strong><small>Perkirakan konsumsi daya kamera dan kebutuhan switch.</small></span><span class="arrow">›</span></a>
+</nav>
+</main>
+</body>
+</html>
