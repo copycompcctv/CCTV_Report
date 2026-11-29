@@ -936,7 +936,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const rupiah=n=>'Rp '+Math.round(Number(n)||0).toLocaleString('id-ID');
 const number=v=>Math.max(0,Number(String(v||'').replace(/[^0-9]/g,''))||0);
 const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function note(m,ok){$('status').textContent=m;$('status').style.background=ok?'#eaf7ef':'#eef5f8';$('status').style.color=ok?'#17623f':'#34546a'}
+function note(m,ok){const el=$('status');el.textContent=m;el.hidden=false;el.style.display='block';el.style.background=ok?'#eaf7ef':'#fff1f0';el.style.color=ok?'#17623f':'#a12622';}
 function lineText(it){if(it.kind==='text')return (it.text||'').trim();if(it.kind==='qty')return [it.label,it.qty].filter(Boolean).join(' : ');if(it.kind==='cable')return [it.label,it.expr||it.text,it.unit].filter(Boolean).join(' : ');if(it.kind==='structured'){let name=it.item==='Isi Sendiri'?(it.itemCustom||''):it.item;return [name,it.note].filter(Boolean).join(' : ')}return [it.label,it.text,it.note].filter(Boolean).join(' : ')}
 function reportLines(r){let out=[],other=[];(r.sections||[]).forEach(s=>{let job=String(s.job||s.title||'').trim();if(job==='Servis Lainnya'){if(String(s.jobCustom||'').trim())other.push(String(s.jobCustom).trim())}else if(job&&job!=='Rincian pekerjaan')out.push(job);(s.items||[]).forEach(it=>{let t=lineText(it);if(t)out.push(t)})});return {lines:out.filter(Boolean),other:other.join('; ')}}
 function serviceLines(j){let device=((j.jenis==='Lainnya'?(j.customType||'Lainnya'):j.jenis)||'Perangkat')+' '+(j.model||'');return ['Jasa servis — '+device.trim()]}
@@ -978,8 +978,8 @@ async function saveInvoice(){const btn=$('saveBtn');btn.disabled=true;btn.textCo
  await CCOfflineStore.enqueue({scope:'nota',table:'service_records',action:'upsert',recordId:inv.id,values:row,recordType:'invoice'});
  replaceInvoices([...invoices.filter(x=>String(x.id)!==String(inv.id)),inv]);await CCOfflineStore.putSnapshot('nota-invoices',invoices);
  currentId=inv.id;renderInvoices();
- if(navigator.onLine){const synced=await syncNotaQueue();note(synced?'Nota tersimpan dan tersinkron ke database online.':'Nota tersimpan lokal · sinkronisasi masih tertunda.',true)}
- else note('Nota tersimpan di perangkat · otomatis disinkronkan saat internet kembali.',true);
+ if(navigator.onLine){const syncResult=await syncNotaQueue();note(syncResult.synced?'Nota tersimpan dan sudah masuk database online.':'Nota tersimpan di HP, tetapi belum terkirim ke server: '+(syncResult.error||'sinkronisasi tertunda')+'. Riwayat perangkat lain belum diperbarui.',!!syncResult.synced)}
+ else note('Nota tersimpan di HP. Internet tidak tersedia; nota akan dikirim otomatis saat tersambung.',true);
  }catch(e){note('Tidak dapat menyimpan nota: '+e.message,false)}finally{btn.disabled=false;btn.textContent='Simpan Nota'}}
 function openInvoice(id,autoPrint){
  try{
@@ -1029,18 +1029,22 @@ function openInvoice(id,autoPrint){
 }
 function loadInvoice(id){let inv=invoices.find(x=>x.id===id);if(!inv)return;currentId=inv.id;$('invoiceNo').value=inv.invoiceNo;$('invoiceDate').value=inv.invoiceDate;$('customer').value=inv.customer;$('address').value=inv.address||'';$('phone').value=inv.phone||'';$('extra').value=inv.extra||'';$('paymentNote').value=inv.paymentNote||'';$('paymentType').value=inv.downPaymentType||'Uang muka';$('paymentMethod').value=inv.paymentNote==='Cash'?'Cash':(inv.paymentNote==='BRI - 5895 0101 9244 538 - MUHAMMAD YAZID'?'Transfer':(inv.paymentNote?'custom':''));$('paymentCustom').value=$('paymentMethod').value==='custom'?inv.paymentNote:'';$('paymentCustom').style.display=$('paymentMethod').value==='custom'?'block':'none';$('paymentNote').style.display=($('paymentMethod').value==='Cash'||$('paymentMethod').value==='Transfer')?'block':'none';$('downPayment').value=inv.downPayment||'';$('items').innerHTML='';(inv.items||[]).forEach(i=>{addItem(i.description);let el=$('items').lastElementChild;el.querySelector('.amount').value=i.amount!=null?i.amount:(Number(i.qty)||1)*(Number(i.price)||0)});$('invoiceMeta').textContent='Nomor '+inv.invoiceNo+' • '+inv.invoiceDate+' • '+(inv.sourceType||'');calc();window.scrollTo({top:0,behavior:'smooth'})}
 async function syncNotaQueue(){
- if(!navigator.onLine||!user)return;
- const ops=await CCOfflineStore.listOps('nota');
+ if(!navigator.onLine)return {synced:false,error:'perangkat sedang offline'};
+ if(!user)return {synced:false,error:'sesi login tidak aktif'};
+ const ops=await CCOfflineStore.listOps('nota');let lastError='';
  for(const op of ops){
   try{
    let result;
-   if(op.action==='upsert')result=await sb.from('service_records').upsert(op.values,{onConflict:'id'});
+   if(op.action==='upsert')result=await sb.from('service_records').upsert(op.values,{onConflict:'id'}).select('id').single();
    else if(op.action==='delete')result=await sb.from('service_records').delete().eq('id',op.recordId).eq('record_type',op.recordType||'invoice');
+   else throw new Error('Jenis antrean tidak dikenali: '+op.action);
    if(result&&result.error)throw result.error;
+   if(op.action==='upsert'&&(!result||!result.data||String(result.data.id)!==String(op.recordId)))throw new Error('Server tidak mengonfirmasi penyimpanan nota.');
    await CCOfflineStore.removeOp(op.opId);
-  }catch(e){console.warn('Antrean nota menunggu sinkronisasi:',e);break}
+  }catch(e){lastError=e&&e.message?e.message:String(e);console.error('Antrean nota gagal disinkronkan:',e);break}
  }
- return (await CCOfflineStore.listOps('nota')).length===0;
+ const remaining=await CCOfflineStore.listOps('nota');
+ return {synced:remaining.length===0,error:lastError|| (remaining.length?'masih ada antrean yang belum terkirim':'')};
 }
 async function loadData(){
  let {data:sessionData,error:se}=await sb.auth.getSession();if(se)throw se;user=sessionData.session?.user;
