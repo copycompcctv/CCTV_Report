@@ -424,6 +424,50 @@ body .status-info{grid-area:date!important;width:100%!important;margin:2px 0 0!i
 body .status-date-compact{display:block!important;width:100%!important;margin:0!important;padding:0!important;text-align:left!important;white-space:nowrap!important}
 @media(max-width:680px){body .status-brand{grid-template-columns:56px minmax(0,1fr)!important;grid-template-areas:"logo title" "logo date"!important;row-gap:2px!important}body .status-info{margin-top:2px!important}body .status-date-compact{font-size:10px!important;text-align:left!important}}
 </style>
+
+<style id="customer-status-brand-card-alignment-v1">
+/* Hanya header logo pada halaman cek servisan; selebar kartu pengecekan. */
+.status-brand{
+ display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;
+ grid-template-areas:"logo title" "logo info"!important;
+ align-items:center!important;column-gap:13px!important;row-gap:3px!important;
+ width:100%!important;box-sizing:border-box!important;
+ margin:0 auto 12px!important;padding:12px 16px!important;
+ border:1px solid rgba(132,210,255,.55)!important;border-radius:22px!important;
+ background:rgba(3,28,82,.84)!important;
+ box-shadow:0 12px 32px rgba(0,12,48,.28),inset 0 1px rgba(255,255,255,.08)!important;
+ backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+ text-align:left!important;
+}
+.status-logo{
+ grid-area:logo!important;justify-self:center!important;align-self:center!important;
+ width:76px!important;height:64px!important;margin:0!important;padding:5px!important;
+ display:grid!important;place-items:center!important;box-sizing:border-box!important;
+ border:1px solid rgba(75,211,255,.8)!important;border-radius:16px!important;
+ background:linear-gradient(145deg,rgba(12,91,180,.8),rgba(4,35,95,.92))!important;
+}
+.status-logo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+.status-brand-title{
+ grid-area:title!important;align-self:center!important;justify-self:stretch!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ min-width:0!important;text-align:left!important;gap:4px!important;
+}
+.status-brand-title strong{
+ display:block!important;margin:0!important;text-align:left!important;
+ font-size:clamp(19px,5vw,27px)!important;line-height:1.05!important;white-space:nowrap!important;
+}
+.status-brand-title span{
+ display:block!important;text-align:left!important;font-size:clamp(7px,1.9vw,9px)!important;
+ line-height:1.2!important;letter-spacing:.15em!important;white-space:nowrap!important;
+}
+.status-info{grid-area:info!important;grid-column:2!important;align-self:center!important;margin:0!important;text-align:left!important}
+.status-date-compact{text-align:left!important;white-space:nowrap!important}
+@media(max-width:600px){
+ .status-brand{grid-template-columns:58px minmax(0,1fr)!important;column-gap:11px!important;padding:11px 13px!important}
+ .status-logo{width:58px!important;height:58px!important}
+}
+</style>
+
 </head><body>
 <main class="status-main">
 <section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
