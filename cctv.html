@@ -1654,7 +1654,7 @@ function setView(v,keepScroll){
   document.querySelectorAll('.tab').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='isi')render();
   if(v==='riwayat')renderHistory();
-  if(v==='barang'){ $('nl').value='';$('jobTypeName').value='';renderCatalog();renderJobTypes();}
+  if(v==='barang'){itemOptionsOpen=false;jobTypesOpen=false;$('nl').value='';$('jobTypeName').value='';renderCatalog();renderJobTypes();}
   renderNote();
   if(!keepScroll)window.scrollTo(0,0);
 }
