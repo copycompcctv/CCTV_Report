@@ -1,6 +1,6 @@
 /* Service worker: membuat aplikasi bisa dibuka tanpa sinyal.
    Naikkan angka versi di bawah setiap kali index.html diubah, supaya HP mengambil versi baru. */
-var CACHE = 'laporan-cctv-v165';
+var CACHE = 'laporan-cctv-v166';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo-copy-computer.PNG', 'copycomputer-tech-bg.jpg', 'assets/backgrounds/app-background.webp', 'assets/backgrounds/app-background-mobile.png', 'cctv.html', 'servisan/index.html', 'servisan/app.html', 'servisan/manifest.webmanifest', 'nota.html', 'operasional.html', 'jadwal.html', 'absensi.html', 'cek-servisan.html'];
 
 self.addEventListener('install', function (e) {
@@ -26,42 +26,45 @@ self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  var ok = url.origin === self.location.origin || url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
-  if (!ok) return;
+  var sameOrigin = url.origin === self.location.origin;
+  var googleFont = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';
+  if (!sameOrigin && !googleFont) return;
+
+  var isNavigation = req.mode === 'navigate';
+  var isStaticAsset = ['style', 'script', 'image', 'font'].indexOf(req.destination) >= 0;
+  var useFastCache = isNavigation || isStaticAsset;
+
   e.respondWith(
     caches.open(CACHE).then(function (cache) {
-      var isLogo = /\/logo-copy-computer\.PNG$/i.test(url.pathname);
-      if (isLogo) {
-        return cache.match(req, { ignoreSearch: true }).then(function (hit) {
-          if (hit) return hit;
-          return fetch(req, { cache: 'no-store' }).then(function (res) {
-            if (res && res.ok) cache.put(req, res.clone());
-            return res;
-          });
+      function updateCache() {
+        return fetch(req, { cache: 'no-store' }).then(function (res) {
+          if (res && (res.ok || res.type === 'opaque')) {
+            return cache.put(req, res.clone()).then(function () { return res; });
+          }
+          return res;
         });
       }
-      var isWallpaper = /\/assets\/backgrounds\/app-background(?:-mobile)?\.(?:webp|png)$/.test(url.pathname);
-      if (isWallpaper) {
+
+      if (useFastCache) {
         return cache.match(req, { ignoreSearch: true }).then(function (hit) {
           if (hit) {
-            fetch(req, { cache: 'no-store' }).then(function (res) {
-              if (res && res.ok) cache.put(req, res.clone());
-            }).catch(function () {});
+            // Tampilkan salinan lokal seketika; perbarui cache diam-diam untuk pembukaan berikutnya.
+            var refresh = updateCache().catch(function () {});
+            e.waitUntil(refresh);
             return hit;
           }
-          return fetch(req, { cache: 'no-store' }).then(function (res) {
-            if (res && res.ok) cache.put(req, res.clone());
-            return res;
+          return updateCache().catch(function () {
+            return isNavigation
+              ? cache.match('./').then(function (rootHit) { return rootHit || cache.match('index.html'); })
+              : Promise.reject(new Error('Aset belum tersedia di cache dan jaringan tidak dapat dijangkau.'));
           });
         });
       }
-      // Other app files keep the existing network-first update behavior.
-      return fetch(req, { cache: 'no-store' }).then(function (res) {
-        if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
-        return res;
-      }).catch(function () {
+
+      // Permintaan data/non-aset tetap memakai jaringan terlebih dahulu.
+      return updateCache().catch(function () {
         return cache.match(req, { ignoreSearch: true }).then(function (hit) {
-          return hit || cache.match('index.html');
+          return hit || (isNavigation ? cache.match('index.html') : Promise.reject(new Error('Jaringan tidak tersedia.')));
         });
       });
     })
