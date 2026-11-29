@@ -3683,6 +3683,60 @@ body.app-menu-view .cc-tech-group .cc-tool-card.cc-tech-grid-card small{display:
 body.app-menu-view .cc-tech-group .cc-tool-card.cc-tech-grid-card>b{display:none!important}
 @media(max-width:680px){body.app-menu-view .cc-tech-group .cc-tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(104px,auto)!important;gap:9px!important}body.app-menu-view .cc-tech-group .cc-tool-card.cc-tech-grid-card{min-height:104px!important;padding:8px 4px!important;border-radius:15px!important;gap:4px!important}body.app-menu-view .cc-tech-group .cc-tool-card.cc-tech-grid-card strong{font-size:9px!important}body.app-menu-view .cc-tech-group .cc-tool-card.cc-tech-grid-card small{font-size:6.5px!important}}
 </style>
+
+<style id="copy-computer-tech-zone-menu-grid-v1">
+/* Tech Zone: keep its category/header separate, place its existing menu cards in a compact icon grid. */
+#techZone .tz-heading{position:relative!important;z-index:2!important;margin-bottom:16px!important}
+#techZone .tz-grid{
+ position:relative!important;z-index:1!important;
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-rows:minmax(145px,auto)!important;gap:10px!important;align-items:stretch!important;
+}
+#techZone .tz-grid>.tz-card{
+ box-sizing:border-box!important;min-width:0!important;width:100%!important;min-height:145px!important;
+ height:auto!important;margin:0!important;padding:10px 7px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-start!important;gap:4px!important;text-align:center!important;
+ border:1.5px solid rgba(35,174,255,.82)!important;border-radius:15px!important;
+ background:linear-gradient(145deg,rgba(5,62,143,.92),rgba(3,31,83,.96))!important;
+ box-shadow:0 6px 16px rgba(0,12,50,.24),inset 0 1px 0 rgba(158,221,255,.16)!important;
+}
+#techZone .tz-grid>.tz-card:before,#techZone .tz-grid>.tz-card:after{display:none!important}
+#techZone .tz-grid>.tz-card .tz-card-art{
+ box-sizing:border-box!important;display:grid!important;place-items:center!important;
+ width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+ margin:0 0 2px!important;padding:5px!important;border-radius:12px!important;
+ border:1px solid rgba(82,199,255,.34)!important;
+ background:linear-gradient(145deg,rgba(14,119,220,.38),rgba(3,35,94,.64))!important;
+ color:#dff8ff!important;font-size:30px!important;line-height:1!important;text-shadow:0 0 10px rgba(39,215,255,.3)!important;
+}
+#techZone .tz-grid>.tz-card h3{
+ display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:normal!important;overflow-wrap:anywhere!important;
+ width:100%!important;min-height:2.3em!important;max-height:2.3em!important;margin:0!important;
+ color:#f3faff!important;font-size:10px!important;font-weight:800!important;line-height:1.15!important;text-align:center!important;
+}
+#techZone .tz-grid>.tz-card>p{
+ display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;white-space:normal!important;overflow-wrap:anywhere!important;
+ width:100%!important;min-height:2.3em!important;max-height:2.3em!important;margin:0!important;
+ color:#9fdcff!important;font-size:7px!important;line-height:1.15!important;text-align:center!important;
+}
+#techZone .tz-grid>.tz-card>button,#techZone .tz-grid>.tz-card>.tz-action{
+ min-height:27px!important;height:27px!important;margin:3px 0 0!important;padding:5px 8px!important;
+ border-radius:8px!important;font:750 9px system-ui!important;line-height:1!important;
+}
+#techZone .tz-grid>.tz-card .tz-panel{width:100%!important;box-sizing:border-box!important;text-align:left!important}
+#techZone .tz-grid>.tz-card .tz-panel.is-open{display:block!important}
+#techZone .tz-achievement{position:relative!important;z-index:1!important;grid-column:auto!important}
+@media(max-width:680px){
+ #techZone .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(142px,auto)!important;gap:9px!important}
+ #techZone .tz-grid>.tz-card{min-height:142px!important;padding:9px 6px!important}
+ #techZone .tz-grid>.tz-card .tz-card-art{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}
+ #techZone .tz-grid>.tz-card h3{font-size:10px!important}
+ #techZone .tz-grid>.tz-card>p{font-size:7px!important}
+}
+</style>
 </body>
 </html>
 
