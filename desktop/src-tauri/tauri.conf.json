@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "identifier": "app.copycomputer.desktop",
   "build": {
-    "frontendDist": "../.."
+    "frontendDist": "../site"
   },
   "app": {
     "withGlobalTauri": true,
@@ -28,6 +28,7 @@
       "msi"
     ],
     "shortDescription": "Copy Computer Desktop",
-    "longDescription": "Aplikasi desktop Copy Computer untuk Windows 10 dan Windows 11."
+    "longDescription": "Aplikasi desktop Copy Computer untuk Windows 10 dan Windows 11.",
+    "icon": []
   }
 }
