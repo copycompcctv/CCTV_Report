@@ -695,6 +695,10 @@ async function restoreServiceSession(){
     $('appShell').style.display='block';
     render();renderOrders();renderStatusFilter();
     openRequestedSection();
+    const reconnectServisan=async()=>{if(!navigator.onLine)return;try{await loadServiceCloud(false);cloudReady=true;await syncServisanQueue()}catch(e){console.warn('Pemulihan koneksi Manajemen Servis tertunda:',e)}};
+    window.addEventListener('online',reconnectServisan);
+    window.addEventListener('focus',()=>{if(navigator.onLine)reconnectServisan()});
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)reconnectServisan()});
     loadServiceCloud(true).then(async()=>{
       cloudReady=true;
       await syncServisanQueue();
@@ -702,10 +706,6 @@ async function restoreServiceSession(){
       serviceChannel=sb.channel('service-records-live')
         .on('postgres_changes',{event:'*',schema:'public',table:'service_records'},()=>{if(cloudReady)loadServiceCloud(false).then(syncServisanQueue).catch(e=>console.error(e))})
         .subscribe();
-      const reconnectServisan=async()=>{if(!navigator.onLine)return;try{await loadServiceCloud(false);cloudReady=true;await syncServisanQueue()}catch(e){console.warn('Pemulihan koneksi Manajemen Servis tertunda:',e)}};
-      window.addEventListener('online',reconnectServisan);
-      window.addEventListener('focus',()=>{if(navigator.onLine)syncServisanQueue()});
-      document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)syncServisanQueue()});
     }).catch(e=>{
       console.error('Sinkronisasi Manajemen Servis:',e);
       const status=$('serviceSyncStatus');
