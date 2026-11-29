@@ -112,7 +112,8 @@ const APP_EMAIL='cctv@copycomputer.app';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 function escapeHtml(v){return String(v==null?'':v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
-let currentUserId=null;\nasync function checkAuth(){const {data:{session},error}=await db.auth.getSession();if(error||!session||String(session.user.email||'').toLowerCase()!==APP_EMAIL){location.replace('./index.html');return false}currentUserId=session.user.id;return true}
+let currentUserId=null;
+async function checkAuth(){const {data:{session},error}=await db.auth.getSession();if(error||!session||String(session.user.email||'').toLowerCase()!==APP_EMAIL){location.replace('./index.html');return false}currentUserId=session.user.id;return true}
 let lastTouch=Date.now();['pointerdown','keydown','touchstart','click','scroll'].forEach(ev=>document.addEventListener(ev,()=>{lastTouch=Date.now()},{passive:true}));
 setInterval(async()=>{if(Date.now()-lastTouch>5*60*1000){try{await db.auth.signOut({scope:'local'})}catch(e){}location.replace('./index.html')}},15000);
 const lists={
