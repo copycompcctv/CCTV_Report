@@ -83,6 +83,7 @@ create trigger reports_set_updated_at
 create table if not exists public.user_settings (
   user_id uuid primary key references public.profiles(id) on delete cascade,
   catalog jsonb not null default '[]'::jsonb,
+  job_types jsonb not null default '[]'::jsonb,
   kop jsonb not null default '{}'::jsonb,
   last_tech text not null default '',
   updated_at timestamptz not null default now()
