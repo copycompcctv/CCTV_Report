@@ -1,0 +1,62 @@
+name: Build Copy Computer Network Bridge
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "lan-scanner-companion.py"
+      - ".github/workflows/build-network-bridge.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pyinstaller
+      - name: Stage web app files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path staging/site | Out-Null
+          $extensions = @(".html", ".js", ".css", ".json", ".webmanifest", ".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".txt", ".woff", ".woff2")
+          Get-ChildItem -Path . -File -Recurse |
+            Where-Object {
+              $_.FullName -notmatch "[\\/]\.git[\\/]" -and
+              $_.FullName -notmatch "[\\/]\.github[\\/]" -and
+              $extensions -contains $_.Extension.ToLowerInvariant()
+            } |
+            ForEach-Object {
+              $relative = [System.IO.Path]::GetRelativePath((Get-Location).Path, $_.FullName)
+              $destination = Join-Path "staging/site" $relative
+              $parent = Split-Path $destination -Parent
+              New-Item -ItemType Directory -Force -Path $parent | Out-Null
+              Copy-Item $_.FullName $destination -Force
+            }
+      - name: Build portable EXE
+        run: pyinstaller --noconfirm --clean --onefile --console --name CopyComputerNetworkBridge --add-data "staging/site;site" lan-scanner-companion.py
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "network-bridge-v1"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag "dist/CopyComputerNetworkBridge.exe" --title "Copy Computer Network Bridge v1.0" --notes "Portable Windows companion for IP Camera Toolkit. No Python installation required. Allow Windows Firewall access on Private networks only."
+          } else {
+            gh release upload $tag "dist/CopyComputerNetworkBridge.exe" --clobber
+          }
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CopyComputerNetworkBridge-Windows
+          path: dist/CopyComputerNetworkBridge.exe
+          if-no-files-found: error
