@@ -1979,7 +1979,7 @@ function startRealtime(){
       db.jobTypes=mergeJobTypes(Array.isArray(change.new.job_types)?change.new.job_types:db.jobTypes);
       db.kop=normKop(change.new.kop);db.lastTech=str(change.new.last_tech);
       try{localStorage.setItem(KEY,JSON.stringify(savedSnapshot()))}catch(e){}
-      renderCatalog();if(view==='isi')render();
+      renderCatalog();renderJobTypes();if(view==='isi')render();
     })
     .subscribe(function(status){if(status==='SUBSCRIBED'&&currentProfile)$('status').textContent=(currentProfile.display_name||currentUser.email||'Pengguna')+' · '+(currentProfile.role==='admin'?'Admin':'Teknisi')+' · Realtime aktif'});
 }
