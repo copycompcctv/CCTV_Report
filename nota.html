@@ -1044,6 +1044,7 @@ async function syncNotaQueue(){
 async function loadData(){
  let {data:sessionData,error:se}=await sb.auth.getSession();if(se)throw se;user=sessionData.session?.user;
  if(!user){replaceInvoices([]);renderInvoices();note('Login diperlukan untuk memuat riwayat nota online.',false);$('sourceSelect').innerHTML='<option>Login diperlukan</option>';return}
+ if(navigator.onLine)await syncNotaQueue();
  try{
   const [rr,sr]=await Promise.all([sb.from('reports').select('id,payload,created_at'),sb.from('service_records').select('id,record_type,payload')]);
   if(rr.error)throw rr.error;if(sr.error)throw sr.error;
