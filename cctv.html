@@ -938,12 +938,13 @@ body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
       <section id="v-barang" hidden>
         <div class="stack">
           <div class="card stack">
-            <div class="catgrid">
-              <div><label class="lbl" for="nl">Nama Barang</label><input id="nl" autocomplete="off" placeholder="" value=""></div>
-              <div><label class="lbl" for="nt">Merk / Type</label><input id="nt" autocomplete="off" placeholder="" value=""></div>
-              <div><label class="lbl" for="nn">Keterangan</label><input id="nn" autocomplete="off" placeholder="" value=""></div>
-            </div>
+            <div><label class="lbl" for="nl">Nama Barang</label><input id="nl" autocomplete="off" placeholder="" value=""></div>
             <button type="button" class="btn" data-act="cat-add">Tambah Daftar</button>
+          </div>
+          <div class="card stack">
+            <div><label class="lbl" for="jobTypeName">Tambah Jenis Pekerjaan</label><input id="jobTypeName" autocomplete="off" placeholder="Masukkan jenis pekerjaan..."></div>
+            <button type="button" class="btn" data-act="job-type-add">Tambah Daftar</button>
+            <div id="jobTypes" class="stack item-options-list"></div>
           </div>
           <div id="cats" class="stack item-options-list"></div>
           <details class="card">
@@ -1320,8 +1321,10 @@ function loadDb(){
   var catalog=mergeCatalog(d&&Array.isArray(d.catalog)?d.catalog:[]);
   if(!reports.length) reports=[blankReport()];
   var cid=d&&reports.some(function(r){return r.id===d.currentId})?d.currentId:reports[0].id;
-  return {reports:reports,catalog:catalog,currentId:cid,kop:normKop(d&&d.kop),lastTech:str(d&&d.lastTech)};
+  return {reports:reports,catalog:catalog,jobTypes:mergeJobTypes(d&&d.jobTypes),currentId:cid,kop:normKop(d&&d.kop),lastTech:str(d&&d.lastTech)};
 }
+var DEFAULT_JOB_TYPES=['Instalasi Listrik','Krimping Ulang','Pasang Kamera Baru','Pasang Ulang Kamera','Reset DVR','Servis DVR/NVR','Servis Kamera','Servis Lainnya','Setting Online ke HP'];
+function mergeJobTypes(items){var hidden=(Array.isArray(items)?items:[]).filter(function(x){return x&&x.hidden}).map(function(x){return String(x.label||'').trim().toLowerCase()});var all=DEFAULT_JOB_TYPES.filter(function(x){return hidden.indexOf(x.toLowerCase())<0}).map(function(label){return {label:label,builtin:true}});(Array.isArray(items)?items:[]).forEach(function(x){if(x&&typeof x==='object'&&!x.hidden&&String(x.label||'').trim())all.push({label:String(x.label).trim(),builtin:!!x.builtin})});var seen={};return all.filter(function(x){var k=x.label.toLowerCase();if(seen[k])return false;seen[k]=true;return true}).sort(function(a,b){return a.label.localeCompare(b.label,'id')})}
 var db=loadDb();
 var view='isi',armed=null,st=null,tt=null,deferred=null,pendingFiles={};
 var VIEW_KEY='cc_cctv_active_view_v1';
@@ -1367,7 +1370,7 @@ async function saveCloudNow(forceId){
     var id=ids[i],report=db.reports.filter(function(x){return x.id===id})[0];
     if(report){await saveOneCloudReport(report);delete cloudPending[id]}
   }
-  var settings=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});
+  var settings=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,job_types:db.jobTypes,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});
   if(settings.error)throw settings.error;
 }
 function queueCloudSave(){
@@ -1376,7 +1379,7 @@ function queueCloudSave(){
   clearTimeout(cloudTimer);
   cloudTimer=setTimeout(function(){saveCloudNow().catch(async function(e){console.error('Supabase sync:',e);toast('Sinkronisasi gagal: '+(e.message||'periksa koneksi'));if(String(e.message||'').indexOf('KONFLIK_DATA')>=0){Object.keys(cloudPending).forEach(function(id){delete cloudPending[id]});await refreshCloudHistory()}})},650);
 }
-function savedSnapshot(){return {reports:db.reports.filter(function(r){return r.saved!==false}),catalog:db.catalog,currentId:db.currentId,kop:db.kop,lastTech:db.lastTech}}
+function savedSnapshot(){return {reports:db.reports.filter(function(r){return r.saved!==false}),catalog:db.catalog,jobTypes:db.jobTypes,currentId:db.currentId,kop:db.kop,lastTech:db.lastTech}}
 function saveNow(){
   clearTimeout(st);
   try{localStorage.setItem(KEY,JSON.stringify(savedSnapshot()));storageOk=true;setStatus();queueCloudSave();return true}
@@ -1386,7 +1389,7 @@ function save(){clearTimeout(st);st=setTimeout(function(){try{localStorage.setIt
 async function persistCatalogSettings(){
   try{localStorage.setItem(KEY,JSON.stringify(savedSnapshot()));storageOk=true;setStatus()}catch(e){storageOk=false;setStatus();throw new Error('Gagal menyimpan di perangkat ini')}
   if(cloudReady&&currentUser){
-    var result=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});
+    var result=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,job_types:db.jobTypes,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});
     if(result.error)throw result.error;
   }
 }
@@ -1497,7 +1500,7 @@ function itemHTML(it,idx){
    +'</div>';
 }
 function sectionHTML(s,index){
-  var id=esc(s.id),jobs=['Instalasi Listrik','Krimping Ulang','Pasang Kamera Baru','Pasang Ulang Kamera','Reset DVR','Servis DVR/NVR','Servis Kamera','Servis Lainnya','Setting Online ke HP'],selectedJob=(s.job||s.title||'');if(selectedJob==='Pasang Baru')selectedJob='Pasang Kamera Baru';
+  var id=esc(s.id),jobs=db.jobTypes.map(function(x){return x.label}),selectedJob=(s.job||s.title||'');if(selectedJob==='Pasang Baru')selectedJob='Pasang Kamera Baru';
   return '<section class="job-section" data-sec="'+id+'">'
    +'<div class="sec-head"><label class="lbl job-label" for="jobsec-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 6.3a6 6 0 0 1-7.9 7.9L7 21a2.1 2.1 0 0 1-3-3l6.8-6.8a6 6 0 0 1 7.9-7.9l-3.5 3.5 3.1 3.1 3.4-3.6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m5.1 18.9 2 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Jenis Pekerjaan <em>*</em></label>'+(index>0?'<button type="button" class="mini danger del-job-btn" data-act="del-sec" aria-label="Hapus pekerjaan">Hapus pekerjaan</button>':'')+'<select id="jobsec-'+id+'" data-f="job"><option value=""'+(!selectedJob?' selected':'')+'>Pilih jenis pekerjaan...</option>'+jobs.map(function(v){return '<option value="'+esc(v)+'"'+(selectedJob===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></div>'
    +(selectedJob==='Servis Lainnya'?'<div class="job-custom-wrap"><label class="lbl" for="jobcustom-'+id+'">Nama pekerjaan</label><input id="jobcustom-'+id+'" data-f="jobCustom" value="'+esc(s.jobCustom||'')+'" placeholder="Tulis jenis pekerjaan lainnya..." autocomplete="off"></div>':'')
@@ -1592,6 +1595,7 @@ function catRowHTML(c){
    +'<div class="catfoot">'+(c.kind==='qty'?'<label class="check"><input type="checkbox" id="cc-'+id+'" data-f="ccolon"'+(c.colon?' checked':'')+'><span>Titik dua</span></label>':'<span></span>')
    +'<button type="button" class="mini danger" data-act="cat-del">Hapus</button></div></div>';
 }
+function renderJobTypes(){var list=db.jobTypes||[];$('jobTypes').innerHTML='<div class="item-option-head"><strong>Daftar Jenis Pekerjaan</strong><span>'+list.length+' jenis</span></div><div class="item-option-search"><span class="item-option-search-icon" aria-hidden="true">⌕</span><input id="jobTypeSearch" type="search" placeholder="Cari jenis pekerjaan..." aria-label="Cari jenis pekerjaan"></div>'+list.map(function(x){return '<div class="item-option-row" data-search="'+esc(x.label.toLowerCase())+'"><div class="item-option-info"><strong>'+esc(x.label)+'</strong></div><button type="button" class="item-option-delete" data-act="job-type-del" data-option="'+esc(x.label)+'" aria-label="Hapus '+esc(x.label)+'" title="Hapus jenis pekerjaan">×</button></div>'}).join('');}
 function renderCatalog(){
   var options=getStructuredItemOptions(),hidden=(db.catalog||[]).filter(function(c){return c.hiddenItemOption}).length;
   $('cats').hidden=false;
@@ -1644,7 +1648,7 @@ function setView(v,keepScroll){
   document.querySelectorAll('.tab').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='isi')render();
   if(v==='riwayat')renderHistory();
-  if(v==='barang'){ $('nl').value='';$('nt').value='';$('nn').value='';renderCatalog();}
+  if(v==='barang'){ $('nl').value='';$('jobTypeName').value='';renderCatalog();renderJobTypes();}
   renderNote();
   if(!keepScroll)window.scrollTo(0,0);
 }
@@ -1656,6 +1660,7 @@ document.addEventListener('change',function(e){var t=e.target,f=t.dataset&&t.dat
 document.addEventListener('input',function(e){
   var t=e.target,f=t.dataset&&t.dataset.f;
   if(t.id==='itemOptionSearch'){var q=t.value.toLowerCase().trim();document.querySelectorAll('#cats .item-option-row').forEach(function(row){row.hidden=!!q&&row.dataset.search.indexOf(q)<0});return}
+  if(t.id==='jobTypeSearch'){var jq=t.value.toLowerCase().trim();document.querySelectorAll('#jobTypes .item-option-row').forEach(function(row){row.hidden=!!jq&&row.dataset.search.indexOf(jq)<0});return}
   if(!f) return;
   var v=t.type==='checkbox'?t.checked:t.value;
   if(f.indexOf('kop')===0){db.kop[f.slice(3)]=v;setStatus();save();return}
@@ -1761,7 +1766,7 @@ document.addEventListener('click',function(e){
             toast('Menyimpan laporan ke database online...');
             clearTimeout(cloudTimer);delete cloudPending[report.id];
             await saveOneCloudReport(report);
-            var settingsResult=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});
+            var settingsResult=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,job_types:db.jobTypes,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});
             if(settingsResult.error)throw settingsResult.error;
             toast('Laporan berhasil disimpan dan disinkronkan.');
           }else toast('Laporan tersimpan di perangkat ini saja. Login online diperlukan untuk sinkronisasi.');
@@ -1788,9 +1793,23 @@ document.addEventListener('click',function(e){
     case 'cat-add':{
       var lab=$('nl').value.trim();if(!lab){toast('Isi nama barang dulu');focusEl('nl');break}
       if(getStructuredItemOptions().some(function(x){return x.toLowerCase()===lab.toLowerCase()})){toast('Nama item sudah ada di daftar');break}
-      db.catalog.push({id:uid(),label:lab,type:$('nt').value.trim(),note:$('nn').value.trim(),kind:'qty',colon:true});
-      $('nl').value='';$('nt').value='';$('nn').value='';
+      db.catalog.push({id:uid(),label:lab,type:'',note:'',kind:'qty',colon:true});
+      $('nl').value='';
       (async function(){try{await persistCatalogSettings();renderCatalog();toast('Item ditambahkan dan disinkronkan')}catch(err){toast('Item tersimpan lokal, sinkronisasi gagal: '+err.message);renderCatalog()}})();break;
+    }
+    case 'job-type-add':{
+      var jobName=$('jobTypeName').value.trim();if(!jobName){toast('Isi nama jenis pekerjaan dulu');focusEl('jobTypeName');break}
+      if(db.jobTypes.some(function(x){return x.label.toLowerCase()===jobName.toLowerCase()})){toast('Jenis pekerjaan sudah ada di daftar');break}
+      db.jobTypes=mergeJobTypes(db.jobTypes.concat([{label:jobName,builtin:false}]));$('jobTypeName').value='';
+      (async function(){try{await persistCatalogSettings();renderJobTypes();if(view==='isi')render();toast('Jenis pekerjaan ditambahkan dan disinkronkan')}catch(err){toast('Tersimpan lokal, sinkronisasi gagal: '+err.message);renderJobTypes()}})();break;
+    }
+    case 'job-type-del':{
+      var jobLabel=b.dataset.option||'';if(!jobLabel)break;
+      if(!confirm('Hapus jenis pekerjaan \"'+jobLabel+'\" dari daftar pilihan? Laporan yang sudah tersimpan tidak berubah.'))break;
+      var builtin=DEFAULT_JOB_TYPES.some(function(x){return x.toLowerCase()===jobLabel.toLowerCase()});
+      db.jobTypes=db.jobTypes.filter(function(x){return x.label.toLowerCase()!==jobLabel.toLowerCase()});
+      if(builtin)db.jobTypes.push({label:jobLabel,builtin:true,hidden:true});
+      (async function(){try{await persistCatalogSettings();renderJobTypes();if(view==='isi')render();toast('Jenis pekerjaan dihapus dari daftar pilihan')}catch(err){toast('Gagal sinkronisasi: '+err.message)}})();break;
     }
     case 'item-option-del':{
       var optionLabel=b.dataset.option||'';if(!optionLabel)break;
@@ -1893,7 +1912,7 @@ async function loadCloud(){
   var results=await Promise.all([
     sb.from('profiles').select('id,display_name,role').eq('id',currentUser.id).single(),
     sb.from('reports').select('id,owner_id,payload,created_at,updated_at').order('created_at',{ascending:false}),
-    sb.from('user_settings').select('catalog,kop,last_tech').eq('user_id',currentUser.id).maybeSingle()
+    sb.from('user_settings').select('catalog,job_types,kop,last_tech').eq('user_id',currentUser.id).maybeSingle()
   ]);
   var p=results[0],rr=results[1],ss=results[2];
   if(p.error)throw p.error;currentProfile=p.data;
@@ -1933,8 +1952,8 @@ async function loadCloud(){
       if(!db.reports.length)db.reports=[blankReport()];
     }
   }
-  if(ss.data){db.catalog=mergeCatalog(Array.isArray(ss.data.catalog)?ss.data.catalog:db.catalog);db.kop=normKop(ss.data.kop);db.lastTech=str(ss.data.last_tech)}
-  else{var initSettings=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});if(initSettings.error)throw initSettings.error}
+  if(ss.data){db.catalog=mergeCatalog(Array.isArray(ss.data.catalog)?ss.data.catalog:db.catalog);db.jobTypes=mergeJobTypes(Array.isArray(ss.data.job_types)?ss.data.job_types:db.jobTypes);db.kop=normKop(ss.data.kop);db.lastTech=str(ss.data.last_tech)}
+  else{var initSettings=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,job_types:db.jobTypes,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});if(initSettings.error)throw initSettings.error}
   cloudReady=true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
 }
 async function refreshCloudHistory(){
@@ -1957,6 +1976,7 @@ function startRealtime(){
     .on('postgres_changes',{event:'*',schema:'public',table:'user_settings',filter:'user_id=eq.'+currentUser.id},function(change){
       if(!change.new)return;
       db.catalog=mergeCatalog(Array.isArray(change.new.catalog)?change.new.catalog:db.catalog);
+      db.jobTypes=mergeJobTypes(Array.isArray(change.new.job_types)?change.new.job_types:db.jobTypes);
       db.kop=normKop(change.new.kop);db.lastTech=str(change.new.last_tech);
       try{localStorage.setItem(KEY,JSON.stringify(savedSnapshot()))}catch(e){}
       renderCatalog();if(view==='isi')render();
