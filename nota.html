@@ -1071,9 +1071,11 @@ $('sourceSelect').onchange=populate;$('addItem').onclick=()=>addItem('');$('down
 loadData().catch(e=>note('Gagal memuat data online: '+e.message,false));
  let notaRealtime=null;
  sb.auth.getSession().then(({data})=>{if(!data.session)return;notaRealtime=sb.channel('nota-live-'+data.session.user.id).on('postgres_changes',{event:'*',schema:'public',table:'service_records'},()=>loadData().catch(e=>note('Sinkronisasi riwayat gagal: '+e.message,false))).on('postgres_changes',{event:'*',schema:'public',table:'reports'},()=>loadData().catch(e=>note('Sinkronisasi sumber laporan gagal: '+e.message,false))).subscribe()});
-  const refreshNota=()=>{if(navigator.onLine)loadData().catch(e=>note('Penyegaran data gagal: '+e.message,false))};
+  const refreshNota=()=>{if(navigator.onLine&&!document.hidden)loadData().catch(e=>note('Penyegaran data gagal: '+e.message,false))};
   window.addEventListener('online',async()=>{try{await syncNotaQueue();await refreshNota()}catch(e){note('Sinkronisasi nota tertunda: '+e.message,false)}});window.addEventListener('focus',refreshNota);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshNota()});
+  // Fallback jika event Realtime DELETE terlewat oleh tab/perangkat yang sedang terbuka.
+  setInterval(refreshNota,15000);
 })();
 </script>
 <style id="nota-tabs-width-nudge">
