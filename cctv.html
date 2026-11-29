@@ -1379,15 +1379,22 @@ async function syncCctvQueue(){
      if(!report.attachments.some(function(a){return a.path===path}))report.attachments.push({path:path,name:file.name||safe,type:file.type||'',size:file.size||0});
      op.values={report:report,files:files.slice(j+1),nextFileIndex:fileOffset+j+1};await CCOfflineStore.updateOp(op);
     }
-    var saved=await saveOneCloudReport(report);
+    var already=await sb.from('reports').select('id,updated_at,payload').eq('id',report.id).eq('owner_id',currentUser.id).maybeSingle();
+    if(already.error)throw already.error;
+    var saved;
+    if(already.data&&already.data.payload&&already.data.payload.clientMutationId===report.clientMutationId)saved=already.data;
+    else saved=await saveOneCloudReport(report);
     var local=db.reports.find(function(x){return String(x.id)===String(report.id)});
     if(local){local.attachments=report.attachments||[];local._cloudUpdatedAt=saved.updated_at;local.ownerId=currentUser.id}
    }else if(op.action==='delete'){
-    var result=await sb.rpc('delete_report_if_version',{p_id:op.recordId,p_owner_id:op.ownerId||currentUser.id,p_expected_updated_at:op.expectedUpdatedAt||null});
-    if(result.error)throw result.error;
+    var existing=await sb.from('reports').select('id').eq('id',op.recordId).eq('owner_id',op.ownerId||currentUser.id).maybeSingle();
+    if(existing.error)throw existing.error;
+    if(existing.data){var result=await sb.rpc('delete_report_if_version',{p_id:op.recordId,p_owner_id:op.ownerId||currentUser.id,p_expected_updated_at:op.expectedUpdatedAt||null});if(result.error)throw result.error}
    }else if(op.action==='remove_attachment'){
     var removed=await sb.storage.from('report-attachments').remove([op.path]);if(removed.error)throw removed.error;
-    var updated=await saveOneCloudReport(op.report);
+    var attExisting=await sb.from('reports').select('id,updated_at,payload').eq('id',op.report.id).eq('owner_id',currentUser.id).maybeSingle();
+    if(attExisting.error)throw attExisting.error;
+    var updated=attExisting.data&&attExisting.data.payload&&attExisting.data.payload.clientMutationId===op.report.clientMutationId?attExisting.data:await saveOneCloudReport(op.report);
     var localReport=db.reports.find(function(x){return String(x.id)===String(op.report.id)});
     if(localReport)localReport._cloudUpdatedAt=updated.updated_at;
    }
@@ -1804,6 +1811,7 @@ document.addEventListener('click',function(e){
           var files=(pendingFiles[report.id]||[]).slice();
           if(!saveNow())throw new Error('Penyimpanan perangkat penuh atau diblokir');
           clearTimeout(cloudTimer);delete cloudPending[report.id];
+          report.clientMutationId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('cctv-'+Date.now()+'-'+Math.random().toString(36).slice(2));
           await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'upsert',recordId:report.id,values:{report:JSON.parse(JSON.stringify(report)),files:files}});
           delete pendingFiles[report.id];
           renderHistory();
@@ -1825,6 +1833,7 @@ document.addEventListener('click',function(e){
       var ai=+b.dataset.index,att=(r.attachments||[])[ai];if(!att)break;
       (async function(){try{
         r.attachments.splice(ai,1);saveNow();clearTimeout(cloudTimer);delete cloudPending[r.id];
+        r.clientMutationId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('cctv-'+Date.now()+'-'+Math.random().toString(36).slice(2));
         await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'remove_attachment',recordId:r.id,path:att.path,report:JSON.parse(JSON.stringify(r))});
         var synced=false;if(navigator.onLine&&cloudReady){synced=await syncCctvQueue();await refreshCloudHistory()}
         renderAttachments();toast(synced?'Lampiran dihapus dan disinkronkan':'Lampiran dihapus lokal · menunggu sinkronisasi');
