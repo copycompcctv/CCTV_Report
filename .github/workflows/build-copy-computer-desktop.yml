@@ -34,7 +34,7 @@ jobs:
           npm install --prefix desktop
 
       - name: Build installers
-        run: npm run tauri --prefix desktop -- build --target x86_64-pc-windows-msvc
+        run: npm run build --prefix desktop -- --target x86_64-pc-windows-msvc
 
       - name: Upload Windows installers
         uses: actions/upload-artifact@v4
