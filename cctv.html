@@ -991,6 +991,7 @@ body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<script src="./offline-sync.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -1359,6 +1360,38 @@ async function saveOneCloudReport(report){
   if(result.error){if(result.error.code==='PGRST202'||result.error.code==='42883')throw new Error('Database belum diperbarui. Jalankan supabase/servisan_concurrency.sql satu kali di Supabase SQL Editor.');throw result.error}
   report.ownerId=owner;report._cloudUpdatedAt=result.data.updated_at;
   return result.data;
+}
+async function syncCctvQueue(){
+ if(!navigator.onLine||!cloudReady||!currentUser)return;
+ var ops=await CCOfflineStore.listOps('cctv');
+ for(var i=0;i<ops.length;i++){
+  var op=ops[i];
+  try{
+   if(op.action==='upsert'){
+    var report=JSON.parse(JSON.stringify(op.values.report));
+    var files=op.values.files||[];
+    for(var j=0;j<files.length;j++){
+     var file=files[j];var safe=String(file.name||'lampiran').replace(/[^a-zA-Z0-9._-]+/g,'_').slice(-90);
+     var path=currentUser.id+'/'+report.id+'/'+uid()+'-'+safe;
+     var up=await sb.storage.from('report-attachments').upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
+     if(up.error)throw up.error;
+     report.attachments=report.attachments||[];report.attachments.push({path:path,name:file.name||safe,type:file.type||'',size:file.size||0});
+    }
+    var saved=await saveOneCloudReport(report);
+    var local=db.reports.find(function(x){return String(x.id)===String(report.id)});
+    if(local){local.attachments=report.attachments||[];local._cloudUpdatedAt=saved.updated_at;local.ownerId=currentUser.id}
+   }else if(op.action==='delete'){
+    var result=await sb.rpc('delete_report_if_version',{p_id:op.recordId,p_owner_id:op.ownerId||currentUser.id,p_expected_updated_at:op.expectedUpdatedAt||null});
+    if(result.error)throw result.error;
+   }else if(op.action==='remove_attachment'){
+    var removed=await sb.storage.from('report-attachments').remove([op.path]);if(removed.error)throw removed.error;
+    var updated=await saveOneCloudReport(op.report);
+    var localReport=db.reports.find(function(x){return String(x.id)===String(op.report.id)});
+    if(localReport)localReport._cloudUpdatedAt=updated.updated_at;
+   }
+   await CCOfflineStore.removeOp(op.opId);
+  }catch(e){console.warn('Antrean CCTV menunggu sinkronisasi:',e);toast('Sinkronisasi tertunda: '+(e.message||'periksa koneksi'));break}
+ }
 }
 async function saveCloudNow(forceId){
   if(!cloudReady||!currentUser)throw new Error('Belum login ke database online');
@@ -1765,17 +1798,14 @@ document.addEventListener('click',function(e){
       (async function(){
         var report=cur();report.saved=true;report.updatedAt=Date.now();
         try{
-          await uploadPendingAttachments(report);
+          var files=(pendingFiles[report.id]||[]).slice();
           if(!saveNow())throw new Error('Penyimpanan perangkat penuh atau diblokir');
+          clearTimeout(cloudTimer);delete cloudPending[report.id];
+          await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'upsert',recordId:report.id,values:{report:JSON.parse(JSON.stringify(report)),files:files}});
+          delete pendingFiles[report.id];
           renderHistory();
-          if(cloudReady){
-            toast('Menyimpan laporan ke database online...');
-            clearTimeout(cloudTimer);delete cloudPending[report.id];
-            await saveOneCloudReport(report);
-            var settingsResult=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,job_types:db.jobTypes,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});
-            if(settingsResult.error)throw settingsResult.error;
-            toast('Laporan berhasil disimpan dan disinkronkan.');
-          }else toast('Laporan tersimpan di perangkat ini saja. Login online diperlukan untuk sinkronisasi.');
+          if(navigator.onLine&&cloudReady){await syncCctvQueue();await refreshCloudHistory();toast('Laporan berhasil disimpan dan disinkronkan.')}
+          else toast('Laporan tersimpan di perangkat · otomatis disinkronkan saat internet kembali.');
           renderHistory();renderAttachments();
         }catch(err){
           toast('Gagal sinkronisasi: '+(err.message||'periksa koneksi/login'));
@@ -1791,9 +1821,11 @@ document.addEventListener('click',function(e){
     case 'remove-attachment':{
       var ai=+b.dataset.index,att=(r.attachments||[])[ai];if(!att)break;
       (async function(){try{
-        var del=await sb.storage.from('report-attachments').remove([att.path]);if(del.error)throw del.error;
-        r.attachments.splice(ai,1);saveNow();if(cloudReady)await saveCloudNow(r.id);renderAttachments();toast('Lampiran dihapus');
-      }catch(err){toast('Gagal menghapus lampiran: '+err.message)}})();break;
+        r.attachments.splice(ai,1);saveNow();
+        await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'remove_attachment',recordId:r.id,path:att.path,report:JSON.parse(JSON.stringify(r))});
+        if(navigator.onLine&&cloudReady){await syncCctvQueue();await refreshCloudHistory()}
+        renderAttachments();toast(navigator.onLine?'Lampiran dihapus dan disinkronkan':'Lampiran dihapus lokal · menunggu internet');
+      }catch(err){toast('Gagal mengantre penghapusan lampiran: '+err.message)}})();break;
     }
     case 'pdf':sharePdf(b);break;
     case 'toggle-item-options':{itemOptionsOpen=!itemOptionsOpen;renderCatalog();break;}
@@ -1858,18 +1890,16 @@ document.addEventListener('click',function(e){
       if(!arm(b,'r:'+id,'Yakin hapus?'))break;
       (async function(){
         var target=db.reports.filter(function(x){return x.id===id})[0];
-        cloudDeleted[id]=true;
         try{
-          if(cloudReady){
-            var result=await sb.rpc('delete_report_if_version',{p_id:id,p_owner_id:target.ownerId||currentUser.id,p_expected_updated_at:target._cloudUpdatedAt});
-            if(result.error)throw result.error;
-          }
-          delete cloudPending[id];
+          await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'delete',recordId:id,ownerId:target&&target.ownerId||currentUser.id,expectedUpdatedAt:target&&target._cloudUpdatedAt||null});
+          cloudDeleted[id]=true;delete cloudPending[id];clearTimeout(cloudTimer);
           db.reports=db.reports.filter(function(x){return x.id!==id});
           if(!db.reports.length){db.reports.push(blankReport())}
           if(db.currentId===id)db.currentId=db.reports[0].id;
           save();renderHistory();
-        }catch(err){delete cloudDeleted[id];toast('Laporan tidak dihapus: '+(err.message||'periksa koneksi'));if(cloudReady)await refreshCloudHistory()}
+          if(navigator.onLine&&cloudReady){await syncCctvQueue();await refreshCloudHistory();toast('Laporan dihapus dan sinkron ke perangkat lain.')}
+          else toast('Laporan dihapus di perangkat ini · penghapusan menunggu internet.');
+        }catch(err){toast('Penghapusan belum tersimpan: '+(err.message||'periksa penyimpanan'));await refreshCloudHistory()}
       })();break;
     }
     case 'bk-copy':{
@@ -1950,6 +1980,12 @@ async function refreshCloudHistory(){
     var remote=normReport(row.payload)||blankReport();remote.id=row.id;remote.ownerId=row.owner_id;remote.createdAt=+remote.createdAt||Date.parse(row.created_at)||(remote.date?new Date(remote.date+'T00:00:00').getTime():0)||Date.now();remote.updatedAt=+remote.updatedAt||Date.parse(row.updated_at)||Date.now();remote._cloudUpdatedAt=row.updated_at;
     return cloudPending[remote.id]?(db.reports.find(function(x){return x.id===remote.id})||remote):remote;
   });
+  var pendingOps=await CCOfflineStore.listOps('cctv');
+  pendingOps.forEach(function(op){
+    if(op.action==='delete'){merged=merged.filter(function(x){return String(x.id)!==String(op.recordId)})}
+    else if(op.action==='upsert'){var local=op.values.report;merged=merged.filter(function(x){return String(x.id)!==String(local.id)});merged.push(local)}
+    else if(op.action==='remove_attachment'){merged=merged.map(function(x){if(String(x.id)!==String(op.report.id))return x;return op.report})}
+  });
   db.reports=merged;
   if(!db.reports.some(function(x){return x.id===db.currentId}))db.currentId=db.reports[0]?db.reports[0].id:null;
   try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
@@ -1970,13 +2006,13 @@ function startRealtime(){
     .subscribe(function(status){if(status==='SUBSCRIBED'&&currentProfile)$('status').textContent=(currentProfile.display_name||currentUser.email||'Pengguna')+' · '+(currentProfile.role==='admin'?'Admin':'Teknisi')+' · Realtime aktif'});
 }
 var cloudRefreshTimer=null;
-function scheduleCloudRefresh(){if(!cloudReady||!currentUser||!navigator.onLine)return;clearTimeout(cloudRefreshTimer);cloudRefreshTimer=setTimeout(function(){refreshCloudHistory()},250)}
+function scheduleCloudRefresh(){if(!cloudReady||!currentUser||!navigator.onLine)return;clearTimeout(cloudRefreshTimer);cloudRefreshTimer=setTimeout(async function(){await syncCctvQueue();await refreshCloudHistory()},250)}
 window.addEventListener('online',scheduleCloudRefresh);
 window.addEventListener('focus',scheduleCloudRefresh);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)scheduleCloudRefresh()});
 async function enterApp(user){
   currentUser=user;
-  try{await loadCloud();var firstDraft=blankReport();firstDraft.ownerId=currentUser.id;db.reports.push(firstDraft);db.currentId=firstDraft.id;$('appRoot').hidden=false;setStatus();render();renderCatalog();renderHistory();setView(getSavedView(),true);startRealtime()}
+  try{await loadCloud();await syncCctvQueue();var firstDraft=blankReport();firstDraft.ownerId=currentUser.id;db.reports.push(firstDraft);db.currentId=firstDraft.id;$('appRoot').hidden=false;setStatus();render();renderCatalog();renderHistory();setView(getSavedView(),true);startRealtime()}
   catch(e){cloudReady=false;currentUser=null;currentProfile=null;console.error('Supabase bootstrap:',e);alert('Gagal memuat database: '+(e.message||'periksa SQL, izin Data API, dan koneksi'))}
 }
 $('backBtn').addEventListener('click',function(){if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)history.back();else location.href='./'});
