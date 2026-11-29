@@ -434,6 +434,7 @@ header .nav-icon:active{background:#1768e8!important;border-color:#1768e8!import
 </section>
 </main>
 <div class="schedule-modal" id="scheduleModal" role="dialog" aria-modal="true" aria-labelledby="scheduleModalTitle" onclick="if(event.target===this)closeScheduleView()"><div class="schedule-modal-box"><h2 id="scheduleModalTitle">Detail Jadwal</h2><div id="scheduleModalContent"></div><div class="schedule-modal-actions"><button class="btn light" type="button" onclick="closeScheduleView()">Tutup</button></div></div></div>
+<script src="./offline-sync.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -441,6 +442,9 @@ header .nav-icon:active{background:#1768e8!important;border-color:#1768e8!import
 const URL='https://ogolkyowgvypstjmxxde.supabase.co',KEY='sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn',EMAIL='cctv@copycomputer.app';
 const sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const TECHS=['Huda','Arif','Hermanto','Yazid'];
+ let currentUserId=null;
+ async function syncWorkOps(){if(!navigator.onLine||!currentUserId)return;const ops=await CCOfflineStore.listOps();for(const op of ops){if(!['schedule','attendance'].includes(op.scope))continue;try{let result;if(op.action==='upsert')result=await sb.from(op.table).upsert(op.values,{onConflict:op.conflict||'id'});else if(op.action==='delete')result=await sb.from(op.table).delete().eq('id',op.recordId);if(result&&result.error)throw result.error;await CCOfflineStore.removeOp(op.opId)}catch(e){console.warn('Sinkronisasi tertunda:',e);break}}}
+ async function queueWork(scope,table,action,recordId,values,conflict){return CCOfflineStore.enqueue({scope,table,action,recordId,values,conflict})}
 const $=id=>document.getElementById(id);
 // Satu tanggal untuk seluruh jadwal; setiap kartu berikutnya mengulang form tanpa tanggal.
 let scheduleEntryCount=1;
@@ -517,6 +521,7 @@ async function guard(){
  if(sessionStorage.getItem('cc_app_unlocked')!=='1'||!last||Date.now()-last>=5*60*1000){location.replace('./');return false}
  const {data,error}=await sb.auth.getSession();
  if(error||!data.session||(data.session.user.email||'').toLowerCase()!==EMAIL){location.replace('./');return false}
+  currentUserId=data.session.user.id;
  function touch(){if(sessionStorage.getItem('cc_app_unlocked')==='1')localStorage.setItem('cc_last_activity',String(Date.now()))}
  ['pointerdown','keydown','touchstart','click','scroll'].forEach(e=>document.addEventListener(e,touch,{passive:true}));
  setInterval(()=>{const t=Number(localStorage.getItem('cc_last_activity'))||0;if(Date.now()-t>=5*60*1000){sessionStorage.removeItem('cc_app_unlocked');location.replace('./')}},10000);
@@ -549,12 +554,9 @@ $('scheduleForm').addEventListener('submit',async e=>{
  }
  const btn=$('saveSchedule');btn.disabled=true;
  try{
-  const id=$('editId').value;
-  let error;
-  if(id){({error}=await sb.from('work_schedules').update(payloads[0]).eq('id',id));}
-  else{({error}=await sb.from('work_schedules').insert(payloads));}
-  if(error)throw error;
-  resetSchedule();await loadSchedules();alert(id?'Jadwal berhasil diperbarui.':payloads.length+' jadwal berhasil disimpan.');
+  const id=$('editId').value;const rows=payloads.map(p=>Object.assign({},p,{id:id||crypto.randomUUID(),status:'Terjadwal'}));
+  for(const row of rows)await queueWork('schedule','work_schedules','upsert',row.id,row,'id');
+  resetSchedule();await loadSchedules();if(navigator.onLine){await syncWorkOps();await loadSchedules();alert(id?'Jadwal berhasil diperbarui.':rows.length+' jadwal berhasil disimpan.')}else alert('Jadwal tersimpan di perangkat dan akan otomatis disinkronkan saat internet kembali.');
  }catch(err){alert('Jadwal belum tersimpan: '+err.message)}finally{btn.disabled=false}
 });
 
@@ -574,7 +576,7 @@ window.editSchedule=async id=>{
  $('tabForm').click();
  window.scrollTo({top:0,behavior:'smooth'});
 };
-window.deleteSchedule=async id=>{if(!confirm('Hapus jadwal pekerjaan ini?'))return;const {error}=await sb.from('work_schedules').delete().eq('id',id);if(error)alert('Gagal menghapus: '+error.message);else loadSchedules()};
+window.deleteSchedule=async id=>{if(!confirm('Hapus jadwal pekerjaan ini?'))return;await queueWork('schedule','work_schedules','delete',id);await loadSchedules();if(navigator.onLine){await syncWorkOps();await loadSchedules()}else alert('Jadwal dihapus dari perangkat dan akan disinkronkan saat internet kembali.')};
 window.changeScheduleStatus=async(id,status)=>{
  const select=Array.from(document.querySelectorAll('#scheduleList .status-select')).find(el=>el.getAttribute('onchange')?.includes(String(id)));
  const card=select?.closest('.schedule-history-item');
@@ -604,19 +606,14 @@ function scheduleCardHtml(r){
  return '<article class="card schedule-history-item"><div class="card-head"><div><div class="card-title">'+esc(r.customer_name)+'</div><div class="meta">'+esc(String(r.visit_time).slice(0,5))+' WIB</div></div><span class="pill '+(r.status==='Selesai'?'done':r.status==='Ditunda'?'delay':'')+'">'+esc(r.status||'Terjadwal')+'</span></div><div class="meta" style="margin-top:8px"><strong>▣ Pekerjaan:</strong> '+esc(r.job_type)+'</div><div class="meta"><strong>⌖ Alamat:</strong> '+esc(r.customer_address||'Belum diisi')+'</div><div class="meta"><strong>♙ Teknisi:</strong> '+esc((r.technicians||[]).join(', ')||'Belum ditentukan')+'</div>'+(r.notes?'<div class="meta"><strong>Catatan:</strong> '+esc(r.notes)+'</div>':'')+'<div class="card-actions"><button class="btn view" type="button" data-id="'+r.id+'" onclick="viewSchedule(this.dataset.id)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Lihat Jadwal</button><select class="status-select" data-previous-status="'+esc(currentStatus)+'" aria-label="Status jadwal" '+(r.status==='Selesai'?'disabled ':'')+' onchange="changeScheduleStatus(\''+r.id+'\',this.value)">'+['Terjadwal','Dikerjakan','Selesai','Ditunda'].map(st=>'<option '+(st===(r.status||'Terjadwal')?'selected':'')+'>'+st+'</option>').join('')+'</select><button class="btn light" type="button" '+(r.status==='Selesai'?'disabled title="Jadwal sudah selesai" ':'')+' onclick="editSchedule(\''+r.id+'\')">✎ Edit</button><button class="btn danger" type="button" onclick="deleteSchedule(\''+r.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg>Hapus</button></div></article>';
 }
 async function loadSchedules(){
- const filter=$('scheduleFilterDate').value;let q=sb.from('work_schedules').select('*').order('visit_date',{ascending:false}).order('visit_time',{ascending:true});
- if(filter)q=q.eq('visit_date',filter);const {data,error}=await q;
- if(error){$('scheduleList').innerHTML='<div class="empty">Jadwal belum dapat dimuat: '+esc(error.message)+'</div>';return}
- const rows=data||[];if(!rows.length){$('scheduleList').innerHTML='<div class="empty">Belum ada jadwal untuk tanggal ini. Tambahkan jadwal kunjungan di atas.</div>';return}
- const grouped={};rows.forEach(r=>{(grouped[r.visit_date]||(grouped[r.visit_date]=[])).push(r);});
- $('scheduleList').innerHTML=Object.entries(grouped).map(([date,items],index)=>{
-  const groupId='schedule-day-'+date.replace(/[^0-9]/g,'');
-  return '<section class="schedule-day-group"><button type="button" class="schedule-day-toggle" aria-expanded="false" aria-controls="'+groupId+'"><span><strong>'+esc(fmtDate(date))+'</strong><small>'+items.length+' jadwal / janji temu</small></span><span class="schedule-day-chevron">⌄</span></button><div class="schedule-day-items" id="'+groupId+'" hidden>'+items.map(scheduleCardHtml).join('')+'</div></section>';
- }).join('');
- $('scheduleList').querySelectorAll('.schedule-day-toggle').forEach(btn=>btn.addEventListener('click',()=>{
-  const panel=$(btn.getAttribute('aria-controls'))||document.getElementById(btn.getAttribute('aria-controls'));
-  const opening=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(opening));panel.hidden=!opening;
- }));
+ const filter=$('scheduleFilterDate').value;let rows=[];
+ try{let q=sb.from('work_schedules').select('*').order('visit_date',{ascending:false}).order('visit_time',{ascending:true});if(filter)q=q.eq('visit_date',filter);const {data,error}=await q;if(error)throw error;rows=data||[];await CCOfflineStore.putSnapshot('schedules:'+filter,rows)}
+ catch(e){rows=await CCOfflineStore.getSnapshot('schedules:'+filter)||[];if(!rows.length&&!(await CCOfflineStore.listOps('schedule')).length){$('scheduleList').innerHTML='<div class="empty">Jadwal belum dapat dimuat: '+esc(e.message)+'</div>';return}}
+ const ops=await CCOfflineStore.listOps('schedule');ops.forEach(op=>{if(op.action==='upsert'){rows=rows.filter(r=>String(r.id)!==String(op.recordId));rows.push(op.values)}else if(op.action==='delete')rows=rows.filter(r=>String(r.id)!==String(op.recordId))});
+ if(filter)rows=rows.filter(r=>r.visit_date===filter);if(!rows.length){$('scheduleList').innerHTML='<div class="empty">Belum ada jadwal untuk tanggal ini. Tambahkan jadwal kunjungan di atas.</div>';return}
+ const grouped={};rows.forEach(r=>{(grouped[r.visit_date]||(grouped[r.visit_date]=[])).push(r)});
+ $('scheduleList').innerHTML=Object.entries(grouped).map(([date,items])=>{const groupId='schedule-day-'+date.replace(/[^0-9]/g,'');return '<section class="schedule-day-group"><button type="button" class="schedule-day-toggle" aria-expanded="false" aria-controls="'+groupId+'"><span><strong>'+esc(fmtDate(date))+'</strong><small>'+items.length+' jadwal / janji temu</small></span><span class="schedule-day-chevron">⌄</span></button><div class="schedule-day-items" id="'+groupId+'" hidden>'+items.map(scheduleCardHtml).join('')+'</div></section>'}).join('');
+ $('scheduleList').querySelectorAll('.schedule-day-toggle').forEach(btn=>btn.addEventListener('click',()=>{const panel=$(btn.getAttribute('aria-controls'))||document.getElementById(btn.getAttribute('aria-controls'));const opening=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(opening));panel.hidden=!opening}));
 }
 function attendanceCard(name,row,date){
  const isToday=date===today(),leave=row?.attendance_status==='izin',arrived=!!row?.arrival_at,departed=!!row?.departure_at;
@@ -628,27 +625,26 @@ function attendanceCard(name,row,date){
  '<button class="btn light leave-toggle" type="button" '+(!isToday||arrived?'disabled':'')+' onclick="toggleLeave(\''+name+'\')">▤ Izin Tidak Masuk</button><div class="leave-box" id="leave-'+name+'" hidden><label for="reason-'+name+'">Alasan izin</label><textarea id="reason-'+name+'" placeholder="Tulis alasan izin tidak masuk..."></textarea><button class="btn" style="margin-top:8px;width:100%" onclick="submitLeave(\''+name+'\')">Simpan Izin</button></div>')+'</article>';
 }
 async function loadAttendance(){
- const date=$('attendanceDate').value||today();const {data,error}=await sb.from('technician_attendance').select('*').eq('attendance_date',date);
- if(error){$('attendanceCards').innerHTML='<div class="empty">Absensi belum dapat dimuat: '+esc(error.message)+'</div>';return}
- const map=new Map((data||[]).map(x=>[x.technician_name,x]));
- $('attendanceCards').innerHTML=TECHS.map(n=>attendanceCard(n,map.get(n),date)).join('');
- $('attendanceSummary').innerHTML=(data||[]).length?(data||[]).sort((a,b)=>TECHS.indexOf(a.technician_name)-TECHS.indexOf(b.technician_name)).map(r=>'<div class="card"><div class="card-head"><strong>'+esc(r.technician_name)+'</strong><span class="pill '+(r.attendance_status==='hadir'?'done':'delay')+'">'+(r.attendance_status==='hadir'?'Hadir':'Izin')+'</span></div><div class="meta">'+(r.attendance_status==='izin'?'Alasan: '+esc(r.leave_reason||'—'):'Tiba: '+esc(fmtTime(r.arrival_at))+' WIB · Pulang: '+esc(fmtTime(r.departure_at))+' WIB')+'</div></div>').join(''):'<div class="empty">Belum ada catatan absensi pada tanggal ini.</div>';
+ const date=$('attendanceDate').value||today();let data=[];
+ try{const {data:rows,error}=await sb.from('technician_attendance').select('*').eq('attendance_date',date);if(error)throw error;data=rows||[];await CCOfflineStore.putSnapshot('attendance:'+date,data)}
+ catch(e){data=await CCOfflineStore.getSnapshot('attendance:'+date)||[];if(!data.length&&!(await CCOfflineStore.listOps('attendance')).length){$('attendanceCards').innerHTML='<div class="empty">Absensi belum dapat dimuat: '+esc(e.message)+'</div>';return}}
+ const ops=await CCOfflineStore.listOps('attendance');ops.forEach(op=>{if(op.values&&op.values.attendance_date===date){data=data.filter(x=>x.technician_name!==op.values.technician_name);data.push(op.values)}});
+ const map=new Map(data.map(x=>[x.technician_name,x]));$('attendanceCards').innerHTML=TECHS.map(n=>attendanceCard(n,map.get(n),date)).join('');
+ $('attendanceSummary').innerHTML=data.length?data.sort((a,b)=>TECHS.indexOf(a.technician_name)-TECHS.indexOf(b.technician_name)).map(r=>'<div class="card"><div class="card-head"><strong>'+esc(r.technician_name)+'</strong><span class="pill '+(r.attendance_status==='hadir'?'done':'delay')+'">'+(r.attendance_status==='hadir'?'Hadir':'Izin')+'</span></div><div class="meta">'+(r.attendance_status==='izin'?'Alasan: '+esc(r.leave_reason||'—'):'Tiba: '+esc(fmtTime(r.arrival_at))+' WIB · Pulang: '+esc(fmtTime(r.departure_at))+' WIB')+'</div></div>').join(''):'<div class="empty">Belum ada catatan absensi pada tanggal ini.</div>';
 }
 window.punch=async(name,type)=>{
  if($('attendanceDate').value!==today()){alert('Pencatatan hanya bisa dilakukan untuk tanggal hari ini.');return}
- const field=type==='arrival'?'arrival_at':'departure_at';const {data:existing,error:readErr}=await sb.from('technician_attendance').select('*').eq('attendance_date',today()).eq('technician_name',name).maybeSingle();
- if(readErr){alert(readErr.message);return}
- if(type==='departure'&&!existing?.arrival_at){alert('Catat Jam Tiba terlebih dahulu.');return}
- if(existing?.[field])return;
- const payload={attendance_date:today(),technician_name:name,attendance_status:'hadir',[field]:new Date().toISOString()};
- const {error}=await sb.from('technician_attendance').upsert(payload,{onConflict:'attendance_date,technician_name'});
- if(error)alert('Absensi gagal disimpan: '+error.message);else loadAttendance();
+ const field=type==='arrival'?'arrival_at':'departure_at';let {data:existing,error:readErr}=await sb.from('technician_attendance').select('*').eq('attendance_date',today()).eq('technician_name',name).maybeSingle();
+ if(readErr)existing=(await CCOfflineStore.getSnapshot('attendance:'+today())||[]).find(x=>x.technician_name===name)||null;
+ if(type==='departure'&&!existing?.arrival_at){alert('Catat Jam Tiba terlebih dahulu.');return}if(existing?.[field])return;
+ const payload=Object.assign({},existing||{},{attendance_date:today(),technician_name:name,attendance_status:'hadir',[field]:new Date().toISOString()});
+ await queueWork('attendance','technician_attendance','upsert',payload.attendance_date+'|'+name,payload,'attendance_date,technician_name');if(navigator.onLine)await syncWorkOps();await loadAttendance();
 };
 window.toggleLeave=name=>{$('leave-'+name).hidden=!$('leave-'+name).hidden};
 window.submitLeave=async name=>{
  const reason=$('reason-'+name).value.trim();if(!reason){alert('Isi alasan izin terlebih dahulu.');return}
- const {error}=await sb.from('technician_attendance').upsert({attendance_date:today(),technician_name:name,attendance_status:'izin',arrival_at:null,departure_at:null,leave_reason:reason},{onConflict:'attendance_date,technician_name'});
- if(error)alert('Izin gagal disimpan: '+error.message);else loadAttendance();
+ const payload={attendance_date:today(),technician_name:name,attendance_status:'izin',arrival_at:null,departure_at:null,leave_reason:reason};
+ await queueWork('attendance','technician_attendance','upsert',payload.attendance_date+'|'+name,payload,'attendance_date,technician_name');if(navigator.onLine)await syncWorkOps();await loadAttendance();
 };
 $('attendanceDate').addEventListener('change',loadAttendance);
 
@@ -676,7 +672,7 @@ async function init(){
   sb.channel('work-pages-live-'+PAGE).on('postgres_changes',{event:'*',schema:'public',table:PAGE==='schedule'?'work_schedules':'technician_attendance'},()=>{if(PAGE==='schedule')loadSchedules();else loadAttendance()}).subscribe();
 }
 init();
-const refreshPageData=()=>{if(!navigator.onLine)return;if(PAGE==='schedule')loadSchedules();else loadAttendance()};
+const refreshPageData=async()=>{if(!navigator.onLine)return;await syncWorkOps();if(PAGE==='schedule')loadSchedules();else loadAttendance()};
 window.addEventListener('online',refreshPageData);window.addEventListener('focus',refreshPageData);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPageData()});
 })();
