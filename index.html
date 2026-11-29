@@ -3825,6 +3825,23 @@ body.app-menu-view #techZone .tz-game-icon{
 </body>
 </html>
 
+
+
+<style id="copy-computer-menu-toolbar-vertical-center-v1">
+@media(max-width:680px){
+  /* Center the mail and logout controls vertically against the dashboard header; preserve right alignment. */
+  body.app-menu-view main>.menu-toolbar{
+    top:calc(max(5px,env(safe-area-inset-top)) + 24px)!important;
+    right:max(12px,env(safe-area-inset-right))!important;
+    left:auto!important;
+    align-items:center!important;
+  }
+  body.app-menu-view main>.menu-toolbar .menu-chat-shortcut,
+  body.app-menu-view main>.menu-toolbar .lock-btn{
+    align-self:center!important;
+  }
+}
+</style>
 <style id="copy-computer-mobile-brand-logo-and-logout-alignment-v1">
 @media(max-width:680px){
   /* Match the dashboard brand mark and typography to the Tech Zone header. */
