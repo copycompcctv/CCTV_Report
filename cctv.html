@@ -2007,13 +2007,21 @@ function startRealtime(){
 }
 var cloudRefreshTimer=null;
 function scheduleCloudRefresh(){if(!cloudReady||!currentUser||!navigator.onLine)return;clearTimeout(cloudRefreshTimer);cloudRefreshTimer=setTimeout(async function(){await syncCctvQueue();await refreshCloudHistory()},250)}
-window.addEventListener('online',scheduleCloudRefresh);
+window.addEventListener('online',async function(){
+  if(!currentUser)return;
+  try{if(!cloudReady)await loadCloud();cloudReady=true;await syncCctvQueue();await refreshCloudHistory();startRealtime()}
+  catch(e){console.warn('Pemulihan koneksi CCTV tertunda:',e)}
+});
+
 window.addEventListener('focus',scheduleCloudRefresh);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)scheduleCloudRefresh()});
 async function enterApp(user){
   currentUser=user;
-  try{await loadCloud();await syncCctvQueue();var firstDraft=blankReport();firstDraft.ownerId=currentUser.id;db.reports.push(firstDraft);db.currentId=firstDraft.id;$('appRoot').hidden=false;setStatus();render();renderCatalog();renderHistory();setView(getSavedView(),true);startRealtime()}
-  catch(e){cloudReady=false;currentUser=null;currentProfile=null;console.error('Supabase bootstrap:',e);alert('Gagal memuat database: '+(e.message||'periksa SQL, izin Data API, dan koneksi'))}
+  try{await loadCloud();await syncCctvQueue()}
+  catch(e){cloudReady=false;console.warn('Database CCTV belum terjangkau; membuka data perangkat:',e)}
+  var firstDraft=blankReport();firstDraft.ownerId=currentUser.id;db.reports.push(firstDraft);db.currentId=firstDraft.id;
+  $('appRoot').hidden=false;setStatus();render();renderCatalog();renderHistory();setView(getSavedView(),true);
+  if(cloudReady)startRealtime();
 }
 $('backBtn').addEventListener('click',function(){if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)history.back();else location.href='./'});
 $('logoutBtn').addEventListener('click',async function(){
