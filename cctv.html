@@ -1891,7 +1891,11 @@ document.addEventListener('click',function(e){
       (async function(){
         var target=db.reports.filter(function(x){return x.id===id})[0];
         try{
-          await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'delete',recordId:id,ownerId:target&&target.ownerId||currentUser.id,expectedUpdatedAt:target&&target._cloudUpdatedAt||null});
+          var queued=await CCOfflineStore.listOps('cctv');
+          var prior=queued.filter(function(op){return String(op.recordId)===String(id)});
+          var unsyncedNew=prior.some(function(op){return op.action==='upsert'&&!op.values.report._cloudUpdatedAt});
+          for(var qi=0;qi<prior.length;qi++)await CCOfflineStore.removeOp(prior[qi].opId);
+          if(!unsyncedNew)await CCOfflineStore.enqueue({scope:'cctv',table:'reports',action:'delete',recordId:id,ownerId:target&&target.ownerId||currentUser.id,expectedUpdatedAt:target&&target._cloudUpdatedAt||null});
           cloudDeleted[id]=true;delete cloudPending[id];clearTimeout(cloudTimer);
           db.reports=db.reports.filter(function(x){return x.id!==id});
           if(!db.reports.length){db.reports.push(blankReport())}
