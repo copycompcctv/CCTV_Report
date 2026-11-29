@@ -135,7 +135,40 @@ async function saveNew(){if(saving)return;setBusy(true);setStatus('Menyimpan pek
 async function updateRecord(){if(saving)return;if(!currentRecordId)return saveNew();setBusy(true);setStatus('Memperbarui pekerjaan di database online...');try{const dataToSave=payload();if(!dataToSave.customer_name)throw new Error('Isi nama pelanggan atau lokasi terlebih dahulu.');const id=currentRecordId;const {data,error}=await db.from('technician_work_records').update(dataToSave).eq('id',id).select().single();if(error)throw error;if(!data)throw new Error('Data pekerjaan tidak ditemukan atau tidak dapat diperbarui.');await loadHistory();resetForm();setStatus('Checklist dan catatan pekerjaan berhasil diperbarui.')}catch(e){setStatus(e.message||'Gagal memperbarui pekerjaan.',true)}finally{setBusy(false)}}
 async function deleteHistoryRecord(id){if(saving)return;if(!confirm('Hapus catatan pekerjaan ini dari History? Data yang dihapus tidak dapat dikembalikan.'))return;setBusy(true);try{const {error}=await db.from('technician_work_records').delete().eq('id',id);if(error)throw error;await loadHistory();if(currentRecordId===id)resetForm();setStatus('Riwayat pekerjaan berhasil dihapus.')}catch(e){setStatus(e.message||'Gagal menghapus pekerjaan.',true)}finally{setBusy(false)}}
 function renderHistory(){const host=$('historyList');if(!records.length){host.innerHTML='<div class="history-empty">Belum ada checklist dan catatan tersimpan.</div>';return}host.innerHTML=records.map(r=>'<article class="history-item"><div><strong>'+escapeHtml(r.customer_name||'Tanpa nama')+'</strong><small>'+escapeHtml(r.work_date||'-')+' · '+escapeHtml((r.work_type||'').toUpperCase())+' · '+escapeHtml(r.device_name||'Perangkat tidak dicantumkan')+'</small></div><div class="history-tools"><button class="icon-btn" type="button" title="Lihat" aria-label="Lihat" data-history-action="view" data-id="'+escapeHtml(r.id)+'"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="icon-btn" type="button" title="Salin" aria-label="Salin" data-history-action="copy" data-id="'+escapeHtml(r.id)+'"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><button class="icon-btn" type="button" title="Edit" aria-label="Edit" data-history-action="edit" data-id="'+escapeHtml(r.id)+'"><svg viewBox="0 0 24 24"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15z"/></svg></button><button class="icon-btn danger" type="button" title="Hapus" aria-label="Hapus" data-history-action="delete" data-id="'+escapeHtml(r.id)+'"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg></button></div></article>').join('')}
-async function boot(){if(!await checkAuth())return;try{await loadHistory();resetForm();setStatus('Terhubung ke Supabase. Checklist dan catatan siap digunakan.')}catch(e){setStatus('Belum dapat terhubung ke database: '+(e.message||''),true)}}
+let workRealtimeChannel=null;
+let realtimeRefreshTimer=null;
+function startWorkRealtime(){
+ if(workRealtimeChannel){db.removeChannel(workRealtimeChannel);workRealtimeChannel=null}
+ workRealtimeChannel=db.channel('technician-work-records-live')
+  .on('postgres_changes',{event:'*',schema:'public',table:'technician_work_records'},()=>{
+   clearTimeout(realtimeRefreshTimer);
+   realtimeRefreshTimer=setTimeout(async()=>{
+    try{
+     await loadHistory();
+     if(!saving)setStatus('History tersinkron otomatis dari database online.');
+    }catch(e){setStatus('Perubahan diterima, tetapi History gagal diperbarui: '+(e.message||''),true)}
+   },180);
+  })
+  .subscribe(status=>{
+   if(status==='SUBSCRIBED'){
+    if(!saving)setStatus('Online · History tersinkron realtime.');
+    loadHistory().catch(e=>setStatus('Gagal menyegarkan History: '+(e.message||''),true));
+   }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+    if(!saving)setStatus('Koneksi realtime terputus. Menunggu sambungan kembali...',true);
+   }
+  });
+}
+async function refreshWorkData(){
+ if(!navigator.onLine){setStatus('Offline · perubahan akan terlihat setelah koneksi pulih.',true);return}
+ try{await loadHistory();if(!saving)setStatus('History diperbarui dari database online.')}catch(e){setStatus('Gagal memperbarui History: '+(e.message||''),true)}
+}
+window.addEventListener('online',()=>{
+ refreshWorkData();
+ startWorkRealtime();
+});
+window.addEventListener('focus',refreshWorkData);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshWorkData()});
+async function boot(){if(!await checkAuth())return;try{await loadHistory();resetForm();setStatus('Terhubung ke Supabase. Menyiapkan sinkronisasi realtime...');startWorkRealtime()}catch(e){setStatus('Belum dapat terhubung ke database: '+(e.message||''),true)}}
 $('types').addEventListener('click',e=>{const b=e.target.closest('button[data-type]');if(!b)return;if(currentRecordId){if(!confirm('Mengganti jenis pekerjaan akan mengganti daftar checklist. Lanjutkan?'))return}setType(b.dataset.type,[])});
 $('checks').addEventListener('change',updateProgress);
 $('save').onclick=()=>currentRecordId?updateRecord():saveNew();
