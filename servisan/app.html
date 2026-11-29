@@ -702,7 +702,8 @@ async function restoreServiceSession(){
       serviceChannel=sb.channel('service-records-live')
         .on('postgres_changes',{event:'*',schema:'public',table:'service_records'},()=>{if(cloudReady)loadServiceCloud(false).then(syncServisanQueue).catch(e=>console.error(e))})
         .subscribe();
-      window.addEventListener('online',()=>syncServisanQueue());
+      const reconnectServisan=async()=>{if(!navigator.onLine)return;try{await loadServiceCloud(false);cloudReady=true;await syncServisanQueue()}catch(e){console.warn('Pemulihan koneksi Manajemen Servis tertunda:',e)}};
+      window.addEventListener('online',reconnectServisan);
       window.addEventListener('focus',()=>{if(navigator.onLine)syncServisanQueue()});
       document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)syncServisanQueue()});
     }).catch(e=>{
@@ -736,7 +737,7 @@ async function deleteOrder(id){const item=orders.find(o=>String(o.id)===String(i
 function checks(id){return [...document.querySelectorAll('#'+id+' input:checked')].map(x=>x.value)}
 function setChecks(id,vals=[]){document.querySelectorAll('#'+id+' input').forEach(x=>x.checked=vals.includes(x.value))}
 async function persistRecord(kind,item,isNew){
- const draft={...item};if(isNew&&!draft.id)draft.id='local-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+ const draft={...item};if(isNew&&!draft.id){draft.id='local-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);draft.ticket=draft.ticket||('Menunggu sinkronisasi '+draft.id.slice(-6));}
  await queueServisanRecord(kind,draft,isNew);
  if(kind==='service'){const index=jobs.findIndex(x=>String(x.id)===String(draft.id));if(index<0)jobs.unshift(draft);else jobs[index]=draft;localStorage.setItem(KEY,JSON.stringify(jobs));render()}
  else{const index=orders.findIndex(x=>String(x.id)===String(draft.id));if(index<0)orders.unshift(draft);else orders[index]=draft;localStorage.setItem(ORDER_KEY,JSON.stringify(orders));renderOrders()}
