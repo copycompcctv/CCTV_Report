@@ -1,6 +1,6 @@
 /* Service worker: membuat aplikasi bisa dibuka tanpa sinyal.
    Naikkan angka versi di bawah setiap kali index.html diubah, supaya HP mengambil versi baru. */
-var CACHE = 'laporan-cctv-v166';
+var CACHE = 'laporan-cctv-v167';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo-copy-computer.PNG', 'copycomputer-tech-bg.jpg', 'assets/backgrounds/app-background.webp', 'assets/backgrounds/app-background-mobile.png', 'cctv.html', 'servisan/index.html', 'servisan/app.html', 'servisan/manifest.webmanifest', 'nota.html', 'operasional.html', 'jadwal.html', 'absensi.html', 'cek-servisan.html'];
 
 self.addEventListener('install', function (e) {
@@ -35,21 +35,19 @@ self.addEventListener('fetch', function (e) {
   var useFastCache = isNavigation || isStaticAsset;
 
   if (useFastCache) {
-    // Jalankan pembaruan cache di latar belakang tanpa menahan tampilan dari cache.
-    var refreshPromise = caches.open(CACHE).then(function (cache) {
-      return fetch(req, { cache: 'no-store' }).then(function (res) {
+    // Network-first: perangkat selalu mencoba mengambil versi terbaru.
+    // Cache hanya menjadi cadangan saat perangkat benar-benar offline.
+    e.respondWith(
+      fetch(req, { cache: 'no-store' }).then(function (res) {
         if (res && (res.ok || res.type === 'opaque')) {
-          return cache.put(req, res.clone()).then(function () { return res; });
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
         }
         return res;
-      });
-    });
-    e.waitUntil(refreshPromise.catch(function () {}));
-    e.respondWith(
-      caches.open(CACHE).then(function (cache) {
-        return cache.match(req, { ignoreSearch: true }).then(function (hit) {
-          if (hit) return hit;
-          return refreshPromise.catch(function () {
+      }).catch(function () {
+        return caches.open(CACHE).then(function (cache) {
+          return cache.match(req, { ignoreSearch: true }).then(function (hit) {
+            if (hit) return hit;
             return isNavigation
               ? cache.match('./').then(function (rootHit) { return rootHit || cache.match('index.html'); })
               : Promise.reject(new Error('Aset belum tersedia di cache dan jaringan tidak dapat dijangkau.'));
