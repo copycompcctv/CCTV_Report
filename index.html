@@ -2962,6 +2962,19 @@ body.login-view main>.welcome-brand .welcome-logo{
 }
 </style>
 
+
+<style id="login-brand-logo-remove-inner-line-v5">
+/* Hilangkan garis bingkai halus kedua di kolom logo login; pertahankan satu border utama. */
+body.login-view main>.welcome-brand .welcome-logo{
+ outline:0!important;
+ box-shadow:0 0 14px rgba(0,188,255,.2)!important;
+}
+body.login-view main>.welcome-brand .welcome-logo::before,
+body.login-view main>.welcome-brand .welcome-logo::after{
+ content:none!important;display:none!important;
+}
+</style>
+
 </head>
 <body class="app-booting login-view">
 <main>
