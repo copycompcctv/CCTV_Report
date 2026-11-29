@@ -433,7 +433,8 @@ async function init(){
   if(!await authorize())return;
   $('attendanceDate').value=jakartaDate();
   setPage(location.hash==='#history'?'history':'form');
-  await loadAttendance();
+   await loadAttendance();
+   db.channel('attendance-page-live').on('postgres_changes',{event:'*',schema:'public',table:'technician_attendance'},()=>loadAttendance()).subscribe();
  }catch(error){
   $('attendanceCards').innerHTML='<div class="empty">Aplikasi gagal dijalankan: '+esc(error?.message||'Kesalahan tidak diketahui.')+'</div>';
  }
