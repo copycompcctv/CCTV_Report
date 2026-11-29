@@ -87,7 +87,10 @@ create table if not exists public.user_settings (
   kop jsonb not null default '{}'::jsonb,
   last_tech text not null default '',
   updated_at timestamptz not null default now()
-);
+ );
+
+alter table public.user_settings
+  add column if not exists job_types jsonb not null default '[]'::jsonb;
 
 alter table public.profiles enable row level security;
 alter table public.reports enable row level security;
