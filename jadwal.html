@@ -673,6 +673,7 @@ async function init(){
  if(!await guard())return;
  $('visitDate').value=today();$('visitTime').value='09:00 WIB';$('scheduleFilterDate').value=today();$('attendanceDate').value=today();prepareMultiScheduleForm();
  setupSeparatePage();if(PAGE==='schedule')loadSchedules();else loadAttendance();
+  sb.channel('work-pages-live-'+PAGE).on('postgres_changes',{event:'*',schema:'public',table:PAGE==='schedule'?'work_schedules':'technician_attendance'},()=>{if(PAGE==='schedule')loadSchedules();else loadAttendance()}).subscribe();
 }
 init();
 })();
