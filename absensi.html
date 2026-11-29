@@ -275,6 +275,7 @@ header .nav-icon:active{background:#1768e8!important;border-color:#1768e8!import
 </div>
 </section>
 </main>
+<script src="./offline-sync.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
@@ -315,6 +316,7 @@ async function authorize(){
  if(sessionStorage.getItem('cc_app_unlocked')!=='1'||!last||Date.now()-last>=5*60*1000){location.replace('./');return false;}
  const {data,error}=await db.auth.getSession();
  if(error||!data?.session||(data.session.user.email||'').toLowerCase()!==SERVICE_EMAIL){location.replace('./');return false;}
+  currentUserId=data.session.user.id;
  const touch=()=>{if(sessionStorage.getItem('cc_app_unlocked')==='1')localStorage.setItem('cc_last_activity',String(Date.now()));};
  ['pointerdown','keydown','touchstart','click','scroll'].forEach(event=>document.addEventListener(event,touch,{passive:true}));
  setInterval(()=>{const t=Number(localStorage.getItem('cc_last_activity'))||0;if(Date.now()-t>=5*60*1000){sessionStorage.removeItem('cc_app_unlocked');location.replace('./');}},10000);
@@ -337,7 +339,9 @@ function renderPerson(name,row,selectedDate){
  '<div class="leave-box" id="leave-'+name+'" hidden><label for="reason-'+name+'">Alasan izin</label><textarea id="reason-'+name+'" placeholder="Tulis alasan izin tidak masuk..."></textarea><button class="btn" style="margin-top:8px;width:100%" onclick="saveLeave(\''+name+'\')">Simpan Izin</button></div>';
  return '<article class="person"><div class="person-head"><div class="avatar">'+userIcon+'</div><div><div class="person-name">'+name+'</div><div class="person-sub">'+status+'</div></div></div>'+action+'</article>';
 }
-let historyRows=[];
+let historyRows=[],currentUserId=null;
+async function syncAttendanceOps(){if(!navigator.onLine||!currentUserId)return;const ops=await CCOfflineStore.listOps('attendance');for(const op of ops){try{const {error}=await db.from('technician_attendance').upsert(op.values,{onConflict:'attendance_date,technician_name'});if(error)throw error;await CCOfflineStore.removeOp(op.opId)}catch(e){console.warn('Antrean absensi menunggu sinkronisasi:',e);break}}}
+async function queueAttendance(values){await CCOfflineStore.enqueue({scope:'attendance',table:'technician_attendance',action:'upsert',recordId:values.attendance_date+'|'+values.technician_name,values,conflict:'attendance_date,technician_name'})}
 function renderHistory(rows,selectedDate){
  const sorted=[...rows].sort((a,b)=>TECHNICIANS.indexOf(a.technician_name)-TECHNICIANS.indexOf(b.technician_name));
  if(!sorted.length){$('attendanceSummary').innerHTML='<div class="empty">Belum ada catatan absensi pada '+dateText(selectedDate)+'.</div>';return;}
@@ -358,58 +362,36 @@ window.openHistoryDate=date=>{
  renderHistory(rows,date);
 };
 async function loadAttendance(){
- const date=$('attendanceDate').value||jakartaDate();
- $('attendanceCards').innerHTML='<div class="empty">Memuat absensi...</div>';
- $('attendanceSummary').innerHTML='<div class="empty">Memuat rekap...</div>';
- try{
-  const result=await db.from('technician_attendance').select('*').eq('attendance_date',date);
-  if(result.error)throw result.error;
-  const rows=result.data||[];
-  const byName=new Map(rows.map(row=>[row.technician_name,row]));
-  $('attendanceCards').innerHTML=TECHNICIANS.map(name=>renderPerson(name,byName.get(name),date)).join('')+renderTestPerson();
-  const historyResult=await db.from('technician_attendance').select('*').order('attendance_date',{ascending:false}).order('technician_name',{ascending:true});
-  if(historyResult.error)throw historyResult.error;
-  historyRows=(historyResult.data||[]).filter(row=>row.technician_name!=='TEST');
-  renderHistoryDates(historyRows);
- }catch(error){
-  const message=error?.message||'Koneksi tidak dapat dijangkau. Periksa internet lalu coba lagi.';
-  $('attendanceCards').innerHTML='<div class="empty">Data absensi gagal dimuat: '+esc(message)+'<br><button class="btn light" style="margin-top:10px" onclick="reloadAttendance()">Coba Lagi</button></div>';
-  $('attendanceSummary').innerHTML='<div class="empty">Rekap belum dapat dimuat.</div>';
- }
+ const date=$('attendanceDate').value||jakartaDate();$('attendanceCards').innerHTML='<div class="empty">Memuat absensi...</div>';$('attendanceSummary').innerHTML='<div class="empty">Memuat rekap...</div>';
+ try{let rows=[],history=[];try{const result=await db.from('technician_attendance').select('*').eq('attendance_date',date);if(result.error)throw result.error;rows=result.data||[];const hr=await db.from('technician_attendance').select('*').order('attendance_date',{ascending:false}).order('technician_name',{ascending:true});if(hr.error)throw hr.error;history=(hr.data||[]).filter(x=>x.technician_name!=='TEST');await CCOfflineStore.putSnapshot('absensi-day:'+date,rows);await CCOfflineStore.putSnapshot('absensi-history',history)}catch(netErr){rows=await CCOfflineStore.getSnapshot('absensi-day:'+date)||[];history=await CCOfflineStore.getSnapshot('absensi-history')||[];if(!rows.length&&!history.length&&!(await CCOfflineStore.listOps('attendance')).length)throw netErr}
+ const ops=await CCOfflineStore.listOps('attendance');ops.forEach(op=>{if(op.values&&op.values.attendance_date===date){rows=rows.filter(x=>x.technician_name!==op.values.technician_name);rows.push(op.values)}if(op.values){history=history.filter(x=>!(x.attendance_date===op.values.attendance_date&&x.technician_name===op.values.technician_name));history.push(op.values)}});
+ historyRows=history;const byName=new Map(rows.map(x=>[x.technician_name,x]));$('attendanceCards').innerHTML=TECHNICIANS.map(n=>renderPerson(n,byName.get(n),date)).join('')+renderTestPerson();renderHistoryDates(historyRows);
+ }catch(error){const message=error?.message||'Koneksi tidak dapat dijangkau. Periksa internet lalu coba lagi.';$('attendanceCards').innerHTML='<div class="empty">Data absensi gagal dimuat: '+esc(message)+'<br><button class="btn light" style="margin-top:10px" onclick="reloadAttendance()">Coba Lagi</button></div>';$('attendanceSummary').innerHTML='<div class="empty">Rekap belum dapat dimuat.</div>'}
 }
 window.reloadAttendance=loadAttendance;
 window.recordAttendance=async(name,kind)=>{
- if(busy)return;
- if($('attendanceDate').value!==jakartaDate()){alert('Pencatatan hanya bisa dilakukan untuk tanggal hari ini.');return;}
+ if(busy)return;if($('attendanceDate').value!==jakartaDate()){alert('Pencatatan hanya bisa dilakukan untuk tanggal hari ini.');return;}
  busy=true;loadAttendanceButtons(true);
- try{
-  const {data:existing,error:readError}=await db.from('technician_attendance').select('*').eq('attendance_date',jakartaDate()).eq('technician_name',name).maybeSingle();
-  if(readError)throw readError;
-  if(kind==='departure'&&!existing?.arrival_at)throw new Error('Catat Jam Tiba terlebih dahulu.');
-  const field=kind==='arrival'?'arrival_at':'departure_at';
-  if(existing?.[field])return;
-  const payload={attendance_date:jakartaDate(),technician_name:name,attendance_status:'hadir',[field]:new Date().toISOString()};
-  const {error}=await db.from('technician_attendance').upsert(payload,{onConflict:'attendance_date,technician_name'});
-  if(error)throw error;
-  await loadAttendance();
- }catch(error){alert('Absensi gagal disimpan: '+(error?.message||'Kesalahan tidak diketahui.'));}
- finally{busy=false;await loadAttendance();}
+ try{let {data:existing,error:readError}=await db.from('technician_attendance').select('*').eq('attendance_date',jakartaDate()).eq('technician_name',name).maybeSingle();
+ if(readError)existing=(await CCOfflineStore.getSnapshot('absensi-day:'+jakartaDate())||[]).find(x=>x.technician_name===name)||null;
+ const pending=await CCOfflineStore.listOps('attendance');pending.forEach(op=>{if(op.values?.attendance_date===jakartaDate()&&op.values?.technician_name===name)existing=op.values});
+ if(kind==='departure'&&!existing?.arrival_at)throw new Error('Catat Jam Tiba terlebih dahulu.');
+ const field=kind==='arrival'?'arrival_at':'departure_at';if(existing?.[field])return;
+ const payload=Object.assign({},existing||{},{attendance_date:jakartaDate(),technician_name:name,attendance_status:'hadir',[field]:new Date().toISOString()});
+ await queueAttendance(payload);if(navigator.onLine)await syncAttendanceOps();await loadAttendance();
+ }catch(error){alert('Absensi gagal disimpan: '+(error?.message||'Kesalahan tidak diketahui.'))}
+ finally{busy=false;await loadAttendance()}
 };
 function loadAttendanceButtons(disabled){
  document.querySelectorAll('#attendanceCards button').forEach(button=>{if(disabled)button.disabled=true;});
 }
 window.toggleLeave=name=>{const box=$('leave-'+name);if(box)box.hidden=!box.hidden;};
 window.saveLeave=async name=>{
- if(busy)return;
- if($('attendanceDate').value!==jakartaDate()){alert('Izin hanya bisa dicatat untuk tanggal hari ini.');return;}
- const reason=$('reason-'+name).value.trim();if(!reason){alert('Isi alasan izin terlebih dahulu.');return;}
- busy=true;
- try{
-  const {error}=await db.from('technician_attendance').upsert({attendance_date:jakartaDate(),technician_name:name,attendance_status:'izin',arrival_at:null,departure_at:null,leave_reason:reason},{onConflict:'attendance_date,technician_name'});
-  if(error)throw error;
-  await loadAttendance();
- }catch(error){alert('Izin gagal disimpan: '+(error?.message||'Kesalahan tidak diketahui.'));}
- finally{busy=false;await loadAttendance();}
+ if(busy)return;if($('attendanceDate').value!==jakartaDate()){alert('Izin hanya bisa dicatat untuk tanggal hari ini.');return;}
+ const reason=$('reason-'+name).value.trim();if(!reason){alert('Isi alasan izin terlebih dahulu.');return;}busy=true;
+ try{const payload={attendance_date:jakartaDate(),technician_name:name,attendance_status:'izin',arrival_at:null,departure_at:null,leave_reason:reason};await queueAttendance(payload);if(navigator.onLine)await syncAttendanceOps();await loadAttendance()}
+ catch(error){alert('Izin gagal disimpan: '+(error?.message||'Kesalahan tidak diketahui.'))}
+ finally{busy=false;await loadAttendance()}
 };
 function setPage(mode){
  const history=mode==='history';
@@ -440,8 +422,8 @@ async function init(){
  }
 }
 init();
-const refreshPageData=()=>{if(!navigator.onLine)return;if(PAGE==='schedule')loadSchedules();else loadAttendance()};
-window.addEventListener('online',refreshPageData);window.addEventListener('focus',refreshPageData);
+const refreshPageData=async()=>{if(!navigator.onLine)return;await syncAttendanceOps();await loadAttendance()};
+window.addEventListener('online',async()=>{await syncAttendanceOps();refreshPageData()});window.addEventListener('focus',refreshPageData);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPageData()});
 })();
 </script></body></html>
