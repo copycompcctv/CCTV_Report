@@ -19,7 +19,7 @@ Persyaratan: Windows 10/11, Node.js 22, Rust stable, Microsoft C++ Build Tools, 
 ```powershell
 cd desktop
 npm install
-npm run tauri -- build
+npm run build
 ```
 
 ## IP Scanner desktop
