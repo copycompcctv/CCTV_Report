@@ -691,6 +691,7 @@ async function restoreServiceSession(){
     if(error)throw error;
     if(!data.session||(data.session.user.email||'').toLowerCase()!==SERVICE_EMAIL){location.replace('../');return}
     /* Tampilkan data lokal terlebih dahulu; sinkronisasi cloud berjalan di belakang layar. */
+    await applyPendingServisanOps();
     $('serviceLogin').style.display='none';
     $('appShell').style.display='block';
     render();renderOrders();renderStatusFilter();
@@ -715,6 +716,11 @@ async function restoreServiceSession(){
 }
 const KEY='cc_servisan_demo_v1';let jobs=JSON.parse(localStorage.getItem(KEY)||'[]'),editing=null,editingVersion=null;
 const ORDER_KEY='cc_servisan_orders_v1';let orders=JSON.parse(localStorage.getItem(ORDER_KEY)||'[]');
+async function applyPendingServisanOps(){
+ const ops=await CCOfflineStore.listOps('servisan');
+ ops.forEach(op=>{const list=op.kind==='service'?jobs:orders;if(op.action==='upsert'){const ix=list.findIndex(x=>String(x.id)===String(op.recordId));if(ix>=0)list.splice(ix,1);list.unshift(op.values)}else if(op.action==='delete'){const ix=list.findIndex(x=>String(x.id)===String(op.recordId));if(ix>=0)list.splice(ix,1)}});
+ localStorage.setItem(KEY,JSON.stringify(jobs));localStorage.setItem(ORDER_KEY,JSON.stringify(orders));
+}
 function openRequestedSection(){if(location.hash==='#jobs')showHistoryView();else if(location.hash==='#settings')showSettingsView();else if(location.hash==='#order')showServiceForm('order');else showServiceView()}
 function setServiceTab(active){['receiveTab','orderTab','historyTab'].forEach(id=>{const b=$(id);b.classList.toggle('active',id===active);if(id===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
 function showServiceView(){$('historyView').style.display='none';$('settingsView').style.display='none';$('serviceView').style.display='block';showServiceForm('receive');window.scrollTo({top:0,behavior:'smooth'});}
