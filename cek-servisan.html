@@ -468,6 +468,64 @@ body .status-date-compact{display:block!important;width:100%!important;margin:0!
 }
 </style>
 
+
+<style id="customer-status-brand-header-alignment-fix-v2">
+/* Cek servisan: satu kartu header, logo di kolom sendiri, teks rata kiri dan center vertikal. */
+.status-brand{
+ display:grid!important;grid-template-columns:58px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;grid-template-areas:"logo title" "logo info"!important;
+ align-content:center!important;align-items:center!important;
+ column-gap:12px!important;row-gap:4px!important;
+ width:100%!important;min-height:94px!important;box-sizing:border-box!important;
+ margin:0 auto 12px!important;padding:10px 14px!important;text-align:left!important;
+ border:1px solid rgba(132,210,255,.58)!important;border-radius:22px!important;
+ background:rgba(3,28,82,.88)!important;
+ box-shadow:0 12px 32px rgba(0,12,48,.3),inset 0 1px rgba(255,255,255,.08)!important;
+ backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+}
+.status-logo{
+ grid-area:logo!important;justify-self:center!important;align-self:center!important;
+ display:grid!important;place-items:center!important;
+ width:58px!important;height:58px!important;margin:0!important;padding:5px!important;
+ box-sizing:border-box!important;border:1px solid rgba(75,211,255,.88)!important;
+ border-radius:15px!important;background:linear-gradient(145deg,rgba(12,91,180,.8),rgba(4,35,95,.92))!important;
+ box-shadow:inset 0 1px rgba(255,255,255,.14),0 0 14px rgba(0,188,255,.2)!important;
+}
+.status-logo:before{content:none!important;display:none!important}
+.status-logo img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+.status-brand-title{
+ grid-area:title!important;align-self:center!important;justify-self:stretch!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ align-items:flex-start!important;gap:4px!important;min-width:0!important;
+ margin:0!important;padding:0!important;text-align:left!important;
+}
+.status-brand-title strong{
+ display:block!important;margin:0!important;padding:0!important;text-align:left!important;
+ font-size:clamp(18px,5vw,24px)!important;line-height:1.05!important;
+ font-weight:900!important;letter-spacing:-.035em!important;white-space:nowrap!important;
+}
+.status-brand-title span{
+ display:block!important;margin:0!important;padding:0!important;text-align:left!important;
+ font-size:clamp(7px,2.1vw,9px)!important;line-height:1.2!important;
+ font-weight:800!important;letter-spacing:.11em!important;white-space:nowrap!important;
+}
+.status-info{
+ grid-area:info!important;align-self:center!important;justify-self:stretch!important;
+ display:block!important;width:100%!important;min-width:0!important;margin:0!important;
+ padding:0!important;text-align:left!important;
+}
+.status-date-compact{
+ display:block!important;width:100%!important;margin:0!important;padding:0!important;
+ color:#aeeaff!important;font-size:10px!important;font-weight:750!important;
+ line-height:1.2!important;letter-spacing:.015em!important;text-align:left!important;white-space:nowrap!important;
+}
+@media(max-width:600px){
+ .status-brand{min-height:94px!important;padding:10px 13px!important;column-gap:11px!important}
+ .status-brand-title strong{font-size:clamp(18px,5.2vw,22px)!important}
+ .status-brand-title span{font-size:clamp(7px,2.15vw,8.5px)!important;letter-spacing:.08em!important}
+}
+</style>
+
 </head><body>
 <main class="status-main">
 <section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
