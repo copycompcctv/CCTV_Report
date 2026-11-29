@@ -150,6 +150,7 @@ async function syncWorkQueue(){
    await CCOfflineStore.removeOp(op.opId);
   }catch(e){console.warn('Antrean Checklist masih menunggu:',e);break}
  }
+ return (await CCOfflineStore.listOps('checklist')).length===0;
 }
 async function loadHistory(){
  let rows=[];
@@ -173,7 +174,7 @@ async function saveNew(){if(saving)return;setBusy(true);try{
  dataToSave.id=crypto.randomUUID();dataToSave.owner_id=currentUserId;dataToSave.updated_at=new Date().toISOString();
  await CCOfflineStore.enqueue({scope:'checklist',table:'technician_work_records',action:'upsert',recordId:dataToSave.id,values:dataToSave});
  await loadHistory();resetForm();
- if(navigator.onLine){await syncWorkQueue();await loadHistory();setStatus('Checklist dan catatan tersimpan. Sinkronisasi online selesai.')}
+ if(navigator.onLine){const synced=await syncWorkQueue();await loadHistory();setStatus(synced?'Checklist dan catatan tersimpan. Sinkronisasi online selesai.':'Tersimpan di perangkat · sinkronisasi masih tertunda.')}
  else setStatus('Tersimpan di perangkat · akan otomatis disinkronkan saat internet kembali.');
  }catch(e){setStatus(e.message||'Gagal menyimpan pekerjaan.',true)}finally{setBusy(false)}}
 async function updateRecord(){if(saving)return;if(!currentRecordId)return saveNew();setBusy(true);try{
@@ -181,7 +182,7 @@ async function updateRecord(){if(saving)return;if(!currentRecordId)return saveNe
  const id=currentRecordId;dataToSave.id=id;dataToSave.owner_id=currentUserId;dataToSave.updated_at=new Date().toISOString();
  await CCOfflineStore.enqueue({scope:'checklist',table:'technician_work_records',action:'upsert',recordId:id,values:dataToSave});
  await loadHistory();resetForm();
- if(navigator.onLine){await syncWorkQueue();await loadHistory();setStatus('Checklist dan catatan pekerjaan berhasil diperbarui.')}
+ if(navigator.onLine){const synced=await syncWorkQueue();await loadHistory();setStatus(synced?'Checklist dan catatan pekerjaan berhasil diperbarui.':'Perubahan tersimpan · sinkronisasi masih tertunda.')}
  else setStatus('Perubahan tersimpan di perangkat · menunggu internet untuk sinkronisasi.');
  }catch(e){setStatus(e.message||'Gagal memperbarui pekerjaan.',true)}finally{setBusy(false)}}
 async function deleteHistoryRecord(id){if(saving)return;if(!confirm('Hapus catatan pekerjaan ini dari History? Data yang dihapus tidak dapat dikembalikan.'))return;setBusy(true);try{
