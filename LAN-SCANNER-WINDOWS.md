@@ -1,26 +1,27 @@
-# Copy Computer - LAN Scanner Companion (Windows)
+# Copy Computer Network Bridge (Windows)
 
-Program pendamping gratis untuk menjalankan pemindaian LAN sungguhan dari halaman IP Scanner.
+Program pendamping gratis untuk IP Camera Toolkit. Versi portable berupa satu file EXE; tidak perlu memasang Python.
 
-## Persyaratan
-- Windows 10/11
-- Python 3 untuk Windows (gratis): https://www.python.org/downloads/windows/
-- Laptop dan perangkat yang akan dipakai mengakses scanner harus berada pada jaringan Wi-Fi/LAN yang sama.
+## Download
+Unduh **CopyComputerNetworkBridge.exe** dari halaman GitHub Releases:
+https://github.com/copycompcctv/CCTV_Report/releases/tag/network-bridge-v1
 
-## Menjalankan
-1. Download repository Copy Computer sebagai ZIP dan ekstrak ke laptop.
-2. Install Python 3 jika belum ada. Saat instalasi, centang **Add Python to PATH**.
-3. Buka folder hasil ekstrak.
-4. Klik dua kali **JALANKAN-LAN-SCANNER.bat**.
-5. Jika Windows Firewall bertanya, izinkan Python pada jaringan **Private** saja.
-6. Jendela akan menampilkan alamat lokal laptop, misalnya `http://192.168.1.10:8765/`.
-7. Buka alamat tersebut dari laptop atau HP yang tersambung ke Wi-Fi/LAN yang sama. Halaman aplikasi lokal akan terbuka; masuk ke menu IP Camera Toolkit > IP Scanner.
+## Cara menjalankan
+1. Download file EXE ke laptop Windows 10/11.
+2. Jalankan file EXE. Penggunaan normal tidak memerlukan hak administrator.
+3. Jika Windows Firewall bertanya, izinkan akses pada jaringan **Private** saja. Jangan izinkan jaringan Public.
+4. Jendela program menampilkan alamat lokal laptop, misalnya http://192.168.1.10:8765/.
+5. Buka alamat tersebut dari laptop atau HP yang tersambung ke Wi-Fi/LAN yang sama.
+6. Masuk ke menu IP Scanner dan tekan Deteksi Jaringan lalu Mulai Scan Otomatis.
 
-## Cara kerja dan batasan
-- Scanner memeriksa ping dan koneksi TCP ke port umum CCTV/jaringan (80, 443, 554, 8000, 8080, 37777, 34567, 22, 23).
-- Perangkat yang memblokir ping dan tidak membuka port-port tersebut mungkin tidak terdeteksi.
-- MAC address ditampilkan jika tersedia di tabel ARP Windows.
-- Pemindaian dibatasi ke jaringan privat yang mencakup IP laptop, maksimal 1.022 alamat host.
-- Tidak menggunakan API, cloud, langganan, atau dependensi Python pihak ketiga.
-- Program hanya melayani jaringan lokal. Jangan meneruskan/port-forward port 8765 ke internet.
-- Laptop harus tetap menyala dan program tetap berjalan selama pemindaian digunakan.
+## Fitur dan batasan
+- Menampilkan IP laptop, gateway, dan subnet.
+- Memindai perangkat pada jaringan privat dengan ping dan port TCP umum CCTV/jaringan: 80, 443, 554, 8000, 8080, 37777, 34567, 22, dan 23.
+- Menampilkan MAC address jika tersedia pada tabel ARP Windows.
+- Hanya mengizinkan subnet privat yang mencakup IP laptop, maksimal 1.022 host.
+- Tidak membutuhkan Python, API berbayar, cloud, atau langganan.
+- Laptop harus tetap menyala dan program tetap berjalan selama scanner digunakan.
+- Program hanya untuk LAN lokal. Jangan melakukan port-forward port 8765 ke internet.
+- Perangkat yang memblokir ping dan seluruh port yang diperiksa mungkin tidak terdeteksi. Hasil bukan jaminan identifikasi merek/model kamera.
+
+Hikvision SADP dan Tiandy SearchConfig tetap merupakan utilitas vendor terpisah; Bridge ini bukan pengganti protokol aktivasi resmi mereka.
