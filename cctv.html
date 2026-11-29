@@ -2023,6 +2023,14 @@ async function enterApp(user){
   currentUser=user;
   try{await loadCloud();await syncCctvQueue()}
   catch(e){cloudReady=false;console.warn('Database CCTV belum terjangkau; membuka data perangkat:',e)}
+  try{
+    var localOps=await CCOfflineStore.listOps('cctv');
+    localOps.forEach(function(op){
+      if(op.action==='delete')db.reports=db.reports.filter(function(x){return String(x.id)!==String(op.recordId)});
+      else if(op.action==='upsert'){db.reports=db.reports.filter(function(x){return String(x.id)!==String(op.recordId)});db.reports.push(op.values.report)}
+      else if(op.action==='remove_attachment'){db.reports=db.reports.map(function(x){return String(x.id)===String(op.report.id)?op.report:x})}
+    });
+  }catch(queueError){console.warn('Antrean lokal CCTV belum dapat dibaca:',queueError)}
   var firstDraft=blankReport();firstDraft.ownerId=currentUser.id;db.reports.push(firstDraft);db.currentId=firstDraft.id;
   $('appRoot').hidden=false;setStatus();render();renderCatalog();renderHistory();setView(getSavedView(),true);
   if(cloudReady)startRealtime();
