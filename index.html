@@ -2803,6 +2803,61 @@ body.app-menu-view .cc-tool-heading p{
  }
 }
 </style>
+
+<style id="login-brand-card-alignment-v1">
+/* Hanya header logo pada halaman login: kartu selebar kartu password. */
+body.login-view main>.welcome-brand{
+  display:grid!important;
+  grid-template-columns:76px minmax(0,1fr)!important;
+  grid-template-areas:"logo brand-title" "logo info"!important;
+  align-items:center!important;column-gap:13px!important;row-gap:3px!important;
+  width:min(440px,calc(100% - 4px))!important;
+  margin:0 auto 14px!important;padding:12px 16px!important;
+  box-sizing:border-box!important;border:1px solid rgba(132,210,255,.55)!important;
+  border-radius:22px!important;background:rgba(3,28,82,.84)!important;
+  box-shadow:0 12px 32px rgba(0,12,48,.28),inset 0 1px rgba(255,255,255,.08)!important;
+  backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+  text-align:left!important;
+}
+body.login-view main>.welcome-brand .welcome-logo{
+  grid-area:logo!important;justify-self:center!important;align-self:center!important;
+  width:76px!important;height:64px!important;min-width:76px!important;margin:0!important;
+  padding:5px!important;display:grid!important;place-items:center!important;
+  box-sizing:border-box!important;border:1px solid rgba(75,211,255,.8)!important;
+  border-radius:16px!important;background:linear-gradient(145deg,rgba(12,91,180,.8),rgba(4,35,95,.92))!important;
+}
+body.login-view main>.welcome-brand .welcome-logo img{
+  width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;
+}
+body.login-view main>.welcome-brand .cc-brand-copy{
+  grid-area:brand-title!important;align-self:center!important;justify-self:stretch!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  min-width:0!important;margin:0!important;text-align:left!important;gap:4px!important;
+}
+body.login-view main>.welcome-brand .cc-brand-copy strong{
+  margin:0!important;text-align:left!important;font-size:clamp(19px,5vw,27px)!important;
+  line-height:1.05!important;white-space:nowrap!important;
+}
+body.login-view main>.welcome-brand .cc-brand-copy small{
+  display:block!important;text-align:left!important;font-size:clamp(7px,1.9vw,9px)!important;
+  line-height:1.2!important;letter-spacing:.15em!important;white-space:nowrap!important;
+}
+body.login-view main>.welcome-brand .welcome-info{
+  grid-area:info!important;grid-column:2!important;align-self:center!important;
+  width:100%!important;margin:0!important;padding:0!important;text-align:left!important;
+}
+body.login-view main>.welcome-brand #welcomeDateTime{
+  text-align:left!important;white-space:nowrap!important;
+}
+@media(max-width:680px){
+ body.login-view main>.welcome-brand{
+  grid-template-columns:58px minmax(0,1fr)!important;column-gap:11px!important;
+  width:min(440px,100%)!important;padding:11px 13px!important;
+ }
+ body.login-view main>.welcome-brand .welcome-logo{width:58px!important;height:58px!important;min-width:58px!important}
+}
+</style>
+
 </head>
 <body class="app-booting login-view">
 <main>
