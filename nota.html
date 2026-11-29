@@ -978,7 +978,7 @@ async function saveInvoice(){const btn=$('saveBtn');btn.disabled=true;btn.textCo
  await CCOfflineStore.enqueue({scope:'nota',table:'service_records',action:'upsert',recordId:inv.id,values:row,recordType:'invoice'});
  replaceInvoices([...invoices.filter(x=>String(x.id)!==String(inv.id)),inv]);await CCOfflineStore.putSnapshot('nota-invoices',invoices);
  currentId=inv.id;renderInvoices();
- if(navigator.onLine){await syncNotaQueue();note('Nota tersimpan dan tersinkron ke database online.')}
+ if(navigator.onLine){const synced=await syncNotaQueue();note(synced?'Nota tersimpan dan tersinkron ke database online.':'Nota tersimpan lokal · sinkronisasi masih tertunda.',true)}
  else note('Nota tersimpan di perangkat · otomatis disinkronkan saat internet kembali.',true);
  }catch(e){note('Tidak dapat menyimpan nota: '+e.message,false)}finally{btn.disabled=false;btn.textContent='Simpan Nota'}}
 function openInvoice(id,autoPrint){
@@ -1040,6 +1040,7 @@ async function syncNotaQueue(){
    await CCOfflineStore.removeOp(op.opId);
   }catch(e){console.warn('Antrean nota menunggu sinkronisasi:',e);break}
  }
+ return (await CCOfflineStore.listOps('nota')).length===0;
 }
 async function loadData(){
  let {data:sessionData,error:se}=await sb.auth.getSession();if(se)throw se;user=sessionData.session?.user;
