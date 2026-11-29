@@ -1946,7 +1946,7 @@ async function loadCloud(){
 async function refreshCloudHistory(){
   if(!cloudReady)return;
   var rr=await sb.from('reports').select('id,owner_id,payload,created_at,updated_at').order('created_at',{ascending:false});if(rr.error){console.error(rr.error);return}
-  var merged=(rr.data||[]).map(function(row){
+  var merged=(rr.data||[]).filter(function(row){return !cloudDeleted[String(row.id)]}).map(function(row){
     var remote=normReport(row.payload)||blankReport();remote.id=row.id;remote.ownerId=row.owner_id;remote.createdAt=+remote.createdAt||Date.parse(row.created_at)||(remote.date?new Date(remote.date+'T00:00:00').getTime():0)||Date.now();remote.updatedAt=+remote.updatedAt||Date.parse(row.updated_at)||Date.now();remote._cloudUpdatedAt=row.updated_at;
     return cloudPending[remote.id]?(db.reports.find(function(x){return x.id===remote.id})||remote):remote;
   });
@@ -1969,6 +1969,11 @@ function startRealtime(){
     })
     .subscribe(function(status){if(status==='SUBSCRIBED'&&currentProfile)$('status').textContent=(currentProfile.display_name||currentUser.email||'Pengguna')+' · '+(currentProfile.role==='admin'?'Admin':'Teknisi')+' · Realtime aktif'});
 }
+var cloudRefreshTimer=null;
+function scheduleCloudRefresh(){if(!cloudReady||!currentUser||!navigator.onLine)return;clearTimeout(cloudRefreshTimer);cloudRefreshTimer=setTimeout(function(){refreshCloudHistory()},250)}
+window.addEventListener('online',scheduleCloudRefresh);
+window.addEventListener('focus',scheduleCloudRefresh);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)scheduleCloudRefresh()});
 async function enterApp(user){
   currentUser=user;
   try{await loadCloud();var firstDraft=blankReport();firstDraft.ownerId=currentUser.id;db.reports.push(firstDraft);db.currentId=firstDraft.id;$('appRoot').hidden=false;setStatus();render();renderCatalog();renderHistory();setView(getSavedView(),true);startRealtime()}
