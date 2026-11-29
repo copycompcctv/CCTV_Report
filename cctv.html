@@ -1937,31 +1937,8 @@ async function loadCloud(){
     x._cloudUpdatedAt=row.updated_at;
     return x;
   }
-  if(rr.data&&rr.data.length){
-    var remoteIds=new Set(rr.data.map(function(row){return row.id}));
-    var missingLocal=local.reports.filter(function(x){return x.saved!==false&&!remoteIds.has(x.id)});
-    if(missingLocal.length){
-      var imported=await sb.from('reports').upsert(missingLocal.map(cloudRow),{onConflict:'id',ignoreDuplicates:true});
-      if(imported.error)throw imported.error;
-      var refreshed=await sb.from('reports').select('id,owner_id,payload,created_at,updated_at').order('created_at',{ascending:false});
-      if(refreshed.error)throw refreshed.error;
-      rr.data=refreshed.data||[];
-    }
-    db.reports=rr.data.map(mapReportRow);
-    db.currentId=db.reports.some(function(x){return x.id===local.currentId})?local.currentId:db.reports[0].id;
-  }else{
-    db.reports=(currentProfile.role==='admin'&&hadLocalDb?local.reports.filter(function(x){return x.saved!==false}):[]).map(function(x){x.ownerId=currentUser.id;return x});
-    if(!db.reports.length)db.reports=[blankReport()];
-    db.currentId=db.reports.some(function(x){return x.id===local.currentId})?local.currentId:db.reports[0].id;
-    if(db.reports.some(function(x){return x.saved!==false})){
-      var initial=await sb.from('reports').upsert(db.reports.filter(function(x){return x.saved!==false}).map(cloudRow),{onConflict:'id',ignoreDuplicates:true});
-      if(initial.error)throw initial.error;
-      var firstFetch=await sb.from('reports').select('id,owner_id,payload,created_at,updated_at').order('created_at',{ascending:false});
-      if(firstFetch.error)throw firstFetch.error;
-      db.reports=(firstFetch.data||[]).map(mapReportRow);
-      if(!db.reports.length)db.reports=[blankReport()];
-    }
-  }
+  db.reports=(rr.data||[]).map(mapReportRow);
+  db.currentId=db.reports.some(function(x){return x.id===local.currentId})?local.currentId:(db.reports[0]?db.reports[0].id:null);
   if(ss.data){db.catalog=mergeCatalog(Array.isArray(ss.data.catalog)?ss.data.catalog:db.catalog);db.jobTypes=mergeJobTypes(Array.isArray(ss.data.job_types)?ss.data.job_types:db.jobTypes);db.kop=normKop(ss.data.kop);db.lastTech=str(ss.data.last_tech)}
   else{var initSettings=await sb.from('user_settings').upsert({user_id:currentUser.id,catalog:db.catalog,job_types:db.jobTypes,kop:db.kop,last_tech:db.lastTech||''},{onConflict:'user_id'});if(initSettings.error)throw initSettings.error}
   cloudReady=true;try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
@@ -1969,13 +1946,12 @@ async function loadCloud(){
 async function refreshCloudHistory(){
   if(!cloudReady)return;
   var rr=await sb.from('reports').select('id,owner_id,payload,created_at,updated_at').order('created_at',{ascending:false});if(rr.error){console.error(rr.error);return}
-  var local=db.reports.slice(),merged=(rr.data||[]).map(function(row){
+  var merged=(rr.data||[]).map(function(row){
     var remote=normReport(row.payload)||blankReport();remote.id=row.id;remote.ownerId=row.owner_id;remote.createdAt=+remote.createdAt||Date.parse(row.created_at)||(remote.date?new Date(remote.date+'T00:00:00').getTime():0)||Date.now();remote.updatedAt=+remote.updatedAt||Date.parse(row.updated_at)||Date.now();remote._cloudUpdatedAt=row.updated_at;
-    var old=local.filter(function(x){return x.id===remote.id})[0];return old&&cloudPending[remote.id]?old:remote;
+    return cloudPending[remote.id]?(db.reports.find(function(x){return x.id===remote.id})||remote):remote;
   });
-  local.forEach(function(old){if(!cloudDeleted[old.id]&&!merged.some(function(x){return x.id===old.id})&&old.updatedAt>Date.now()-12000)merged.push(old)});
-  db.reports=merged;if(!db.reports.length)db.reports=[blankReport()];
-  if(!db.reports.some(function(x){return x.id===db.currentId}))db.currentId=db.reports[0].id;
+  db.reports=merged;
+  if(!db.reports.some(function(x){return x.id===db.currentId}))db.currentId=db.reports[0]?db.reports[0].id:null;
   try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
   renderHistory();if(view==='isi')render();
 }
