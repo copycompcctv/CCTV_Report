@@ -118,7 +118,7 @@ textarea::placeholder{color:#829fbe}
     try{
       var sessionResult=await sb.auth.getSession();var session=sessionResult.data&&sessionResult.data.session;
       if(!session)throw new Error('Sesi login tidak ditemukan. Kembali ke menu utama dan masuk lagi.');
-      var result=await sb.functions.invoke('coco-ai',{body:{messages:messages.slice(-16)}});
+      var result=await sb.functions.invoke('coco-ai',{body:{messages:messages.slice(-16)},headers:{Authorization:'Bearer '+session.access_token}});
       if(result.error){
         var detail='';
         try{detail=(await result.error.context.json()).error||''}catch(_){}
