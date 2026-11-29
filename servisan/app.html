@@ -630,19 +630,28 @@ async function queueServisanRecord(kind,item,isNew){
  const previous=ops.filter(op=>op.kind===kind&&String(op.recordId)===recordId);
  let preserveNew=!!isNew;
  for(const op of previous){if(op.action==='upsert'&&op.isNew)preserveNew=true;await CCOfflineStore.removeOp(op.opId)}
- await CCOfflineStore.enqueue({scope:'servisan',table:'service_records',action:'upsert',kind,recordId,values:item,isNew:preserveNew});
+ const queuedValues={...item,clientMutationId:(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('cc-'+Date.now()+'-'+Math.random().toString(36).slice(2))};
+ await CCOfflineStore.enqueue({scope:'servisan',table:'service_records',action:'upsert',kind,recordId,values:queuedValues,isNew:preserveNew});
 }
 async function syncServisanQueue(){
  if(!navigator.onLine||!cloudReady)return;
  const ops=await CCOfflineStore.listOps('servisan');
  for(const op of ops){try{
   if(op.action==='upsert'){
-   const saved=await saveCloudRecord(op.kind,op.values,!!op.isNew);
+   let saved=null;
+   if(op.isNew&&op.values.clientMutationId){
+    const found=await sb.from('service_records').select('id,record_type,payload,updated_at').eq('record_type',op.kind).eq('payload->>clientMutationId',op.values.clientMutationId).maybeSingle();
+    if(found.error)throw found.error;
+    if(found.data)saved={...found.data.payload,_cloudUpdatedAt:found.data.updated_at};
+   }
+   if(!saved)saved=await saveCloudRecord(op.kind,op.values,!!op.isNew);
    const list=op.kind==='service'?jobs:orders;const index=list.findIndex(x=>String(x.id)===String(op.recordId));
    if(index>=0)list.splice(index,1);
    list.unshift(saved);
   }else if(op.action==='delete'){
-   await deleteCloudRow(op.kind,op.values);
+   const existing=await sb.from('service_records').select('id').eq('id',op.kind+':'+String(op.recordId)).maybeSingle();
+   if(existing.error)throw existing.error;
+   if(existing.data)await deleteCloudRow(op.kind,op.values);
    const list=op.kind==='service'?jobs:orders;const index=list.findIndex(x=>String(x.id)===String(op.recordId));if(index>=0)list.splice(index,1);
   }
   localStorage.setItem(KEY,JSON.stringify(jobs));localStorage.setItem(ORDER_KEY,JSON.stringify(orders));
