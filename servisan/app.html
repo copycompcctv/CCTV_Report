@@ -657,6 +657,7 @@ async function syncServisanQueue(){
   localStorage.setItem(KEY,JSON.stringify(jobs));localStorage.setItem(ORDER_KEY,JSON.stringify(orders));
   await CCOfflineStore.removeOp(op.opId);
  }catch(e){console.warn('Antrean Manajemen Servis tertunda:',e);break}}
+ await applyPendingServisanOps();
  render();renderOrders();
  return (await CCOfflineStore.listOps('servisan')).length===0;
 }
