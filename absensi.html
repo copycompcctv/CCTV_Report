@@ -440,5 +440,8 @@ async function init(){
  }
 }
 init();
+const refreshPageData=()=>{if(!navigator.onLine)return;if(PAGE==='schedule')loadSchedules();else loadAttendance()};
+window.addEventListener('online',refreshPageData);window.addEventListener('focus',refreshPageData);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPageData()});
 })();
 </script></body></html>
