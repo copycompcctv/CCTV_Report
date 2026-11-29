@@ -58,14 +58,14 @@ def ipconfig_details():
         return None, None
     gateway = None
     mask = None
-    for block in re.split(r"\\n\\s*\\n", raw):
+    for block in re.split(r"\n\s*\n", raw):
         if current not in block:
             continue
         for line in block.splitlines():
-            m = re.search(r"Default Gateway[ .]*:\\s*([0-9.]+)", line, re.I)
+            m = re.search(r"Default Gateway[ .]*:\s*([0-9.]+)", line, re.I)
             if m and m.group(1) and m.group(1) != "0.0.0.0":
                 gateway = m.group(1)
-            m = re.search(r"Subnet Mask[ .]*:\\s*([0-9.]+)", line, re.I)
+            m = re.search(r"Subnet Mask[ .]*:\s*([0-9.]+)", line, re.I)
             if m:
                 mask = m.group(1)
         break
