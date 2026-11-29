@@ -99,7 +99,12 @@ textarea::placeholder{color:#829fbe}
   var KEY='sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn';
   var sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   var chat=document.getElementById('chat'),form=document.getElementById('composer'),input=document.getElementById('prompt'),send=document.getElementById('send'),notice=document.getElementById('notice');
-  var messages=[],busy=false,storageKey='cc_coco_ai_chat_v1';
+  var messages=[],busy=false,userId=null,channel=null,reloadTimer=null;
+  var legacyStorageKey='cc_coco_ai_chat_v1';
+  function uuid(){
+    if(window.crypto&&typeof window.crypto.randomUUID==='function')return window.crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)});
+  }
   function addBubble(role,text){
     var row=document.createElement('div');row.className='msg '+(role==='user'?'user':'assistant');
     var avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=role==='user'?'K':'C';
@@ -108,38 +113,129 @@ textarea::placeholder{color:#829fbe}
   }
   function showNotice(text){notice.textContent=text;notice.classList.add('show')}
   function hideNotice(){notice.textContent='';notice.classList.remove('show')}
-  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(messages.slice(-30)))}catch(_){}}
-  function restore(){try{var saved=JSON.parse(localStorage.getItem(storageKey)||'[]');if(Array.isArray(saved)&&saved.length){messages=saved.filter(function(m){return m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string'}).slice(-30);chat.innerHTML='';messages.forEach(function(m){addBubble(m.role,m.content)})}}catch(_){}}
   function setBusy(v){busy=v;send.disabled=v;input.disabled=v;send.textContent=v?'…':'➤'}
+  function renderMessages(){
+    chat.innerHTML='';
+    if(!messages.length){
+      addBubble('assistant','Aku siap bantu. Ceritakan masalah atau pekerjaan yang sedang kamu tangani. Kalau ada gejala, tipe perangkat, atau pesan error, sertakan juga supaya analisisnya lebih tepat.');
+      return;
+    }
+    messages.forEach(function(m){addBubble(m.role,m.content)});
+  }
+  async function loadMessages(){
+    if(!userId)return;
+    var result=await sb.from('coco_ai_messages')
+      .select('id,role,content,created_at')
+      .eq('user_id',userId)
+      .order('created_at',{ascending:true})
+      .order('id',{ascending:true})
+      .limit(1000);
+    if(result.error)throw result.error;
+    messages=(result.data||[]).map(function(m){return {role:m.role,content:m.content,created_at:m.created_at,id:m.id}});
+    renderMessages();
+  }
+  async function importLegacyChat(){
+    var marker='cc_coco_ai_migrated_v1_'+userId;
+    if(localStorage.getItem(marker)==='1')return;
+    var old=[];
+    try{old=JSON.parse(localStorage.getItem(legacyStorageKey)||'[]')}catch(_){}
+    if(Array.isArray(old)&&old.length){
+      var rows=old.filter(function(m){
+        return m&&(m.role==='user'||m.role==='assistant')&&typeof m.content==='string'&&m.content.trim();
+      }).slice(-30).map(function(m){
+        return {user_id:userId,client_message_id:uuid(),role:m.role,content:m.content.trim().slice(0,5000)};
+      });
+      if(rows.length){
+        var saved=await sb.from('coco_ai_messages').upsert(rows,{onConflict:'user_id,client_message_id',ignoreDuplicates:true});
+        if(saved.error)throw saved.error;
+      }
+    }
+    localStorage.setItem(marker,'1');
+  }
+  function scheduleReload(){
+    if(reloadTimer)clearTimeout(reloadTimer);
+    reloadTimer=setTimeout(function(){
+      reloadTimer=null;
+      loadMessages().catch(function(){showNotice('Sinkronisasi Coco tertunda. Periksa koneksi internet lalu coba lagi.')});
+    },180);
+  }
+  function startRealtime(){
+    if(channel||!userId)return;
+    channel=sb.channel('coco-ai-chat-sync-'+userId)
+      .on('postgres_changes',{event:'*',schema:'public',table:'coco_ai_messages'},function(){scheduleReload()})
+      .subscribe(function(status){
+        if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+          if(channel){sb.removeChannel(channel);channel=null}
+          setTimeout(startRealtime,2500);
+        }
+      });
+  }
+  async function boot(){
+    var result=await sb.auth.getSession();
+    var session=result.data&&result.data.session;
+    if(!session){userId=null;showNotice('Sesi login belum aktif. Silakan kembali ke menu utama Copy Computer dan masuk terlebih dahulu.');return}
+    userId=session.user.id;
+    await importLegacyChat();
+    await loadMessages();
+    startRealtime();
+    hideNotice();
+  }
   async function submit(text){
     text=(text||'').trim();if(!text||busy)return;
-    hideNotice();messages.push({role:'user',content:text});addBubble('user',text);persist();input.value='';input.style.height='auto';setBusy(true);
-    var typing=addBubble('assistant','Coco sedang berpikir…');typing.parentElement.classList.add('typing');
+    hideNotice();setBusy(true);input.value='';input.style.height='auto';
     try{
       var sessionResult=await sb.auth.getSession();var session=sessionResult.data&&sessionResult.data.session;
       if(!session)throw new Error('Sesi login tidak ditemukan. Kembali ke menu utama dan masuk lagi.');
-      var result=await sb.functions.invoke('coco-ai',{body:{messages:messages.slice(-16)},headers:{Authorization:'Bearer '+session.access_token}});
+      if(!userId||userId!==session.user.id)await boot();
+      userId=session.user.id;
+      var userRow={user_id:userId,client_message_id:uuid(),role:'user',content:text};
+      var inserted=await sb.from('coco_ai_messages').insert(userRow);
+      if(inserted.error)throw inserted.error;
+      await loadMessages();
+      var result=await sb.functions.invoke('coco-ai',{
+        body:{messages:messages.slice(-16).map(function(m){return {role:m.role,content:m.content}})},
+        headers:{Authorization:'Bearer '+session.access_token}
+      });
       if(result.error){
         var detail='';
         try{detail=(await result.error.context.json()).error||''}catch(_){}
         throw new Error(detail||result.error.message||'Tidak dapat menghubungi layanan AI.');
       }
       if(!result.data||!result.data.answer)throw new Error('Jawaban Coco belum diterima. Coba lagi.');
-      typing.textContent=result.data.answer;typing.parentElement.classList.remove('typing');
-      messages.push({role:'assistant',content:result.data.answer});persist();
+      var assistantRow={user_id:userId,client_message_id:uuid(),role:'assistant',content:String(result.data.answer).slice(0,5000)};
+      var answerSaved=await sb.from('coco_ai_messages').insert(assistantRow);
+      if(answerSaved.error)throw answerSaved.error;
+      await loadMessages();
     }catch(e){
-      typing.parentElement.remove();
-      showNotice(e.message||'Terjadi gangguan. Silakan coba lagi.');
+      showNotice(e&&e.message?e.message:'Terjadi gangguan. Silakan coba lagi.');
+      loadMessages().catch(function(){});
     }finally{setBusy(false);input.focus();chat.scrollTop=chat.scrollHeight}
   }
   form.addEventListener('submit',function(e){e.preventDefault();submit(input.value)});
   input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
   input.addEventListener('input',function(){input.style.height='auto';input.style.height=Math.min(input.scrollHeight,130)+'px'});
   document.querySelectorAll('[data-prompt]').forEach(function(btn){btn.addEventListener('click',function(){submit(btn.getAttribute('data-prompt'))})});
-  document.getElementById('clear').addEventListener('click',function(){if(busy)return;messages=[];localStorage.removeItem(storageKey);chat.innerHTML='';addBubble('assistant','Percakapan baru dimulai. Ada yang bisa Coco bantu?');hideNotice()});
-  restore();
-  sb.auth.getSession().then(function(r){if(!r.data.session)showNotice('Sesi login belum aktif. Silakan kembali ke menu utama Copy Computer dan masuk terlebih dahulu.')});
+  document.getElementById('clear').addEventListener('click',async function(){
+    if(busy||!userId)return;
+    setBusy(true);hideNotice();
+    try{
+      var removed=await sb.from('coco_ai_messages').delete().eq('user_id',userId);
+      if(removed.error)throw removed.error;
+      messages=[];localStorage.removeItem(legacyStorageKey);renderMessages();
+    }catch(e){showNotice(e&&e.message?e.message:'Percakapan belum berhasil dihapus.')}
+    finally{setBusy(false)}
+  });
+  sb.auth.onAuthStateChange(function(event,session){
+    if(event==='SIGNED_OUT'){
+      if(channel){sb.removeChannel(channel);channel=null}
+      userId=null;messages=[];renderMessages();
+      showNotice('Sesi berakhir. Masuk kembali untuk menggunakan Coco AI.');
+    }else if(event==='SIGNED_IN'&&session){
+      boot().catch(function(e){showNotice(e&&e.message?e.message:'Riwayat Coco belum dapat dimuat.')});
+    }
+  });
+  boot().catch(function(e){showNotice(e&&e.message?e.message:'Riwayat Coco belum dapat dimuat. Periksa koneksi lalu coba lagi.')});
 })();
-</script>
+</script>>
 </body>
 </html>
