@@ -644,6 +644,8 @@ window.submitLeave=async name=>{
  await queueWork('attendance','technician_attendance','upsert',payload.attendance_date+'|'+name,payload,'attendance_date,technician_name');if(navigator.onLine)await syncWorkOps();await loadAttendance();
 };
 $('attendanceDate').addEventListener('change',loadAttendance);
+$('scheduleFilterDate').addEventListener('change',()=>{ $('allSchedules').classList.remove('is-active'); loadSchedules(); });
+$('allSchedules').addEventListener('click',()=>{ $('scheduleFilterDate').value=''; $('allSchedules').classList.add('is-active'); loadSchedules(); });
 
 const PAGE=location.pathname.endsWith('/absensi.html')?'attendance':'schedule';
 function setupSeparatePage(){
@@ -666,11 +668,12 @@ async function init(){
  if(!await guard())return;
  $('visitDate').value=today();$('visitTime').value='09:00 WIB';$('scheduleFilterDate').value=today();$('attendanceDate').value=today();prepareMultiScheduleForm();
  setupSeparatePage();if(PAGE==='schedule')loadSchedules();else loadAttendance();
-  sb.channel('work-pages-live-'+PAGE).on('postgres_changes',{event:'*',schema:'public',table:PAGE==='schedule'?'work_schedules':'technician_attendance'},()=>{if(PAGE==='schedule')loadSchedules();else loadAttendance()}).subscribe();
+  sb.channel('work-pages-live-'+PAGE).on('postgres_changes',{event:'*',schema:'public',table:PAGE==='schedule'?'work_schedules':'technician_attendance'},()=>{if(PAGE==='schedule')loadSchedules();else loadAttendance()}).subscribe((status,error)=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Realtime jadwal:',status,error||'')});
 }
 init();
 const refreshPageData=async()=>{if(!navigator.onLine)return;await syncWorkOps();if(PAGE==='schedule')loadSchedules();else loadAttendance()};
 window.addEventListener('online',refreshPageData);window.addEventListener('focus',refreshPageData);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPageData()});
+setInterval(()=>{if(navigator.onLine&&!document.hidden)refreshPageData().catch(e=>console.warn('Refresh jadwal tertunda:',e))},15000);
 })();
 </script></body></html>
