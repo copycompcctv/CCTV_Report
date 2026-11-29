@@ -6,12 +6,13 @@ import os
 import re
 import socket
 import subprocess
+import sys
 import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(sys._MEIPASS, "site") if getattr(sys, "frozen", False) else os.path.dirname(os.path.abspath(__file__))
 PORT = 8765
 COMMON_PORTS = [80, 443, 554, 8000, 8080, 37777, 34567, 22, 23]
 PRIVATE = (ipaddress.ip_network("10.0.0.0/8"), ipaddress.ip_network("172.16.0.0/12"), ipaddress.ip_network("192.168.0.0/16"))
