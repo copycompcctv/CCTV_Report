@@ -34,37 +34,41 @@ self.addEventListener('fetch', function (e) {
   var isStaticAsset = ['style', 'script', 'image', 'font'].indexOf(req.destination) >= 0;
   var useFastCache = isNavigation || isStaticAsset;
 
-  e.respondWith(
-    caches.open(CACHE).then(function (cache) {
-      function updateCache() {
-        return fetch(req, { cache: 'no-store' }).then(function (res) {
-          if (res && (res.ok || res.type === 'opaque')) {
-            return cache.put(req, res.clone()).then(function () { return res; });
-          }
-          return res;
-        });
-      }
-
-      if (useFastCache) {
+  if (useFastCache) {
+    // Jalankan pembaruan cache di latar belakang tanpa menahan tampilan dari cache.
+    var refreshPromise = caches.open(CACHE).then(function (cache) {
+      return fetch(req, { cache: 'no-store' }).then(function (res) {
+        if (res && (res.ok || res.type === 'opaque')) {
+          return cache.put(req, res.clone()).then(function () { return res; });
+        }
+        return res;
+      });
+    });
+    e.waitUntil(refreshPromise.catch(function () {}));
+    e.respondWith(
+      caches.open(CACHE).then(function (cache) {
         return cache.match(req, { ignoreSearch: true }).then(function (hit) {
-          if (hit) {
-            // Tampilkan salinan lokal seketika; perbarui cache diam-diam untuk pembukaan berikutnya.
-            var refresh = updateCache().catch(function () {});
-            e.waitUntil(refresh);
-            return hit;
-          }
-          return updateCache().catch(function () {
+          if (hit) return hit;
+          return refreshPromise.catch(function () {
             return isNavigation
               ? cache.match('./').then(function (rootHit) { return rootHit || cache.match('index.html'); })
               : Promise.reject(new Error('Aset belum tersedia di cache dan jaringan tidak dapat dijangkau.'));
           });
         });
-      }
+      })
+    );
+    return;
+  }
 
-      // Permintaan data/non-aset tetap memakai jaringan terlebih dahulu.
-      return updateCache().catch(function () {
+  // Permintaan data/non-aset tetap memakai jaringan terlebih dahulu.
+  e.respondWith(
+    caches.open(CACHE).then(function (cache) {
+      return fetch(req, { cache: 'no-store' }).then(function (res) {
+        if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
+        return res;
+      }).catch(function () {
         return cache.match(req, { ignoreSearch: true }).then(function (hit) {
-          return hit || (isNavigation ? cache.match('index.html') : Promise.reject(new Error('Jaringan tidak tersedia.')));
+          return hit || Promise.reject(new Error('Jaringan tidak tersedia.'));
         });
       });
     })
