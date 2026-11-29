@@ -940,13 +940,13 @@ body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
           <div class="card stack">
             <div><label class="lbl" for="nl">Nama Barang</label><input id="nl" autocomplete="off" placeholder="" value=""></div>
             <button type="button" class="btn" data-act="cat-add">Tambah Daftar</button>
+            <div id="cats" class="stack item-options-list"></div>
           </div>
           <div class="card stack">
             <div><label class="lbl" for="jobTypeName">Tambah Jenis Pekerjaan</label><input id="jobTypeName" autocomplete="off" placeholder="Masukkan jenis pekerjaan..."></div>
             <button type="button" class="btn" data-act="job-type-add">Tambah Daftar</button>
             <div id="jobTypes" class="stack item-options-list"></div>
           </div>
-          <div id="cats" class="stack item-options-list"></div>
           <details class="card">
             <summary>Kop PDF</summary>
             <div class="stack">
@@ -1326,7 +1326,7 @@ function loadDb(){
 var DEFAULT_JOB_TYPES=['Instalasi Listrik','Krimping Ulang','Pasang Kamera Baru','Pasang Ulang Kamera','Reset DVR','Servis DVR/NVR','Servis Kamera','Servis Lainnya','Setting Online ke HP'];
 function mergeJobTypes(items){var hidden=(Array.isArray(items)?items:[]).filter(function(x){return x&&x.hidden}).map(function(x){return String(x.label||'').trim().toLowerCase()});var all=DEFAULT_JOB_TYPES.filter(function(x){return hidden.indexOf(x.toLowerCase())<0}).map(function(label){return {label:label,builtin:true}});(Array.isArray(items)?items:[]).forEach(function(x){if(x&&typeof x==='object'&&!x.hidden&&String(x.label||'').trim())all.push({label:String(x.label).trim(),builtin:!!x.builtin})});var seen={};return all.filter(function(x){var k=x.label.toLowerCase();if(seen[k])return false;seen[k]=true;return true}).sort(function(a,b){return a.label.localeCompare(b.label,'id')})}
 var db=loadDb();
-var view='isi',armed=null,st=null,tt=null,deferred=null,pendingFiles={};
+var view='isi',armed=null,st=null,tt=null,deferred=null,pendingFiles={},itemOptionsOpen=false,jobTypesOpen=false;
 var VIEW_KEY='cc_cctv_active_view_v1';
 function getSavedView(){try{var v=localStorage.getItem(VIEW_KEY);return ['isi','riwayat','barang'].indexOf(v)>=0?v:'isi'}catch(e){return 'isi'}}
 var mq=window.matchMedia?window.matchMedia('(min-width: 960px)'):{matches:false};
@@ -1595,13 +1595,19 @@ function catRowHTML(c){
    +'<div class="catfoot">'+(c.kind==='qty'?'<label class="check"><input type="checkbox" id="cc-'+id+'" data-f="ccolon"'+(c.colon?' checked':'')+'><span>Titik dua</span></label>':'<span></span>')
    +'<button type="button" class="mini danger" data-act="cat-del">Hapus</button></div></div>';
 }
-function renderJobTypes(){var list=db.jobTypes||[];$('jobTypes').innerHTML='<div class="item-option-head"><strong>Daftar Jenis Pekerjaan</strong><span>'+list.length+' jenis</span></div><div class="item-option-search"><span class="item-option-search-icon" aria-hidden="true">⌕</span><input id="jobTypeSearch" type="search" placeholder="Cari jenis pekerjaan..." aria-label="Cari jenis pekerjaan"></div>'+list.map(function(x){return '<div class="item-option-row" data-search="'+esc(x.label.toLowerCase())+'"><div class="item-option-info"><strong>'+esc(x.label)+'</strong></div><button type="button" class="item-option-delete" data-act="job-type-del" data-option="'+esc(x.label)+'" aria-label="Hapus '+esc(x.label)+'" title="Hapus jenis pekerjaan">×</button></div>'}).join('');}
+function renderJobTypes(){
+  var list=db.jobTypes||[];
+  $('jobTypes').innerHTML='<div class="item-option-head"><strong>Daftar Jenis Pekerjaan</strong><div class="item-option-count"><span>'+list.length+' jenis</span><button type="button" class="mini" data-act="toggle-job-types" aria-expanded="'+jobTypesOpen+'">'+(jobTypesOpen?'Sembunyikan':'Lihat')+'</button></div></div>'
+    +'<div id="jobTypeList"'+(jobTypesOpen?'':' hidden')+'><div class="item-option-search"><span class="item-option-search-icon" aria-hidden="true">⌕</span><input id="jobTypeSearch" type="search" placeholder="Cari jenis pekerjaan..." aria-label="Cari jenis pekerjaan"></div>'
+    +list.map(function(x){return '<div class="item-option-row" data-search="'+esc(x.label.toLowerCase())+'"><div class="item-option-info"><strong>'+esc(x.label)+'</strong></div><button type="button" class="item-option-delete" data-act="job-type-del" data-option="'+esc(x.label)+'" aria-label="Hapus '+esc(x.label)+'" title="Hapus jenis pekerjaan">×</button></div>'}).join('')+'</div>';
+}
 function renderCatalog(){
   var options=getStructuredItemOptions(),hidden=(db.catalog||[]).filter(function(c){return c.hiddenItemOption}).length;
   $('cats').hidden=false;
-  $('cats').innerHTML='<div class="item-option-head"><strong>Daftar pilihan Item Barang</strong><span>'+options.length+' item</span></div><div class="item-option-search"><span class="item-option-search-icon" aria-hidden="true">⌕</span><input id="itemOptionSearch" type="search" placeholder="Cari item yang ingin dihapus..." aria-label="Cari item barang"></div>'
+  $('cats').innerHTML='<div class="item-option-head"><strong>Daftar pilihan Item Barang</strong><div class="item-option-count"><span>'+options.length+' item</span><button type="button" class="mini" data-act="toggle-item-options" aria-expanded="'+itemOptionsOpen+'">'+(itemOptionsOpen?'Sembunyikan':'Lihat')+'</button></div></div>'
+    +'<div id="itemOptionList"'+(itemOptionsOpen?'':' hidden')+'><div class="item-option-search"><span class="item-option-search-icon" aria-hidden="true">⌕</span><input id="itemOptionSearch" type="search" placeholder="Cari item yang ingin dihapus..." aria-label="Cari item barang"></div>'
     +options.map(function(label){var meta=(db.catalog||[]).filter(function(c){return !c.hiddenItemOption&&c.label.toLowerCase()===label.toLowerCase()})[0];var detail=meta?[meta.type,meta.note].filter(Boolean).join(' · '):'';return '<div class="item-option-row" data-search="'+esc((label+' '+detail).toLowerCase())+'"><div class="item-option-info"><strong>'+esc(label)+'</strong>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</div><button type="button" class="item-option-delete" data-act="item-option-del" data-option="'+esc(label)+'" aria-label="Hapus '+esc(label)+'" title="Hapus item">×</button></div>'}).join('')
-    +(hidden?'<button type="button" class="btn ghost restore-item-options" data-act="restore-item-options">Pulihkan item bawaan</button>':'');
+    +(hidden?'<button type="button" class="btn ghost restore-item-options" data-act="restore-item-options">Pulihkan item bawaan</button>':'')+'</div>';
   $('kn').value=db.kop.name;$('kt').value=db.kop.tag;$('ka').value=db.kop.addr;
 }
 
@@ -1790,20 +1796,23 @@ document.addEventListener('click',function(e){
       }catch(err){toast('Gagal menghapus lampiran: '+err.message)}})();break;
     }
     case 'pdf':sharePdf(b);break;
+    case 'toggle-item-options':{itemOptionsOpen=!itemOptionsOpen;renderCatalog();break;}
+    case 'toggle-job-types':{jobTypesOpen=!jobTypesOpen;renderJobTypes();break;}
     case 'cat-add':{
       var lab=$('nl').value.trim();if(!lab){toast('Isi nama barang dulu');focusEl('nl');break}
       if(getStructuredItemOptions().some(function(x){return x.toLowerCase()===lab.toLowerCase()})){toast('Nama item sudah ada di daftar');break}
       db.catalog.push({id:uid(),label:lab,type:'',note:'',kind:'qty',colon:true});
-      $('nl').value='';
+      $('nl').value='';itemOptionsOpen=true;
       (async function(){try{await persistCatalogSettings();renderCatalog();toast('Item ditambahkan dan disinkronkan')}catch(err){toast('Item tersimpan lokal, sinkronisasi gagal: '+err.message);renderCatalog()}})();break;
     }
     case 'job-type-add':{
       var jobName=$('jobTypeName').value.trim();if(!jobName){toast('Isi nama jenis pekerjaan dulu');focusEl('jobTypeName');break}
       if(db.jobTypes.some(function(x){return x.label.toLowerCase()===jobName.toLowerCase()})){toast('Jenis pekerjaan sudah ada di daftar');break}
-      db.jobTypes=mergeJobTypes(db.jobTypes.concat([{label:jobName,builtin:false}]));$('jobTypeName').value='';
+      db.jobTypes=mergeJobTypes(db.jobTypes.concat([{label:jobName,builtin:false}]));$('jobTypeName').value='';jobTypesOpen=true;
       (async function(){try{await persistCatalogSettings();renderJobTypes();if(view==='isi')render();toast('Jenis pekerjaan ditambahkan dan disinkronkan')}catch(err){toast('Tersimpan lokal, sinkronisasi gagal: '+err.message);renderJobTypes()}})();break;
     }
     case 'job-type-del':{
+      jobTypesOpen=true;
       var jobLabel=b.dataset.option||'';if(!jobLabel)break;
       if(!confirm('Hapus jenis pekerjaan \"'+jobLabel+'\" dari daftar pilihan? Laporan yang sudah tersimpan tidak berubah.'))break;
       var builtin=DEFAULT_JOB_TYPES.some(function(x){return x.toLowerCase()===jobLabel.toLowerCase()});
@@ -1812,6 +1821,7 @@ document.addEventListener('click',function(e){
       (async function(){try{await persistCatalogSettings();renderJobTypes();if(view==='isi')render();toast('Jenis pekerjaan dihapus dari daftar pilihan')}catch(err){toast('Gagal sinkronisasi: '+err.message)}})();break;
     }
     case 'item-option-del':{
+      itemOptionsOpen=true;
       var optionLabel=b.dataset.option||'';if(!optionLabel)break;
       if(!confirm('Hapus item "'+optionLabel+'" dari daftar pilihan? Laporan yang sudah tersimpan tidak berubah.'))break;
       var isDefault=isBuiltinItemOption(optionLabel);
@@ -2056,6 +2066,15 @@ $('logoutBtn').addEventListener('click',async function(){
 
 
 </body>
+
+<style id="compact-catalog-list-style">
+#v-barang .item-option-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+#v-barang .item-option-count{display:flex!important;align-items:center!important;gap:8px!important;flex:0 0 auto!important}
+#v-barang .item-option-count .mini{min-height:34px!important;padding:5px 13px!important;font-size:13px!important;font-weight:700!important}
+#v-barang #itemOptionList[hidden],#v-barang #jobTypeList[hidden]{display:none!important}
+#v-barang #itemOptionList,#v-barang #jobTypeList{display:grid;gap:7px;margin-top:6px}
+@media(max-width:700px){#v-barang .item-option-count{gap:6px!important}#v-barang .item-option-count .mini{min-height:32px!important;padding:4px 11px!important;font-size:12px!important}}
+</style>
 </html>
 
 <style>
