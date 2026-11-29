@@ -340,7 +340,7 @@ function renderPerson(name,row,selectedDate){
  return '<article class="person"><div class="person-head"><div class="avatar">'+userIcon+'</div><div><div class="person-name">'+name+'</div><div class="person-sub">'+status+'</div></div></div>'+action+'</article>';
 }
 let historyRows=[],currentUserId=null;
-async function syncAttendanceOps(){if(!navigator.onLine||!currentUserId)return;const ops=await CCOfflineStore.listOps('attendance');for(const op of ops){try{const {error}=await db.from('technician_attendance').upsert(op.values,{onConflict:'attendance_date,technician_name'});if(error)throw error;await CCOfflineStore.removeOp(op.opId)}catch(e){console.warn('Antrean absensi menunggu sinkronisasi:',e);break}}}
+async function syncAttendanceOps(){if(!navigator.onLine||!currentUserId)return false;const ops=await CCOfflineStore.listOps('attendance');for(const op of ops){try{const {error}=await db.from('technician_attendance').upsert(op.values,{onConflict:'attendance_date,technician_name'});if(error)throw error;await CCOfflineStore.removeOp(op.opId)}catch(e){console.warn('Antrean absensi menunggu sinkronisasi:',e);break}}return (await CCOfflineStore.listOps('attendance')).length===0}
 async function queueAttendance(values){await CCOfflineStore.enqueue({scope:'attendance',table:'technician_attendance',action:'upsert',recordId:values.attendance_date+'|'+values.technician_name,values,conflict:'attendance_date,technician_name'})}
 function renderHistory(rows,selectedDate){
  const sorted=[...rows].sort((a,b)=>TECHNICIANS.indexOf(a.technician_name)-TECHNICIANS.indexOf(b.technician_name));
