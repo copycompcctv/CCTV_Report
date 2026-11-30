@@ -428,9 +428,9 @@ async function loadJeparaWeather(){var temp=document.getElementById('weatherTemp
 
 var URL='https://ogolkyowgvypstjmxxde.supabase.co',KEY='sb_publishable_8NQAMLU4WhrHfn5nwf4gjQ_rr9egknn',EMAIL='cctv@copycomputer.app';
 var sb=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,experimental:{passkey:true}}});window.CC_TechSupabase=sb;
-var login=$('loginPanel'),menu=$('menuPanel'),form=$('welcomeForm'),msg=$('welcomeMessage'),pass=$('welcomePassword');
+var login=$('loginPanel'),menu=$('menuPanel'),moduleHost=$('ccModuleHost'),form=$('welcomeForm'),msg=$('welcomeMessage'),pass=$('welcomePassword');
 function $(id){return document.getElementById(id)}
-function showLogin(message){document.body.classList.remove('app-booting','app-menu-view');document.body.classList.add('login-view');login.hidden=false;menu.hidden=true;msg.textContent=message||'';pass.value=''}
+function showLogin(message){document.body.classList.remove('app-booting','app-menu-view','cc-module-open');document.body.classList.add('login-view');if(moduleHost)moduleHost.hidden=true;login.hidden=false;menu.hidden=true;msg.textContent=message||'';pass.value=''}
 var IDLE_LIMIT=5*60*1000,lastTouch=0,locking=false;
 var menuChatUnreadTimer=null,menuChatUnreadBusy=false;
 async function refreshMenuChatUnread(){if(menuChatUnreadBusy||!sb)return;menuChatUnreadBusy=true;try{var result=await sb.rpc('staff_service_chat_unread_counts');if(result.error)throw result.error;var total=(result.data||[]).reduce(function(sum,row){return sum+(Number(row.unread_count)||0)},0);var badge=$('menuChatUnreadBadge');if(badge){badge.textContent=total>99?'99+':String(total);badge.hidden=total<=0}}catch(e){console.warn('Penghitung chat menu utama:',e)}finally{menuChatUnreadBusy=false}}
@@ -973,7 +973,7 @@ window.addEventListener('online',refresh);
  }
  document.querySelectorAll('#menuPanel a[href="./cctv.html"],#menuPanel a[href="cctv.html"]').forEach(function(a){a.addEventListener('click',openCctv)});
  document.querySelector('.cc-bottom-nav a[href="#menuPanel"]')?.addEventListener('click',goHome);
- window.addEventListener('message',function(ev){if(ev.origin!==location.origin)return;if(ev.data&&ev.data.type==='cc-dashboard-home')goHome()});
+ window.addEventListener('message',function(ev){if(ev.origin!==location.origin)return;if(ev.data&&ev.data.type==='cc-dashboard-home')goHome();if(ev.data&&ev.data.type==='cc-dashboard-auth-required'){var lock=document.getElementById('lockButton');if(lock)lock.click()}});
 })();
 </script>
 </body>
