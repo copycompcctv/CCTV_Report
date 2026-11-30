@@ -32,6 +32,44 @@
 
 
 
+
+/* COPY COMPUTER APP — standar grid dashboard terkunci */
+@media(min-width:761px){
+  body.app-menu-view .welcome-brand{padding-left:32px!important}
+  body.app-menu-view .menu-toolbar{right:42px!important}
+}
+#menuPanel>.menu,
+.cc-tool-grid,
+#techZone .tz-grid{
+  column-gap:12px!important;
+  row-gap:12px!important;
+  grid-auto-rows:1fr;
+}
+#menuPanel>.menu>.module{
+  box-sizing:border-box;
+  height:86px;
+  min-height:86px;
+  align-items:center;
+}
+#menuPanel>.menu>.module>.symbol,
+#menuPanel>.menu>.module>span:not(.symbol){
+  align-self:center;
+}
+.cc-tool-card{box-sizing:border-box;min-height:65px;align-items:center}
+#menuPanel>.menu>.module .symbol{display:grid;place-items:center;flex:none}
+.cc-home-panels{column-gap:12px!important;row-gap:12px!important;align-items:stretch}
+.cc-home-panel{min-width:0;height:100%;box-sizing:border-box}
+@media(max-width:760px){
+  #menuPanel>.menu,
+  .cc-tool-grid,
+  #techZone .tz-grid,
+  .cc-home-panels{
+    column-gap:10px!important;
+    row-gap:10px!important;
+  }
+  #menuPanel>.menu>.module{height:67px;min-height:67px}
+}
+
 </style>
 
 
