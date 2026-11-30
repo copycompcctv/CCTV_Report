@@ -1,7 +1,7 @@
 /* Service worker: membuat aplikasi bisa dibuka tanpa sinyal.
    Naikkan angka versi di bawah setiap kali index.html diubah, supaya HP mengambil versi baru. */
-var CACHE = 'copy-computer-app-v181';
-var SHELL = ['./', 'index.html', 'coco-ai.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo-copy-computer.PNG', 'copycomputer-tech-bg.jpg', 'assets/backgrounds/app-background.webp', 'assets/backgrounds/app-background-mobile.png', 'page-refresh.css', 'cctv.html', 'servisan/index.html', 'servisan/app.html', 'servisan/manifest.webmanifest', 'nota.html', 'operasional.html', 'jadwal.html', 'absensi.html', 'tools-pekerjaan.html', 'offline-sync.js', 'cek-servisan.html'];
+var CACHE = 'copy-computer-app-v182';
+var SHELL = ['./', 'index.html', 'coco-ai.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'logo-copy-computer.PNG', 'copycomputer-tech-bg.jpg', 'assets/backgrounds/app-background.webp', 'assets/backgrounds/app-background-mobile.png', 'page-refresh.css', 'cctv.html', 'servisan/index.html', 'servisan/app.html', 'servisan/manifest.webmanifest', 'nota.html', 'operasional.html', 'jadwal.html', 'absensi.html', 'tools-pekerjaan.html', 'offline-sync.js', 'cek-servisan.html', 'tools-teknis.html', 'troubleshooting.html', 'kalkulator-teknis.html', 'poe-power-calculator.html', 'ping-port-test.html', 'ip-subnet-calculator.html', 'ip-gateway-finder.html', 'ip-scanner.html', 'tiandy-discovery.html', 'hikvision-discovery.html', 'hdd-cctv-calculator.html', 'bandwidth-calculator.html'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
