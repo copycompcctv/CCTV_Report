@@ -2175,12 +2175,16 @@ $('logoutBtn').addEventListener('click',async function(){
       await enterApp(session.data.session.user);
     }else{
       sessionStorage.removeItem('cc_app_unlocked');
-      location.replace('./');
+      if(new URLSearchParams(location.search).get('embed')==='dashboard'){
+        window.parent.postMessage({type:'cc-dashboard-auth-required',message:'Sesi aplikasi berakhir. Masukkan password kembali.'},location.origin);
+      }else{location.replace('./')}
     }
   }catch(e){
     console.error('Session CCTV:',e);
     sessionStorage.removeItem('cc_app_unlocked');
-    location.replace('./');
+    if(new URLSearchParams(location.search).get('embed')==='dashboard'){
+      window.parent.postMessage({type:'cc-dashboard-auth-required',message:'Sesi aplikasi perlu diperiksa. Masukkan password kembali.'},location.origin);
+    }else{location.replace('./')}
   }
 })();
 
