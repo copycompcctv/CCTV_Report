@@ -101,3 +101,37 @@ body:has(.shell) .hero p{color:var(--cc-muted)!important}
  .cc-summary-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #techZone .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Desktop dashboard alignment: one shared content column for brand and all panels */
+@media (min-width: 1100px) {
+  body.app-menu-view main {
+    width: min(1500px, calc(100% - 56px)) !important;
+    max-width: 1500px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  body.app-menu-view .welcome-brand,
+  body.app-menu-view #menuPanel,
+  body.app-menu-view #menuPanel > .menu,
+  body.app-menu-view .cc-coco-banner,
+  body.app-menu-view .cc-home-panels,
+  body.app-menu-view .cc-more-heading,
+  body.app-menu-view .cc-tool-group,
+  body.app-menu-view .cc-tech-group,
+  body.app-menu-view #techZone {
+    width: 100% !important;
+    max-width: none !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  body.app-menu-view .cc-home-panels {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch;
+  }
+  body.app-menu-view .cc-home-panel {
+    min-width: 0;
+  }
+}
+
