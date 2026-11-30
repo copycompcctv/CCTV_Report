@@ -793,6 +793,34 @@ body .status-card{
  body .status-brand-title span{font-size:7px!important}
 }
 </style>
+
+<style id="cc-status-inputs-clean-white-v1">
+/* Kolom isian saja dibuat putih bersih; kartu dan tombol tidak diubah. */
+body .status-card input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+body .status-card textarea,
+body .status-card select{
+  background:#fff!important;
+  background-image:none!important;
+  color:#18345f!important;
+  -webkit-text-fill-color:#18345f!important;
+  caret-color:#1768e8!important;
+  border:1px solid #d7e0ec!important;
+  box-shadow:0 0 0 2px rgba(23,104,232,.06)!important;
+}
+body .status-card input::placeholder,
+body .status-card textarea::placeholder{
+  color:#8492a6!important;
+  -webkit-text-fill-color:#8492a6!important;
+  opacity:1!important;
+}
+body .status-card input:focus,
+body .status-card textarea:focus,
+body .status-card select:focus{
+  border-color:#78aaf4!important;
+  box-shadow:0 0 0 3px rgba(23,104,232,.12)!important;
+  outline:none!important;
+}
+</style>
 </head><body>
 <main class="status-main">
 <section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
