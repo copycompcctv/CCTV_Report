@@ -234,6 +234,19 @@ main{position:relative;width:min(1160px,100%);max-width:1160px;margin:0 auto!imp
  display:block!important;width:100%!important;white-space:nowrap!important;
  text-align:justify!important;text-align-last:justify!important;
 }
+
+/* Revert equal-width stretching; keep left alignment and reduce subtitle size only. */
+.welcome-brand .cc-brand-copy{width:auto!important;max-width:100%!important}
+.welcome-brand .cc-brand-copy strong{
+ width:auto!important;text-align:left!important;text-align-last:auto!important;
+}
+.welcome-brand .cc-brand-copy small{
+ width:auto!important;font-size:7px!important;letter-spacing:.09em!important;
+ text-align:left!important;text-align-last:auto!important;
+}
+@media(max-width:760px){
+ .welcome-brand .cc-brand-copy small{font-size:6.5px!important;letter-spacing:.08em!important}
+}
 </style>
 </head>
 <body class="app-booting login-view">
