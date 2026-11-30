@@ -81,3 +81,12 @@ body:has(.shell) .hero p{color:var(--cc-muted)!important}
 .avatar{background:#edf3fc!important;color:var(--cc-blue-dark)!important;border:1px solid var(--cc-line)!important}
 .composer,.input-area,.chat-input-wrap{background:#fff!important;border:1px solid var(--cc-line)!important;border-radius:14px!important;box-shadow:0 2px 8px rgba(22,39,64,.035)!important}
 .composer textarea,.input-area textarea,.chat-input-wrap textarea{background:#fff!important;color:var(--cc-ink)!important}
+
+/* Shared token aliases for older page components */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+ --bg:var(--cc-bg);--surface:var(--cc-surface);--surface2:var(--cc-surface-soft);
+ --ink:var(--cc-ink);--navy:var(--cc-ink);--muted:var(--cc-muted);
+ --line:var(--cc-line);--blue:var(--cc-blue);--teal:var(--cc-blue);
+ --accent:var(--cc-blue);--accent-soft:var(--cc-blue-soft);--soft:var(--cc-blue-soft);
+ --cyan:var(--cc-blue);color-scheme:light;
+}
