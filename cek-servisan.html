@@ -720,6 +720,21 @@ body .status-brand-title span{
  text-align:justify!important;text-align-last:justify!important;
 }
 </style>
+
+<style id="cc-brand-subtitle-smaller-v3">
+/* Revert equal-width stretching; keep left alignment and reduce subtitle size only. */
+body .status-brand-title{width:auto!important;max-width:100%!important}
+body .status-brand-title strong{
+ width:auto!important;text-align:left!important;text-align-last:auto!important;
+}
+body .status-brand-title span{
+ width:auto!important;font-size:7px!important;letter-spacing:.09em!important;
+ text-align:left!important;text-align-last:auto!important;
+}
+@media(max-width:760px){
+ body .status-brand-title span{font-size:6.5px!important;letter-spacing:.08em!important}
+}
+</style>
 </head><body>
 <main class="status-main">
 <section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
