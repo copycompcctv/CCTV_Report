@@ -92,3 +92,19 @@ td,th{border-color:#29496d!important}
   .panel,.stat,.card,.hero,.job,.item,.history-item{border-radius:14px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Compact icon-only history actions; visible labels remain available to assistive tech and tooltips. */
+.hact button.icon-action,.history-icon-action{
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0!important;display:inline-grid!important;place-items:center!important;
+  overflow:hidden!important;font-size:0!important;line-height:0!important;
+}
+.hact button.icon-action::before,.history-icon-action::before{
+  display:block;font-size:19px!important;line-height:1!important;font-weight:700!important;
+}
+.hact button[data-act="h-open"]::before,.history-icon-action[data-history-action="open"]::before{content:"👁"}
+.hact button[data-act="h-edit"]::before{content:"✎"}
+.hact button[data-act="h-copy"]::before{content:"▢"}
+.hact button[data-act="h-pdf"]::before,.history-icon-action[data-history-action="print"]::before{content:"▤"}
+.hact button[data-act="h-del"]::before,.history-icon-action[data-history-action="delete"]::before{content:"⌫"}
