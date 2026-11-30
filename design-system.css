@@ -90,3 +90,50 @@ body:has(.shell) .hero p{color:var(--cc-muted)!important}
  --accent:var(--cc-blue);--accent-soft:var(--cc-blue-soft);--soft:var(--cc-blue-soft);
  --cyan:var(--cc-blue);color-scheme:light;
 }
+
+/* Consistent compact application layout for every linked module */
+:root{
+ --cc-radius:12px;
+ --cc-shadow:0 2px 7px rgba(24,39,61,.035);
+}
+body:not(.app-menu-view){
+ background:var(--cc-bg)!important;color:var(--cc-ink)!important;
+}
+header:not(.hero),.topbar{
+ min-height:56px!important;padding:10px 16px!important;
+ border-radius:12px!important;background:#fff!important;
+ box-shadow:var(--cc-shadow)!important;
+}
+header img,.brand-logo,.mark{max-width:52px!important;max-height:52px!important}
+.wrap,.shell,main{
+ width:min(1120px,100%)!important;max-width:1120px!important;
+ margin-left:auto!important;margin-right:auto!important;
+}
+.panel,.stat,.card,.tool-link,.tool-card,.job,.listcard,.item,.history-item,.tip,.check,
+.auth-card,.auth-panel,.service-choice,.service-card,.section-card,.result,.notice,.total,
+.cc-tool-card,.tz-card{
+ border-radius:12px!important;box-shadow:var(--cc-shadow)!important;
+}
+.panel,.stat,.card,.tool-link,.tool-card,.job,.listcard,.item,.history-item,.tip,.check,
+.auth-card,.auth-panel,.service-choice,.service-card,.section-card,.cc-tool-card,.tz-card{
+ padding:14px!important;
+}
+input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{
+ min-height:40px!important;border-radius:9px!important;
+}
+button,.btn,.action,.tab,.back,.nav-icon{
+ min-height:36px;border-radius:9px!important;font-weight:650!important;
+}
+button:not(.secondary):not(.light):not(.danger):not(.active):not(.tab):not(.quick button),
+.btn:not(.secondary):not(.light):not(.danger),.action:not(.secondary){
+ background:#2864c8!important;border-color:#2864c8!important;
+}
+button.secondary,.btn.secondary,button.light,.btn.light,.back,.nav-icon,.tab:not(.active),.tabs button:not(.active){
+ background:#edf3fc!important;border-color:#e1e8f1!important;color:#28579e!important;
+}
+@media(max-width:680px){
+ header:not(.hero),.topbar{min-height:52px!important;padding:8px 10px!important}
+ .wrap,.shell{margin-top:12px!important;padding-left:12px!important;padding-right:12px!important}
+ .panel,.stat,.card,.tool-link,.tool-card,.job,.listcard,.item,.history-item,.tip,.check,
+ .auth-card,.auth-panel,.service-choice,.service-card,.section-card,.cc-tool-card,.tz-card{padding:12px!important}
+}
