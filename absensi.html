@@ -356,7 +356,7 @@ function renderHistory(rows,selectedDate){
 function renderHistoryDates(rows){
  const dates=[...new Set(rows.map(row=>row.attendance_date))].sort((a,b)=>b.localeCompare(a));
  if(!dates.length){$('attendanceSummary').innerHTML='<div class="empty">Belum ada riwayat absensi.</div>';return;}
- $('attendanceSummary').innerHTML='<div class="history-date-list">'+dates.map(date=>'<button type="button" class="history-date-row" onclick="openHistoryDate(\''+date+'\')"><span>'+esc(dateText(date))+'</span><span class="history-date-arrow">Lihat teknisi ›</span></button>').join('')+'</div>';
+ $('attendanceSummary').innerHTML='<div class="history-date-list">'+dates.map(date=>'<button type="button" class="history-date-row" aria-label="Lihat detail absensi '+dateText(date)+'" onclick="openHistoryDate(\''+date+'\')"><span>'+esc(dateText(date))+'</span><span class="history-date-arrow history-date-view" aria-hidden="true"></span></button>').join('')+'</div>';
 }
 window.showHistoryDates=()=>renderHistoryDates(historyRows);
 window.openHistoryDate=date=>{
