@@ -673,6 +673,25 @@ body .status-main>p>a{
  body .status-card>p.muted{font-size:12px!important}
 }
 </style>
+
+<style id="cc-check-servisa-brand-gap-match-login-v2">
+/* Header Cek Servisan: ukuran kolom dan jarak ke kartu sama dengan login. */
+body .status-main{
+ width:min(420px,calc(100% - 32px))!important;
+ max-width:420px!important;
+}
+body .status-brand{
+ width:100%!important;
+ max-width:100%!important;
+ margin:0 auto 8px!important;
+ padding:0!important;
+}
+body .status-card{width:100%!important}
+@media(max-width:760px){
+ body .status-main{width:calc(100% - 28px)!important;max-width:420px!important}
+ body .status-brand{margin:0 auto 7px!important;padding:0!important}
+}
+</style>
 </head><body>
 <main class="status-main">
 <section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
