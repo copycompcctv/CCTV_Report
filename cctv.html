@@ -1758,7 +1758,7 @@ function setView(v,keepScroll){
   if(v==='riwayat')renderHistory();
   if(v==='barang'){itemOptionsOpen=false;jobTypesOpen=false;$('nl').value='';$('jobTypeName').value='';renderCatalog();renderJobTypes();}
   renderNote();
-  if(!keepScroll)window.scrollTo(0,0);
+  if(!keepScroll){var pageScroll=document.querySelector('#appRoot > .cols');if(pageScroll)pageScroll.scrollTop=0;window.scrollTo(0,0);}
 }
 if(mq.addEventListener)mq.addEventListener('change',function(){setView(view,true)});
 else if(mq.addListener)mq.addListener(function(){setView(view,true)});
