@@ -1627,8 +1627,8 @@ function sectionHTML(s,index){
 function render(){
   var r=cur();
   $('form').innerHTML=
-   ''
-   +'<div class="card stack form-shell"><div class="stack form-fields">'
+   '<div class="cctv-fresh-heading"><div class="cctv-fresh-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8.5 16 5l5 3v8l-5 3-13-3.5z"/><circle cx="10" cy="12" r="2.5"/><path d="m16 10 5-2v8l-5-2"/></svg></div><div class="cctv-fresh-copy"><span class="cctv-fresh-kicker">FORMULIR PEKERJAAN</span><h1>Laporan CCTV</h1><p>Catat pekerjaan teknisi, detail pelanggan, dan dokumentasi dalam satu tempat.</p></div><span class="cctv-fresh-state">Laporan baru</span></div>'
+   +'<div class="card stack form-shell"><div class="cctv-block-heading"><span class="cctv-step">01</span><div><h2>Informasi Laporan</h2><p>Isi tanggal, teknisi, dan data pelanggan</p></div></div><div class="stack form-fields">'
    +'<div class="form-field"><label class="field-label" for="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3v4M17 3v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tanggal Laporan <em>*</em></label><input id="date" type="date" data-f="date" value="'+esc(r.date)+'" autocomplete="off"></div>'
    +'<div class="form-field"><label class="field-label" for="tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm-8 8.2c.4-4 3.5-6.2 8-6.2s7.6 2.2 8 6.2v.6H4z" fill="currentColor"/></svg>Nama Teknisi</label><input id="tech" data-f="tech" value="'+esc(r.tech)+'" placeholder="Masukkan nama teknisi..." autocomplete="off"></div>'
    +'<div class="form-field"><label class="field-label" for="customer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm-8 8.2c.4-4 3.5-6.2 8-6.2s7.6 2.2 8 6.2v.6H4z" fill="currentColor"/></svg>Nama Pelanggan <em>*</em></label><input id="customer" data-f="customer" value="'+esc(r.customer)+'" placeholder="Masukkan nama pelanggan..." autocomplete="off"></div>'
@@ -2634,3 +2634,98 @@ $('logoutBtn').addEventListener('click',async function(){
 </style>
 
 </html>
+
+
+<style id="cctv-fresh-v1">
+/* CCTV Report fresh page — scoped to this page only */
+:root{color-scheme:light}
+html,body{background:#f3f6fc!important;color:#142b55!important}
+body{padding:20px 24px 42px!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+.wrap,#appRoot.wrap{width:100%!important;max-width:1180px!important;margin:0 auto!important;gap:16px!important}
+#appRoot>.top{display:none!important}
+#appRoot .tabs{width:100%!important;margin:0 0 16px!important;padding:5px!important;background:#fff!important;border:1px solid #e0e9f7!important;border-radius:15px!important;box-shadow:0 3px 12px rgba(30,64,120,.045)!important}
+#appRoot .tabs-in{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#appRoot .tab{min-height:44px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:#657895!important;font-size:14px!important;font-weight:650!important}
+#appRoot .tab[aria-current=page]{background:#1768e8!important;color:#fff!important;box-shadow:0 3px 8px rgba(23,104,232,.18)!important}
+#appRoot .cols,#appRoot .main{display:block!important;width:100%!important;min-width:0!important}
+#v-hasil{display:none!important}
+#form{display:grid!important;gap:14px!important;min-width:0!important}
+.cctv-fresh-heading{display:flex;align-items:center;gap:15px;padding:4px 2px 8px;min-width:0}
+.cctv-fresh-mark{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:16px;background:#e6efff;color:#1768e8}
+.cctv-fresh-mark svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cctv-fresh-copy{min-width:0;flex:1}
+.cctv-fresh-kicker{display:block;margin-bottom:3px;color:#1768e8;font-size:10px;line-height:1.2;font-weight:800;letter-spacing:.13em}
+.cctv-fresh-copy h1{margin:0;color:#142b55;font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.035em}
+.cctv-fresh-copy p{margin:4px 0 0;color:#73829b;font-size:13px;line-height:1.45}
+.cctv-fresh-state{flex:none;padding:7px 11px;border-radius:20px;background:#eaf2ff;color:#1768e8;font-size:11px;font-weight:750}
+#form .form-shell,#form .job-section,#form>.form-note,#form>.attachment-panel{box-sizing:border-box;width:100%;min-width:0;margin:0;padding:20px;border:1px solid #e0e9f7;border-radius:18px;background:#fff;box-shadow:0 4px 15px rgba(25,55,105,.045)}
+#form .form-shell{gap:16px!important}
+#form .cctv-block-heading{display:flex;align-items:center;gap:11px;padding-bottom:13px;border-bottom:1px solid #edf1f8}
+#form .cctv-step{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:11px;background:#eaf2ff;color:#1768e8;font-size:12px;font-weight:850}
+#form .cctv-block-heading h2{margin:0;color:#142b55;font-size:17px;line-height:1.25;font-weight:800}
+#form .cctv-block-heading p{margin:3px 0 0;color:#8190a8;font-size:12px;line-height:1.35}
+#form .form-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+#form .form-field{display:grid!important;gap:6px!important;min-width:0!important;margin:0!important}
+#form .form-field:nth-child(3){grid-column:1}
+#form .form-field:nth-child(4){grid-column:2}
+#form .field-label,#form .job-label,#form .lbl{display:flex;align-items:center;gap:7px;margin:0 0 1px;color:#29436f;font-size:13px;font-weight:700;line-height:1.35}
+#form .field-label svg,#form .job-label svg{width:17px;height:17px;flex:0 0 17px;color:#1768e8}
+#form .field-label em,#form .job-label em{color:#e05265;font-style:normal}
+#form input:not([type=file]),#form select,#form textarea{box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:10px 12px;border:1px solid #dce5f2;border-radius:10px;background:#f9fbff;color:#142b55;font:inherit;font-size:14px;outline:none;transition:border-color .16s,box-shadow .16s}
+#form textarea{min-height:88px;resize:vertical}
+#form input:focus,#form select:focus,#form textarea:focus{border-color:#7eafff;box-shadow:0 0 0 3px rgba(23,104,232,.10)}
+#form .job-section{display:flex!important;flex-direction:column!important;gap:13px!important}
+#form .job-section:before{content:"02  /  DETAIL PEKERJAAN";display:block;color:#1768e8;font-size:10px;font-weight:850;letter-spacing:.12em}
+#form .job-section .sec-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;align-items:center!important}
+#form .job-section .sec-head .job-label{grid-column:1/-1!important}
+#form .job-section .sec-head select{grid-column:1/-1!important}
+#form .job-section .structured-item{padding:14px!important;border:1px solid #e7edf6!important;border-radius:13px!important;background:#f9fbff!important;box-shadow:none!important}
+#form .job-section .structured-item-top{margin-bottom:10px!important}
+#form .job-section .fields{gap:9px!important}
+#form .job-section .item-actions{display:flex!important;gap:9px!important;flex-wrap:wrap!important;margin-top:2px!important}
+#form .job-section .item-actions .btn{flex:1 1 180px!important;min-width:0!important}
+#form .form-note{display:grid!important;gap:8px!important}
+#form .form-note .field-label{font-size:14px!important}
+#form .pin-note{background:#fff!important}
+#form .attachment-panel{display:grid!important;gap:12px!important;border:1px dashed #a9c4ef!important;background:#f9fbff!important}
+#form .attachment-panel .attach-title{font-size:14px!important;font-weight:750!important}
+#form .attachment-pick{box-sizing:border-box;width:100%!important;min-height:104px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:13px!important;border:1px dashed #9db9e8!important;border-radius:13px!important;background:#fff!important;color:#1768e8!important}
+#form .attachment-pick strong{font-size:14px!important;color:#24436f!important}
+#form .attachment-pick small{font-size:12px!important;color:#8593a8!important}
+#form #attachmentInput{font-size:12px!important}
+#form .attachment-entry{border-color:#e0e9f7!important;border-radius:11px!important;background:#fff!important}
+#form .form-actions{display:grid!important;grid-template-columns:minmax(110px,.7fr) minmax(0,1.5fr)!important;gap:10px!important;margin:0!important}
+#form .form-actions .btn{width:100%!important;min-height:49px!important;border-radius:11px!important;font-size:14px!important;font-weight:750!important}
+#form .form-actions .btn.ghost{border:1px solid #dbe6f6!important;background:#fff!important;color:#526985!important}
+#form .form-actions .save-report-btn{background:#1768e8!important;color:#fff!important;box-shadow:0 4px 10px rgba(23,104,232,.18)!important}
+#form .btn{border-radius:10px!important}
+#form .mini{min-height:38px!important;border-radius:9px!important}
+#form .hint{color:#8290a6!important;font-size:12px!important}
+@media(min-width:900px){
+ body{padding:24px 34px 48px!important}
+ #appRoot.wrap{max-width:1180px!important}
+ #form{gap:16px!important}
+ #form .form-shell,#form .job-section,#form>.form-note,#form>.attachment-panel{padding:22px!important}
+ #form .form-fields{column-gap:20px!important;row-gap:16px!important}
+}
+@media(max-width:640px){
+ body{padding:12px 12px 28px!important}
+ #appRoot.wrap{gap:12px!important}
+ #appRoot .tabs{margin-bottom:12px!important}
+ #appRoot .tab{min-height:41px!important;font-size:12px!important;padding:5px 3px!important;gap:5px!important}
+ .cctv-fresh-heading{gap:11px;padding:2px 1px 4px}
+ .cctv-fresh-mark{width:45px;height:45px;flex-basis:45px;border-radius:13px}
+ .cctv-fresh-mark svg{width:25px;height:25px}
+ .cctv-fresh-copy h1{font-size:21px}
+ .cctv-fresh-copy p{font-size:12px}
+ .cctv-fresh-state{padding:6px 8px;font-size:10px}
+ #form .form-shell,#form .job-section,#form>.form-note,#form>.attachment-panel{padding:14px!important;border-radius:15px!important}
+ #form .form-fields{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #form .form-field:nth-child(3),#form .form-field:nth-child(4){grid-column:1!important}
+ #form .cctv-block-heading h2{font-size:15px}
+ #form .job-section .item-actions{gap:7px!important}
+ #form .job-section .item-actions .btn{flex:1 1 100%!important}
+ #form .form-actions{grid-template-columns:minmax(90px,.75fr) minmax(0,1.35fr)!important;gap:8px!important}
+ #form .form-actions .btn{min-height:46px!important;font-size:13px!important}
+}
+</style>
