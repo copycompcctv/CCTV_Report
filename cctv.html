@@ -950,8 +950,26 @@ body{margin:0!important;padding:0!important;background:#f4f7fc!important;color:#
  #appRoot>.tabs .tab svg{width:19px!important;height:19px!important}
 }
 @media(prefers-reduced-motion:reduce){#appRoot>.top,#appRoot>.tabs{backdrop-filter:none}}
+/* CCTV Report: submenu grid dua kolom dan navigasi halaman internal */
+.cctv-submenu{display:grid;gap:22px;padding:8px 0 28px}
+.cctv-submenu-head{display:grid;gap:20px}
+.cctv-back-dashboard,.cctv-inner-back button{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;min-height:42px;padding:0 13px;border:1px solid #d8e5fa;border-radius:12px;background:#fff;color:#1768d8;font:600 14px inherit}
+.cctv-back-dashboard svg,.cctv-inner-back svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cctv-submenu-title span{color:#1768d8;font-size:12px;font-weight:800;letter-spacing:.16em}
+.cctv-submenu-title h1{margin:6px 0;color:#172f5c;font-size:clamp(24px,4vw,32px);letter-spacing:-.03em}
+.cctv-submenu-title p{margin:0;color:#71829d;font-size:14px}
+.cctv-submenu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cctv-submenu-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;min-width:0;min-height:176px;padding:20px 12px;border:1px solid #dce7f8;border-radius:20px;background:#fff;color:#17366f;box-shadow:0 5px 18px rgba(24,78,160,.055);text-align:center}
+.cctv-submenu-card:active{transform:scale(.985)}
+.cctv-submenu-icon{display:grid;place-items:center;width:68px;height:68px;border-radius:20px;background:#eaf2ff;color:#1768e8}
+.cctv-submenu-icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cctv-submenu-card strong{font-size:16px;font-weight:750}
+.cctv-submenu-card small{color:#71829d;font-size:12px;line-height:1.4}
+.cctv-inner-back{padding:0 0 12px}
+.cctv-inner-back button{min-height:40px}
+@media(max-width:420px){.cctv-submenu{gap:18px}.cctv-submenu-grid{gap:10px}.cctv-submenu-card{min-height:150px;padding:16px 8px;border-radius:17px}.cctv-submenu-icon{width:60px;height:60px;border-radius:17px}.cctv-submenu-card strong{font-size:14px}.cctv-submenu-card small{font-size:11px}}
+@media(min-width:700px){.cctv-submenu-grid{max-width:760px;gap:18px}.cctv-submenu-card{min-height:210px}}
 </style>
-
 
 <script>if(new URLSearchParams(location.search).get('embed')==='dashboard')document.documentElement.classList.add('cc-dashboard-embed');</script>
 <style id="cc-dashboard-embed-mode">
@@ -1005,7 +1023,29 @@ html.cc-dashboard-embed #appRoot .toast{bottom:16px!important}
 
   <div class="cols">
     <div class="main">
-      <section id="v-isi"><div id="form" class="stack"></div></section>
+      <section id="v-menu" class="cctv-submenu" aria-label="Menu CCTV Report">
+        <div class="cctv-submenu-head">
+          <button type="button" class="cctv-back-dashboard" data-act="dashboard-home" aria-label="Kembali ke dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            <span>Kembali ke Dashboard</span>
+          </button>
+          <div class="cctv-submenu-title"><span>MENU CCTV REPORT</span><h1>Pilih Menu</h1><p>Kelola laporan pekerjaan CCTV Anda.</p></div>
+        </div>
+        <div class="cctv-submenu-grid">
+          <button type="button" class="cctv-submenu-card" data-act="view" data-v="isi">
+            <span class="cctv-submenu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></span>
+            <strong>Laporan Baru</strong><small>Buat laporan pekerjaan</small>
+          </button>
+          <button type="button" class="cctv-submenu-card" data-act="view" data-v="riwayat">
+            <span class="cctv-submenu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.64-6.36L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></span>
+            <strong>History</strong><small>Riwayat laporan CCTV</small>
+          </button>
+        </div>
+      </section>
+      <div class="cctv-inner-back" id="cctvInnerBack" hidden>
+        <button type="button" data-act="view" data-v="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Kembali</span></button>
+      </div>
+      <section id="v-isi" hidden><div id="form" class="stack"></div></section>
 
       <section id="v-barang" hidden>
         <div class="stack">
@@ -1399,9 +1439,9 @@ function loadDb(){
 var DEFAULT_JOB_TYPES=['Instalasi Listrik','Krimping Ulang','Pasang Kamera Baru','Pasang Ulang Kamera','Reset DVR','Servis DVR/NVR','Servis Kamera','Servis Lainnya','Setting Online ke HP'];
 function mergeJobTypes(items){var hidden=(Array.isArray(items)?items:[]).filter(function(x){return x&&x.hidden}).map(function(x){return String(x.label||'').trim().toLowerCase()});var all=DEFAULT_JOB_TYPES.filter(function(x){return hidden.indexOf(x.toLowerCase())<0}).map(function(label){return {label:label,builtin:true}});(Array.isArray(items)?items:[]).forEach(function(x){if(x&&typeof x==='object'&&!x.hidden&&String(x.label||'').trim())all.push({label:String(x.label).trim(),builtin:!!x.builtin})});var seen={};return all.filter(function(x){var k=x.label.toLowerCase();if(seen[k])return false;seen[k]=true;return true}).sort(function(a,b){return a.label.localeCompare(b.label,'id')})}
 var db=loadDb();
-var view='isi',armed=null,st=null,tt=null,deferred=null,pendingFiles={},itemOptionsOpen=false,jobTypesOpen=false;
+var view='menu',armed=null,st=null,tt=null,deferred=null,pendingFiles={},itemOptionsOpen=false,jobTypesOpen=false;
 var VIEW_KEY='cc_cctv_active_view_v1';
-function getSavedView(){try{var v=localStorage.getItem(VIEW_KEY);return ['isi','riwayat','barang'].indexOf(v)>=0?v:'isi'}catch(e){return 'isi'}}
+function getSavedView(){return 'menu'}
 var mq=window.matchMedia?window.matchMedia('(min-width: 960px)'):{matches:false};
 function wide(){return !!mq.matches}
 
@@ -1761,10 +1801,11 @@ function showReportPopup(r){
 
 /* ---------- Navigasi ---------- */
 function setView(v,keepScroll){
-  if(['isi','riwayat','barang'].indexOf(v)<0)v='isi';
+  if(['menu','isi','riwayat','barang'].indexOf(v)<0)v='menu';
   view=v;
   try{localStorage.setItem(VIEW_KEY,v)}catch(e){}
-  ['isi','riwayat','barang'].forEach(function(n){var el=$('v-'+n);if(el)el.hidden=n!==v});
+  ['menu','isi','riwayat','barang'].forEach(function(n){var el=$('v-'+n);if(el)el.hidden=n!==v});
+  var innerBack=$('cctvInnerBack');if(innerBack)innerBack.hidden=v==='menu';
   $('v-hasil').hidden=true;
   document.querySelectorAll('.tab').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='isi')render();
@@ -1823,6 +1864,12 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-act]');if(!b)return;
   var act=b.dataset.act,r=cur(),sec,it,c,id;
   switch(act){
+    case 'dashboard-home':{
+      if(new URLSearchParams(location.search).get('embed')==='dashboard'){window.parent.postMessage({type:'cc-dashboard-home'},location.origin)}
+      else if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){history.back()}
+      else{location.href='./'}
+      break;
+    }
     case 'view':{
       if(b.dataset.v==='isi'){
         isReadOnly=false;var freshDraft=blankReport();freshDraft.ownerId=currentUser?currentUser.id:'';
@@ -2119,7 +2166,7 @@ async function enterApp(user){
   $('appRoot').hidden=false;setStatus();render();renderCatalog();renderHistory();setView(getSavedView(),true);
   if(cloudReady)startRealtime();
 }
-$('backBtn').addEventListener('click',function(){if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)history.back();else location.href='./'});
+$('backBtn').addEventListener('click',function(){if(view!=='menu'){setView('menu');return}if(new URLSearchParams(location.search).get('embed')==='dashboard'){window.parent.postMessage({type:'cc-dashboard-home'},location.origin);return}if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)history.back();else location.href='./'});
 $('logoutBtn').addEventListener('click',async function(){
   cloudReady=false;if(realtimeChannel){await sb.removeChannel(realtimeChannel);realtimeChannel=null}
   await sb.auth.signOut({scope:'local'});currentUser=null;currentProfile=null;sessionStorage.removeItem('cc_app_unlocked');localStorage.removeItem('cc_last_activity');location.href='./';
