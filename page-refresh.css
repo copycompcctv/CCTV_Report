@@ -129,3 +129,7 @@ td,th{border-color:#29496d!important}
 
 .jobactions button.action-whatsapp{font-size:0!important}
 .jobactions button.action-whatsapp svg{display:block!important;width:19px!important;height:19px!important;margin:0!important}
+
+/* Absensi history date row uses a compact eye action */
+.history-date-view{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;min-width:34px;border-radius:10px;background:#e7efff;color:#1768e8;font-size:0}
+.history-date-view::before{content:"◉";font-size:19px;line-height:1}
