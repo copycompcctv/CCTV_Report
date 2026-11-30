@@ -126,3 +126,6 @@ td,th{border-color:#29496d!important}
 .jobactions button.chat-action{font-size:12px!important}
 .card-actions button.history-icon-action svg{display:none!important}
 .jobactions button.icon-action:disabled,.card-actions button.history-icon-action:disabled{opacity:.38!important;cursor:not-allowed!important}
+
+.jobactions button.action-whatsapp{font-size:0!important}
+.jobactions button.action-whatsapp svg{display:block!important;width:19px!important;height:19px!important;margin:0!important}
