@@ -1016,10 +1016,6 @@ html.cc-dashboard-embed #appRoot .toast{bottom:16px!important}
     <span>Pasang sebagai aplikasi: tekan ikon Bagikan di Safari, lalu pilih Tambah ke Layar Utama.</span>
     <button type="button" class="link" data-act="dismiss-install">Tutup</button>
   </div>
-  <div id="note" class="note" hidden>
-    <span>Dua laporan pertama adalah contoh dari laporan Anda. Ubah isinya, atau tekan Laporan baru untuk mulai dari kosong.</span>
-    <button type="button" class="link" data-act="dismiss-note">Mengerti</button>
-  </div>
 
   <div class="cols">
     <div class="main">
@@ -1715,7 +1711,7 @@ async function uploadPendingAttachments(r){
   }
   delete pendingFiles[r.id];
 }
-function renderNote(){var r=cur();$('note').hidden=!(r.example&&view==='isi')}
+function renderNote(){} // Popup contoh dihapus; textarea Catatan pada formulir tetap berfungsi.
 function focusEl(id,end){
   var el=$(id);if(!el)return;el.focus();
   if(end&&el.setSelectionRange){var n=el.value.length;try{el.setSelectionRange(n,n)}catch(e){}}
@@ -1884,7 +1880,6 @@ document.addEventListener('click',function(e){
       db.reports=db.reports.filter(function(x){return x.saved!==false&&x.id!==old.id?true:x.saved!==false});
       db.reports.push(fresh);db.currentId=fresh.id;delete pendingFiles[old.id];isReadOnly=false;render();renderAttachments();renderHistory();toast('Form baru dikosongkan. History tetap aman.');break;
     }
-    case 'dismiss-note':r.example=false;renderNote();save();break;
     case 'dismiss-install':try{localStorage.setItem('laporan-cctv-install','1')}catch(x){}$('install').hidden=true;break;
     case 'kind':{
       it=getItem(b);if(!it)break;
