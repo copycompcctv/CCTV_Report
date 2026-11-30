@@ -178,6 +178,34 @@ main{position:relative;width:min(1160px,100%);max-width:1160px;margin:0 auto!imp
 @media(max-width:360px){main{padding-left:10px!important;padding-right:10px!important}#menuPanel>.menu>.module{padding:8px 7px}#menuPanel>.menu>.module .symbol{width:35px;height:35px;min-width:35px}.cc-coco-cta{font-size:7px;padding:7px}.cc-summary-stats{gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
+
+<style id="cc-dashboard-native-frame">
+@media screen{
+ body.app-menu-view{overflow:hidden!important}
+ body.app-menu-view main{position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:82px 0 calc(68px + env(safe-area-inset-bottom))!important;overflow:hidden!important}
+ body.app-menu-view .welcome-brand{position:fixed!important;z-index:1100!important;top:0!important;left:50%!important;transform:translateX(-50%)!important;width:min(1160px,100%)!important;min-height:68px!important;height:68px!important;margin:0!important;padding:8px 172px 8px 22px!important;background:rgba(255,255,255,.98)!important;border-bottom:1px solid #e4eaf3!important;backdrop-filter:blur(14px)!important}
+ body.app-menu-view .menu-toolbar{position:fixed!important;z-index:1110!important;top:14px!important;right:max(18px,calc((100vw - 1160px)/2 + 22px))!important}
+ body.app-menu-view #menuPanel{height:100%!important;max-height:100%!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:8px 22px 24px!important}
+ body.app-menu-view #ccModuleHost{position:fixed!important;z-index:900!important;top:68px!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;left:0!important;right:0!important;width:min(1160px,100%)!important;margin:0 auto!important;background:#f4f7fc!important}
+ body.app-menu-view #ccModuleHost iframe{display:block!important;width:100%!important;height:100%!important;border:0!important;background:#f4f7fc!important}
+ body.app-menu-view.cc-module-open #menuPanel{display:none!important}
+ body.app-menu-view.cc-module-open #ccModuleHost{display:block!important}
+ body.app-menu-view:not(.cc-module-open) #ccModuleHost{display:none!important}
+ body.app-menu-view .cc-bottom-nav{z-index:1200!important}
+ body.app-menu-view .cc-bottom-nav a[href="#menuPanel"]{color:var(--cc-blue)!important}
+}
+@media(max-width:760px){
+ body.app-menu-view main{padding-top:66px!important;padding-bottom:calc(66px + env(safe-area-inset-bottom))!important}
+ body.app-menu-view .welcome-brand{height:62px!important;min-height:62px!important;padding:7px 88px 7px 14px!important;gap:9px!important}
+ body.app-menu-view .welcome-brand .welcome-logo{width:36px!important;height:36px!important;min-width:36px!important}
+ body.app-menu-view .welcome-brand .cc-brand-copy strong{font-size:15px!important}
+ body.app-menu-view .welcome-brand .cc-brand-copy small{font-size:7px!important}
+ body.app-menu-view .menu-toolbar{top:12px!important;right:12px!important}
+ body.app-menu-view #menuPanel{padding:7px 12px 18px!important}
+ body.app-menu-view #ccModuleHost{top:62px!important;bottom:calc(59px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:no-preference){#ccModuleHost iframe{animation:ccFrameIn .18s ease-out}@keyframes ccFrameIn{from{opacity:.75}to{opacity:1}}}
+</style>
 </head>
 <body class="app-booting login-view">
 <main>
@@ -185,6 +213,7 @@ main{position:relative;width:min(1160px,100%);max-width:1160px;margin:0 auto!imp
 <div class="welcome-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div>
 <div class="cc-brand-copy"><strong>COPY <span>COMPUTER</span></strong><small>BUSINESS MANAGEMENT SYSTEM</small></div>
 </section>
+<section id="ccModuleHost" hidden aria-label="Konten aplikasi"><iframe id="ccModuleFrame" title="Konten Copy Computer App" loading="lazy" allow="camera; microphone; geolocation"></iframe></section>
 <section id="loginPanel" class="welcome-login">
 <div class="welcome-card-heading">
   <div class="welcome-shield" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 3 40 9v12c0 11-6.8 19-16 24C14.8 40 8 32 8 21V9L24 3Z" fill="url(#welcomeShield)"/><defs><linearGradient id="welcomeShield" x1="8" y1="3" x2="40" y2="45"><stop stop-color="#08bfd4"/><stop offset="1" stop-color="#123caa"/></linearGradient></defs><rect x="17" y="21" width="14" height="13" rx="2.5" fill="white"/><path d="M20 21v-3a4 4 0 0 1 8 0v3" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="27" r="1.7" fill="#1768e8"/></svg></div>
@@ -869,6 +898,27 @@ if(menu){
 }
 window.addEventListener('focus',refresh);
 window.addEventListener('online',refresh);
+})();
+</script>
+
+<script id="cc-dashboard-module-router">
+(function(){
+ var host=document.getElementById('ccModuleHost'),frame=document.getElementById('ccModuleFrame'),menu=document.getElementById('menuPanel');
+ if(!host||!frame||!menu)return;
+ function openCctv(e){
+  if(e)e.preventDefault();
+  if(!frame.src||!frame.src.includes('cctv.html?embed=dashboard'))frame.src='./cctv.html?embed=dashboard';
+  host.hidden=false;menu.hidden=false;document.body.classList.add('cc-module-open');
+  document.querySelectorAll('.cc-bottom-nav a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#menuPanel')});
+ }
+ function goHome(e){
+  if(e)e.preventDefault();
+  document.body.classList.remove('cc-module-open');host.hidden=true;menu.hidden=false;
+  document.querySelectorAll('.cc-bottom-nav a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#menuPanel')});
+ }
+ document.querySelectorAll('#menuPanel a[href="./cctv.html"],#menuPanel a[href="cctv.html"]').forEach(function(a){a.addEventListener('click',openCctv)});
+ document.querySelector('.cc-bottom-nav a[href="#menuPanel"]')?.addEventListener('click',goHome);
+ window.addEventListener('message',function(ev){if(ev.origin!==location.origin)return;if(ev.data&&ev.data.type==='cc-dashboard-home')goHome()});
 })();
 </script>
 </body>
