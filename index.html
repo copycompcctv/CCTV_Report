@@ -237,33 +237,26 @@ body.login-view #loginPanel{
 
 
 
-<style id="cc-dashboard-header-grid-alignment-v5">
-/* Header edges follow the dashboard content; exit aligns with Coco AI's CTA edge. */
+<style id="cc-dashboard-header-grid-alignment-v6">
+/* Header logo shares the exact content edge of the first dashboard card.
+   Exit button's right edge follows the inset right edge of the Coco AI CTA. */
+body.app-menu-view .welcome-brand{
+  position:relative!important;
+  left:auto!important;
+  right:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  transform:none!important;
+}
 @media screen and (min-width:761px){
-  body.app-menu-view .welcome-brand{
-    left:50%!important;
-    right:auto!important;
-    width:calc(100% - 56px)!important;
-    max-width:none!important;
-    transform:translateX(-50%)!important;
-    padding-left:0!important;
-    padding-right:150px!important;
-  }
-  body.app-menu-view .menu-toolbar{
-    right:44px!important;
-  }
+  body.app-menu-view .menu-toolbar{right:38px!important}
 }
 @media screen and (max-width:760px){
-  body.app-menu-view .welcome-brand{
-    left:50%!important;
-    right:auto!important;
-    width:calc(100% - 24px)!important;
-    max-width:none!important;
-    transform:translateX(-50%)!important;
-  }
-  body.app-menu-view .menu-toolbar{
-    right:28px!important;
-  }
+  body.app-menu-view .menu-toolbar{right:22px!important}
 }
 </style></head>
 <body class="app-booting login-view">
