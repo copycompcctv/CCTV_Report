@@ -108,3 +108,21 @@ td,th{border-color:#29496d!important}
 .hact button[data-act="h-copy"]::before{content:"▢"}
 .hact button[data-act="h-pdf"]::before,.history-icon-action[data-history-action="print"]::before{content:"▤"}
 .hact button[data-act="h-del"]::before,.history-icon-action[data-history-action="delete"]::before{content:"⌫"}
+
+/* Consistent icon-only actions in service, order and schedule histories */
+.jobactions button.icon-action,.card-actions button.history-icon-action{
+ width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+ padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:0!important;border-radius:11px!important;font-size:0!important;line-height:1!important
+}
+.jobactions button.icon-action svg,.card-actions button.history-icon-action svg{width:19px!important;height:19px!important;margin:0!important;flex:none}
+.jobactions button.icon-action::before,.card-actions button.history-icon-action::before{display:inline-flex;align-items:center;justify-content:center;font-size:19px;line-height:1}
+.jobactions button.action-view::before,.card-actions button.action-view::before{content:"◉"}
+.jobactions button.action-edit::before,.card-actions button.action-edit::before{content:"✎"}
+.jobactions button.action-status::before{content:"⇄"}
+.jobactions button.action-pdf::before{content:"▤"}
+.jobactions button.action-delete::before,.card-actions button.action-delete::before{content:"⌫"}
+.jobactions button.icon-action svg{display:none!important}
+.jobactions button.chat-action{font-size:12px!important}
+.card-actions button.history-icon-action svg{display:none!important}
+.jobactions button.icon-action:disabled,.card-actions button.history-icon-action:disabled{opacity:.38!important;cursor:not-allowed!important}
