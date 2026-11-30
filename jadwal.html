@@ -604,13 +604,28 @@ function scheduleCardHtml(r){
  return '<article class="card schedule-history-item"><div class="card-head"><div><div class="card-title">'+esc(r.customer_name)+'</div><div class="meta">'+esc(String(r.visit_time).slice(0,5))+' WIB</div></div><span class="pill '+(r.status==='Selesai'?'done':r.status==='Ditunda'?'delay':'')+'">'+esc(r.status||'Terjadwal')+'</span></div><div class="meta" style="margin-top:8px"><strong>▣ Pekerjaan:</strong> '+esc(r.job_type)+'</div><div class="meta"><strong>⌖ Alamat:</strong> '+esc(r.customer_address||'Belum diisi')+'</div><div class="meta"><strong>♙ Teknisi:</strong> '+esc((r.technicians||[]).join(', ')||'Belum ditentukan')+'</div>'+(r.notes?'<div class="meta"><strong>Catatan:</strong> '+esc(r.notes)+'</div>':'')+'<div class="card-actions"><button class="btn view" type="button" data-id="'+r.id+'" onclick="viewSchedule(this.dataset.id)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>Lihat Jadwal</button><select class="status-select" data-previous-status="'+esc(currentStatus)+'" aria-label="Status jadwal" '+(r.status==='Selesai'?'disabled ':'')+' onchange="changeScheduleStatus(\''+r.id+'\',this.value)">'+['Terjadwal','Dikerjakan','Selesai','Ditunda'].map(st=>'<option '+(st===(r.status||'Terjadwal')?'selected':'')+'>'+st+'</option>').join('')+'</select><button class="btn light" type="button" '+(r.status==='Selesai'?'disabled title="Jadwal sudah selesai" ':'')+' onclick="editSchedule(\''+r.id+'\')">✎ Edit</button><button class="btn danger" type="button" onclick="deleteSchedule(\''+r.id+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg>Hapus</button></div></article>';
 }
 async function loadSchedules(){
- const filter=$('scheduleFilterDate').value;let rows=[];
- try{let q=sb.from('work_schedules').select('*').order('visit_date',{ascending:false}).order('visit_time',{ascending:true});if(filter)q=q.eq('visit_date',filter);const {data,error}=await q;if(error)throw error;rows=data||[];await CCOfflineStore.putSnapshot('schedules:'+filter,rows)}
- catch(e){rows=await CCOfflineStore.getSnapshot('schedules:'+filter)||[];if(!rows.length&&!(await CCOfflineStore.listOps('schedule')).length){$('scheduleList').innerHTML='<div class="empty">Jadwal belum dapat dimuat: '+esc(e.message)+'</div>';return}}
- const ops=await CCOfflineStore.listOps('schedule');ops.forEach(op=>{if(op.action==='upsert'){rows=rows.filter(r=>String(r.id)!==String(op.recordId));rows.push(op.values)}else if(op.action==='update'){rows=rows.map(r=>String(r.id)===String(op.recordId)?Object.assign({},r,op.values):r)}else if(op.action==='delete')rows=rows.filter(r=>String(r.id)!==String(op.recordId))});
- if(filter)rows=rows.filter(r=>r.visit_date===filter);if(!rows.length){$('scheduleList').innerHTML='<div class="empty">Belum ada jadwal untuk tanggal ini. Tambahkan jadwal kunjungan di atas.</div>';return}
+ const filter=$('scheduleFilterDate').value;
+ const upcomingView=new URLSearchParams(location.search).get('view')==='upcoming';
+ let rows=[];
+ try{
+  let q=sb.from('work_schedules').select('*');
+  if(upcomingView)q=q.gte('visit_date',today()).or('status.is.null,status.neq.Selesai').order('visit_date',{ascending:true}).order('visit_time',{ascending:true});
+  else q=q.order('visit_date',{ascending:false}).order('visit_time',{ascending:true});
+  if(filter&&!upcomingView)q=q.eq('visit_date',filter);
+  const {data,error}=await q;if(error)throw error;rows=data||[];
+  await CCOfflineStore.putSnapshot('schedules:'+(upcomingView?'upcoming':filter),rows)
+ }catch(e){
+  rows=await CCOfflineStore.getSnapshot('schedules:'+(upcomingView?'upcoming':filter))||[];
+  if(!rows.length&&!(await CCOfflineStore.listOps('schedule')).length){$('scheduleList').innerHTML='<div class="empty">Jadwal belum dapat dimuat: '+esc(e.message)+'</div>';return}
+ }
+ const ops=await CCOfflineStore.listOps('schedule');
+ ops.forEach(op=>{if(op.action==='upsert'){rows=rows.filter(r=>String(r.id)!==String(op.recordId));rows.push(op.values)}else if(op.action==='update'){rows=rows.map(r=>String(r.id)===String(op.recordId)?Object.assign({},r,op.values):r)}else if(op.action==='delete')rows=rows.filter(r=>String(r.id)!==String(op.recordId))});
+ if(upcomingView)rows=rows.filter(r=>r.visit_date>=today()&&r.status!=='Selesai');
+ else if(filter)rows=rows.filter(r=>r.visit_date===filter);
+ rows.sort((a,b)=>{const d=upcomingView?a.visit_date.localeCompare(b.visit_date):b.visit_date.localeCompare(a.visit_date);return d||String(a.visit_time||'').localeCompare(String(b.visit_time||''))});
+ if(!rows.length){$('scheduleList').innerHTML='<div class="empty">'+(upcomingView?'Belum ada jadwal mendatang. Semua agenda mendatang akan tampil di sini setelah dibuat.':'Belum ada jadwal untuk tanggal ini. Tambahkan jadwal kunjungan di atas.')+'</div>';return}
  const grouped={};rows.forEach(r=>{(grouped[r.visit_date]||(grouped[r.visit_date]=[])).push(r)});
- $('scheduleList').innerHTML=Object.entries(grouped).map(([date,items])=>{const groupId='schedule-day-'+date.replace(/[^0-9]/g,'');return '<section class="schedule-day-group"><button type="button" class="schedule-day-toggle" aria-expanded="false" aria-controls="'+groupId+'"><span><strong>'+esc(fmtDate(date))+'</strong><small>'+items.length+' jadwal / janji temu</small></span><span class="schedule-day-chevron">⌄</span></button><div class="schedule-day-items" id="'+groupId+'" hidden>'+items.map(scheduleCardHtml).join('')+'</div></section>'}).join('');
+ $('scheduleList').innerHTML=Object.entries(grouped).map(([date,items])=>{const groupId='schedule-day-'+date.replace(/[^0-9]/g,'');return '<section class="schedule-day-group"><button type="button" class="schedule-day-toggle" aria-expanded="'+(upcomingView?'true':'false')+'" aria-controls="'+groupId+'"><span><strong>'+esc(fmtDate(date))+'</strong><small>'+items.length+' jadwal / janji temu</small></span><span class="schedule-day-chevron">⌄</span></button><div class="schedule-day-items" id="'+groupId+'" '+(upcomingView?'':'hidden')+'>'+items.map(scheduleCardHtml).join('')+'</div></section>'}).join('');
  $('scheduleList').querySelectorAll('.schedule-day-toggle').forEach(btn=>btn.addEventListener('click',()=>{const panel=$(btn.getAttribute('aria-controls'))||document.getElementById(btn.getAttribute('aria-controls'));const opening=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(opening));panel.hidden=!opening}));
 }
 function attendanceCard(name,row,date){
@@ -667,7 +682,7 @@ function setupSeparatePage(){
 
 async function init(){
  if(!await guard())return;
- $('visitDate').value=today();$('visitTime').value='09:00 WIB';$('scheduleFilterDate').value=today();$('attendanceDate').value=today();prepareMultiScheduleForm();
+ $('visitDate').value=today();$('visitTime').value='09:00 WIB';$('scheduleFilterDate').value=new URLSearchParams(location.search).get('view')==='upcoming'?'':today();$('attendanceDate').value=today();prepareMultiScheduleForm();
  setupSeparatePage();if(PAGE==='schedule')loadSchedules();else loadAttendance();
   sb.channel('work-pages-live-'+PAGE).on('postgres_changes',{event:'*',schema:'public',table:PAGE==='schedule'?'work_schedules':'technician_attendance'},()=>{if(PAGE==='schedule')loadSchedules();else loadAttendance()}).subscribe((status,error)=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')console.warn('Realtime jadwal:',status,error||'')});
 }
