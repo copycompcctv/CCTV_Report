@@ -730,6 +730,69 @@ body .status-card{width:100%!important;flex:0 0 auto!important;margin:0!importan
  body .status-brand{margin:0 auto 7px!important}
 }
 </style>
+
+<style id="cc-status-brand-visual-fix-v2">
+/* Header dibuat ringkas dan terang seperti halaman login. */
+body .status-main{
+ width:min(540px,calc(100% - 28px))!important;
+ max-width:540px!important;
+}
+body .status-brand{
+ box-sizing:border-box!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:flex-start!important;gap:12px!important;
+ width:100%!important;min-height:0!important;height:auto!important;
+ margin:0 auto 10px!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ text-align:left!important;isolation:auto!important;overflow:visible!important;
+}
+body .status-logo{
+ box-sizing:border-box!important;position:relative!important;
+ flex:0 0 42px!important;width:42px!important;height:42px!important;
+ min-width:42px!important;min-height:42px!important;
+ margin:0!important;padding:0!important;
+ display:grid!important;place-items:center!important;
+ border:0!important;border-radius:11px!important;
+ background:#eaf2ff!important;box-shadow:none!important;overflow:hidden!important;
+}
+body .status-logo:before{display:none!important;content:none!important}
+body .status-logo img{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:100%!important;
+ padding:3px!important;object-fit:contain!important;filter:none!important;
+}
+body .status-brand-title{
+ flex:0 1 auto!important;min-width:0!important;width:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;gap:2px!important;text-align:left!important;
+}
+body .status-brand-title strong{
+ color:#1b2d4a!important;font-size:18px!important;line-height:1.1!important;
+ font-weight:800!important;letter-spacing:-.035em!important;text-shadow:none!important;
+ white-space:nowrap!important;text-align:left!important;
+}
+body .status-brand-title span{
+ color:#8794a8!important;font-size:8px!important;line-height:1.2!important;
+ font-weight:800!important;letter-spacing:.13em!important;text-shadow:none!important;
+ white-space:nowrap!important;text-align:left!important;
+}
+body .status-card{
+ width:100%!important;margin:0!important;
+ background:rgba(255,255,255,.96)!important;color:#172b4d!important;
+ border:1px solid #e4eaf3!important;
+ box-shadow:0 6px 24px rgba(23,48,83,.06)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+@media(max-width:760px){
+ body .status-main{width:calc(100% - 28px)!important;max-width:540px!important}
+ body .status-brand{gap:9px!important;margin:0 auto 8px!important}
+ body .status-logo{flex-basis:36px!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;border-radius:9px!important}
+ body .status-brand-title strong{font-size:15px!important}
+ body .status-brand-title span{font-size:7px!important}
+}
+</style>
 </head><body>
 <main class="status-main">
 <section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
