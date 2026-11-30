@@ -222,7 +222,6 @@ header .nav-icon:active{background:#1768e8!important;border-color:#1768e8!import
 #testAttendanceCard .person-head .test-reset svg{display:block!important;width:16px!important;height:16px!important;flex:0 0 16px!important}
 </style>
 <link rel="stylesheet" href="./design-system.css?v=20261130c">
-<link rel="stylesheet" href="page-refresh.css?v=20261130a">
 </head><body>
 <header>
 <img class="brand-logo" src="logo-copy-computer.PNG" alt="Copy Computer">
@@ -356,7 +355,7 @@ function renderHistory(rows,selectedDate){
 function renderHistoryDates(rows){
  const dates=[...new Set(rows.map(row=>row.attendance_date))].sort((a,b)=>b.localeCompare(a));
  if(!dates.length){$('attendanceSummary').innerHTML='<div class="empty">Belum ada riwayat absensi.</div>';return;}
- $('attendanceSummary').innerHTML='<div class="history-date-list">'+dates.map(date=>'<button type="button" class="history-date-row" aria-label="Lihat detail absensi '+dateText(date)+'" onclick="openHistoryDate(\''+date+'\')"><span>'+esc(dateText(date))+'</span><span class="history-date-arrow history-date-view" aria-hidden="true"></span></button>').join('')+'</div>';
+ $('attendanceSummary').innerHTML='<div class="history-date-list">'+dates.map(date=>'<button type="button" class="history-date-row" onclick="openHistoryDate(\''+date+'\')"><span>'+esc(dateText(date))+'</span><span class="history-date-arrow">Lihat teknisi ›</span></button>').join('')+'</div>';
 }
 window.showHistoryDates=()=>renderHistoryDates(historyRows);
 window.openHistoryDate=date=>{
