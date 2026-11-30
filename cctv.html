@@ -1028,7 +1028,7 @@ html.cc-dashboard-embed #appRoot .toast{bottom:16px!important}
           <div class="cctv-submenu-title"><span>MENU CCTV REPORT</span><h1>Pilih Menu</h1><p>Kelola laporan pekerjaan CCTV Anda.</p></div>
         </div>
         <div class="cctv-submenu-grid">
-          <button type="button" class="cctv-submenu-card" data-act="view" data-v="isi">
+          <button type="button" class="cctv-submenu-card" data-act="new">
             <span class="cctv-submenu-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></span>
             <strong>Laporan Baru</strong><small>Buat laporan pekerjaan</small>
           </button>
@@ -1873,11 +1873,11 @@ document.addEventListener('click',function(e){
       }
       setView(b.dataset.v);break;
     }
-    case 'new':{isReadOnly=false;var n=blankReport();n.ownerId=currentUser?currentUser.id:'';db.reports=db.reports.filter(function(x){return x.saved!==false});db.reports.push(n);db.currentId=n.id;setView('isi');focusEl('customer');break}
+    case 'new':{isReadOnly=false;var previous=cur(),n=blankReport();n.ownerId=currentUser?currentUser.id:'';db.reports=db.reports.filter(function(x){return x.saved!==false});db.reports.push(n);db.currentId=n.id;delete pendingFiles[previous.id];setView('isi');render();renderAttachments();renderHistory();saveNow();focusEl('customer');break}
     case 'reset-form':{
       if(!confirm('Kosongkan formulir ini? Laporan yang sudah tersimpan di History tidak akan dihapus.'))break;
       var old=cur(),fresh=blankReport();fresh.ownerId=currentUser?currentUser.id:'';
-      db.reports=db.reports.filter(function(x){return x.saved!==false&&x.id!==old.id?true:x.saved!==false});
+      db.reports=db.reports.filter(function(x){return x.id!==old.id&&x.saved!==false});
       db.reports.push(fresh);db.currentId=fresh.id;delete pendingFiles[old.id];isReadOnly=false;render();renderAttachments();renderHistory();toast('Form baru dikosongkan. History tetap aman.');break;
     }
     case 'dismiss-install':try{localStorage.setItem('laporan-cctv-install','1')}catch(x){}$('install').hidden=true;break;
