@@ -233,39 +233,39 @@ body.login-view #loginPanel{
 }
 </style>
 
-<style id="cc-dashboard-header-align-grid-v1">
-/* Align the brand header's left edge with the dashboard card grid only. */
-@media screen {
-  body.app-menu-view .welcome-brand{
-    left:22px!important;
-    right:22px!important;
-    width:auto!important;
-    max-width:none!important;
-    transform:none!important;
-    padding-left:0!important;
-  }
-}
-@media(max-width:760px){
-  body.app-menu-view .welcome-brand{
-    left:12px!important;
-    right:12px!important;
-    width:auto!important;
-    max-width:none!important;
-    transform:none!important;
-    padding-left:0!important;
-  }
-}
-</style>
 
-<style id="cc-dashboard-exit-align-right-v2">
-/* Move only the top-right Keluar control to the dashboard grid's right edge. */
-@media (min-width:761px){
+
+
+
+<style id="cc-dashboard-header-grid-alignment-v3">
+/* Header follows the exact inner width of the dashboard card grid. */
+@media screen and (min-width:761px){
+  body.app-menu-view .welcome-brand{
+    left:50%!important;
+    right:auto!important;
+    width:calc(100% - 44px)!important;
+    max-width:none!important;
+    transform:translateX(-50%)!important;
+    padding-left:0!important;
+    padding-right:150px!important;
+  }
   body.app-menu-view .menu-toolbar{
-    right:-35px!important;
+    right:22px!important;
   }
 }
-</style>
-</head>
+@media screen and (max-width:760px){
+  body.app-menu-view .welcome-brand{
+    left:50%!important;
+    right:auto!important;
+    width:calc(100% - 24px)!important;
+    max-width:none!important;
+    transform:translateX(-50%)!important;
+  }
+  body.app-menu-view .menu-toolbar{
+    right:12px!important;
+  }
+}
+</style></head>
 <body class="app-booting login-view">
 <main>
 <section class="welcome-brand" aria-label="Identitas Copy Computer">
