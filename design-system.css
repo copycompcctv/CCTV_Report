@@ -84,3 +84,20 @@ body:has(.shell) .hero p{color:var(--cc-muted)!important}
  .panel,.stat,.card,.hero{border-radius:11px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Dashboard cleanup: keep unique Tech Zone features, remove repeated decoration */
+.cc-summary-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.cc-summary-stat:nth-child(3){display:none!important}
+#techZone .tz-kicker,
+#techZone .tz-heading p,
+#techZone .tz-note{display:none!important}
+#techZone .tz-shell{padding:12px!important}
+#techZone .tz-heading{margin-bottom:10px!important}
+#techZone .tz-grid{gap:8px!important}
+#techZone .tz-card{padding:10px!important}
+#techZone .tz-achievement{margin-top:9px!important}
+.cc-more-heading p{display:none!important}
+@media(max-width:760px){
+ .cc-summary-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #techZone .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
