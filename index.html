@@ -178,9 +178,9 @@ main{position:relative;width:min(1160px,100%);max-width:1160px;margin:0 auto!imp
 @media(max-width:360px){main{padding-left:10px!important;padding-right:10px!important}#menuPanel>.menu>.module{padding:8px 7px}#menuPanel>.menu>.module .symbol{width:35px;height:35px;min-width:35px}.cc-coco-cta{font-size:7px;padding:7px}.cc-summary-stats{gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
 
-/* Login: align brand header with the login card on desktop and web */
-.login-view .welcome-brand{width:min(420px,100%);margin:0 auto 24px;padding:0}
-@media(max-width:760px){.login-view .welcome-brand{width:min(420px,100%);margin:0 auto 18px;padding:0}}
+/* Login: keep the brand aligned with the card and tighten the vertical gap. */
+.login-view .welcome-brand{width:min(420px,100%);min-height:48px;margin:0 auto 8px;padding:0}
+@media(max-width:760px){.login-view .welcome-brand{width:min(420px,100%);min-height:42px;margin:0 auto 7px;padding:0}}
 </style>
 
 <style id="cc-dashboard-native-frame">
