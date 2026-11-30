@@ -232,6 +232,30 @@ body.login-view #loginPanel{
   body.login-view .welcome-brand{margin:0 auto 7px!important}
 }
 </style>
+
+<style id="cc-dashboard-header-align-grid-v1">
+/* Align the brand header's left edge with the dashboard card grid only. */
+@media screen {
+  body.app-menu-view .welcome-brand{
+    left:22px!important;
+    right:22px!important;
+    width:auto!important;
+    max-width:none!important;
+    transform:none!important;
+    padding-left:0!important;
+  }
+}
+@media(max-width:760px){
+  body.app-menu-view .welcome-brand{
+    left:12px!important;
+    right:12px!important;
+    width:auto!important;
+    max-width:none!important;
+    transform:none!important;
+    padding-left:0!important;
+  }
+}
+</style>
 </head>
 <body class="app-booting login-view">
 <main>
