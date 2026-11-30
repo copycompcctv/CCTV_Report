@@ -705,6 +705,31 @@ body .status-brand-title span{
 }
 </style>
 
+
+<style id="cc-status-center-layout-v1">
+/* Cek Servisan: center logo/header and lookup card together in the page. */
+body .status-main{
+ width:min(420px,calc(100% - 28px))!important;max-width:420px!important;
+ min-height:100vh!important;min-height:100svh!important;
+ margin:0 auto!important;padding:24px 0!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:stretch!important;
+}
+body .status-brand{
+ width:100%!important;max-width:100%!important;
+ margin:0 auto 8px!important;padding:0!important;
+ align-self:center!important;
+}
+body .status-card{width:100%!important;flex:0 0 auto!important;margin:0!important}
+@media(max-width:760px){
+ body .status-main{
+  width:calc(100% - 28px)!important;max-width:420px!important;
+  min-height:100vh!important;min-height:100svh!important;
+  margin:0 auto!important;padding:18px 0!important;
+ }
+ body .status-brand{margin:0 auto 7px!important}
+}
+</style>
 </head><body>
 <main class="status-main">
 <section class="status-brand" aria-label="Header Copy Computer"><div class="status-logo"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer" fetchpriority="high" decoding="async"></div><div class="status-brand-title"><strong>COPY COMPUTER</strong><span>BUSINESS MANAGEMENT SYSTEM</span></div><div class="status-info"><div class="status-date-compact" id="statusDateTime" aria-label="Tanggal dan waktu Indonesia Barat">Memuat...</div></div></section>
