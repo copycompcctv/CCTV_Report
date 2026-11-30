@@ -209,6 +209,11 @@ main{position:relative;width:min(1160px,100%);max-width:1160px;margin:0 auto!imp
  body.app-menu-view #ccModuleHost{top:62px!important;bottom:calc(59px + env(safe-area-inset-bottom))!important}
 }
 @media(prefers-reduced-motion:no-preference){#ccModuleHost iframe{animation:ccFrameIn .18s ease-out}@keyframes ccFrameIn{from{opacity:.75}to{opacity:1}}}
+
+/* Brand typography: title and subtitle share one exact left alignment. */
+.welcome-brand .cc-brand-copy{align-items:flex-start!important;text-align:left!important}
+.welcome-brand .cc-brand-copy strong,
+.welcome-brand .cc-brand-copy small{display:block!important;align-self:flex-start!important;width:max-content!important;max-width:100%!important;margin-left:0!important;text-align:left!important}
 </style>
 </head>
 <body class="app-booting login-view">
