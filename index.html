@@ -3140,6 +3140,105 @@ body.app-menu-view .cc-bottom-nav a.is-active{color:#1768c5!important}
  body.app-menu-view .cc-bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:1000!important;padding-bottom:env(safe-area-inset-bottom)!important}
 }
 </style>
+
+<style id="cc-minimal-redesign-v1">
+/* Copy Computer — minimal professional dashboard refresh */
+:root{--cc-ink:#172b4d;--cc-blue:#2563c7;--cc-muted:#718096;--cc-line:#e5eaf1;--cc-surface:#fff;--cc-page:#f5f7fa}
+html,body{background:var(--cc-page)!important;color:var(--cc-ink)!important}
+body::before{display:none!important;background:none!important;opacity:0!important}
+body.app-menu-view{background:var(--cc-page)!important}
+body.app-menu-view main{width:min(1120px,100%)!important;max-width:1120px!important;margin:0 auto!important;padding:22px 24px 100px!important}
+body.app-menu-view .welcome-brand{width:100%!important;max-width:1120px!important;display:grid!important;grid-template-columns:54px minmax(0,1fr) auto!important;grid-template-areas:"logo brand-copy info"!important;align-items:center!important;gap:12px!important;margin:0 auto 28px!important;padding:14px 18px!important;border:1px solid var(--cc-line)!important;border-radius:16px!important;background:#fff!important;box-shadow:0 2px 8px rgba(18,38,63,.035)!important;text-align:left!important}
+body.app-menu-view .welcome-brand .welcome-logo{grid-area:logo!important;width:48px!important;height:48px!important;min-width:48px!important;margin:0!important;padding:4px!important;border:0!important;border-radius:12px!important;background:#f2f5f9!important;box-shadow:none!important}
+body.app-menu-view .welcome-brand .welcome-logo img{width:100%!important;height:100%!important;object-fit:contain!important;filter:none!important}
+body.app-menu-view .welcome-brand .cc-brand-copy{grid-area:brand-copy!important;display:flex!important;flex-direction:column!important;gap:1px!important;min-width:0!important;text-align:left!important}
+body.app-menu-view .welcome-brand .cc-brand-copy strong{color:var(--cc-ink)!important;font-size:20px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:-.04em!important}
+body.app-menu-view .welcome-brand .cc-brand-copy strong span{color:var(--cc-blue)!important}
+body.app-menu-view .welcome-brand .cc-brand-copy small{color:var(--cc-muted)!important;font-size:9px!important;letter-spacing:.12em!important;font-weight:700!important}
+body.app-menu-view .welcome-brand .welcome-info{grid-area:info!important;width:auto!important;margin:0!important}
+body.app-menu-view .welcome-brand .date-time-row{display:flex!important;gap:8px!important}
+body.app-menu-view .welcome-brand .date-chip{min-height:40px!important;padding:6px 9px!important;border:0!important;border-radius:10px!important;background:#f5f7fa!important;backdrop-filter:none!important}
+body.app-menu-view .welcome-brand .mini-icon{width:26px!important;height:26px!important;border-radius:8px!important;background:#e8effa!important;color:var(--cc-blue)!important;font-size:15px!important;box-shadow:none!important}
+body.app-menu-view .welcome-brand .date-chip small{font-size:8px!important;color:var(--cc-muted)!important}
+body.app-menu-view .welcome-brand .date-chip strong,body.app-menu-view .welcome-brand .date-chip-right strong{font-size:10px!important;color:var(--cc-ink)!important}
+body.app-menu-view .cc-home-greeting{margin:0 0 18px!important;padding:0!important}
+body.app-menu-view .cc-home-greeting>p{margin:0 0 4px!important;color:var(--cc-blue)!important;font-size:10px!important;letter-spacing:.14em!important;font-weight:800!important}
+body.app-menu-view .cc-home-greeting h1{margin:0!important;color:var(--cc-ink)!important;font-size:clamp(23px,3vw,30px)!important;letter-spacing:-.045em!important;font-weight:800!important}
+body.app-menu-view .cc-home-greeting>span{color:var(--cc-muted)!important;font-size:13px!important}
+body.app-menu-view .menu-toolbar{position:static!important;width:100%!important;height:auto!important;margin:0 0 10px!important;justify-content:flex-end!important}
+body.app-menu-view .menu-toolbar .lock-btn{min-height:36px!important;padding:7px 11px!important;border:1px solid var(--cc-line)!important;border-radius:10px!important;background:#fff!important;color:#53657d!important;box-shadow:none!important;font-size:12px!important}
+body.app-menu-view .menu-toolbar .lock-btn svg,body.app-menu-view .menu-toolbar .lock-btn svg *{color:#64748b!important;stroke:#64748b!important}
+body.app-menu-view #menuPanel>.menu{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body.app-menu-view #menuPanel>.menu>.module{min-height:112px!important;height:auto!important;padding:15px 12px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;text-align:left!important;border:1px solid var(--cc-line)!important;border-radius:14px!important;background:#fff!important;box-shadow:0 2px 7px rgba(18,38,63,.035)!important;backdrop-filter:none!important;transform:none!important}
+body.app-menu-view #menuPanel>.menu>.module:before,body.app-menu-view #menuPanel>.menu>.module:after{display:none!important;content:none!important}
+body.app-menu-view #menuPanel>.menu>.module .symbol{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;margin:0!important;padding:9px!important;border:0!important;border-radius:12px!important;background:#edf3fb!important;box-shadow:none!important}
+body.app-menu-view #menuPanel>.menu>.module .symbol svg{width:30px!important;height:30px!important;max-width:30px!important;max-height:30px!important;filter:none!important}
+body.app-menu-view #menuPanel>.menu>.module .symbol.cs-tech-logo svg{width:42px!important;height:42px!important;max-width:42px!important;max-height:42px!important}
+body.app-menu-view #menuPanel>.menu>.module h2{margin:0!important;padding:0!important;color:var(--cc-ink)!important;font-size:14px!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.01em!important;text-align:left!important;text-shadow:none!important}
+body.app-menu-view #menuPanel>.menu>.module h2 span{color:var(--cc-blue)!important}
+body.app-menu-view #menuPanel>.menu>.module:hover{border-color:#c8d7ec!important;background:#fbfcfe!important;box-shadow:0 4px 12px rgba(18,38,63,.06)!important}
+body.app-menu-view .cc-home-overview,body.app-menu-view .cc-home-agenda{margin:18px 0 0!important;padding:18px!important;border:1px solid var(--cc-line)!important;border-radius:14px!important;background:#fff!important;color:var(--cc-ink)!important;box-shadow:0 2px 7px rgba(18,38,63,.035)!important}
+body.app-menu-view .cc-home-section-heading span,body.app-menu-view .cc-home-calendar-copy>span{color:var(--cc-blue)!important;font-size:9px!important;letter-spacing:.13em!important;font-weight:800!important}
+body.app-menu-view .cc-home-section-heading h2,body.app-menu-view .cc-home-calendar-copy strong{color:var(--cc-ink)!important;font-size:17px!important;font-weight:750!important}
+body.app-menu-view .cc-home-info-card{border:1px solid var(--cc-line)!important;border-radius:11px!important;background:#fff!important;box-shadow:none!important}
+body.app-menu-view .cc-home-info-icon{background:#edf3fb!important;color:var(--cc-blue)!important}
+body.app-menu-view .cc-home-info-copy strong{color:var(--cc-ink)!important}
+body.app-menu-view .cc-home-info-copy small,body.app-menu-view .cc-home-calendar-copy small{color:var(--cc-muted)!important}
+body.app-menu-view .cc-home-calendar-icon{background:#edf3fb!important;color:var(--cc-blue)!important}
+body.app-menu-view .cc-home-agenda>a{color:var(--cc-blue)!important}
+body.app-menu-view .cc-home-more{margin:14px 0!important;gap:10px!important}
+body.app-menu-view .cc-home-more a{border:1px solid var(--cc-line)!important;border-radius:11px!important;background:#fff!important;color:var(--cc-ink)!important;box-shadow:none!important}
+body.app-menu-view .cc-tech-group,body.app-menu-view #techZone{color:var(--cc-ink)!important}
+body.app-menu-view .cc-tool-heading h2,body.app-menu-view #techZone .tz-heading h2{color:var(--cc-ink)!important}
+body.app-menu-view .cc-tool-heading p,body.app-menu-view #techZone .tz-heading p{color:var(--cc-muted)!important}
+body.app-menu-view .cc-tool-kicker,body.app-menu-view #techZone .tz-kicker{color:var(--cc-blue)!important}
+body.app-menu-view .cc-tech-group .cc-tool-card,body.app-menu-view #techZone .tz-card{border:1px solid var(--cc-line)!important;border-radius:13px!important;background:#fff!important;box-shadow:0 2px 7px rgba(18,38,63,.035)!important;color:var(--cc-ink)!important}
+body.app-menu-view .cc-tech-group .cc-tool-card strong,body.app-menu-view #techZone .tz-card h3{color:var(--cc-ink)!important}
+body.app-menu-view .cc-tech-group .cc-tool-card small,body.app-menu-view #techZone .tz-card p{color:var(--cc-muted)!important}
+body.app-menu-view .cc-tech-group .cc-tool-icon,body.app-menu-view #techZone .tz-card-art,body.app-menu-view #techZone .tz-icon{border:0!important;border-radius:10px!important;background:#edf3fb!important;color:var(--cc-blue)!important;box-shadow:none!important;text-shadow:none!important}
+body.app-menu-view #techZone .tz-shell{border:1px solid var(--cc-line)!important;border-radius:15px!important;background:#fff!important;box-shadow:0 2px 8px rgba(18,38,63,.04)!important}
+body.app-menu-view #techZone .tz-xp{border:1px solid var(--cc-line)!important;border-radius:11px!important;background:#f7f9fc!important;box-shadow:none!important}
+body.app-menu-view #techZone .tz-xp strong{color:var(--cc-blue)!important}
+body.app-menu-view #techZone .tz-xp span,body.app-menu-view #techZone .tz-note{color:var(--cc-muted)!important}
+body.app-menu-view #techZone .tz-progress{background:#e9eef5!important}
+body.app-menu-view #techZone .tz-progress i{background:var(--cc-blue)!important}
+body.app-menu-view #techZone .tz-card button,body.app-menu-view #techZone .tz-action{border:0!important;border-radius:9px!important;background:var(--cc-blue)!important;color:#fff!important;box-shadow:none!important}
+body.app-menu-view .cc-bottom-nav{border-top:1px solid var(--cc-line)!important;background:rgba(255,255,255,.97)!important;box-shadow:0 -3px 12px rgba(18,38,63,.04)!important;backdrop-filter:blur(12px)!important}
+body.app-menu-view .cc-bottom-nav a,body.app-menu-view .cc-bottom-nav button{color:#718096!important}
+body.app-menu-view .cc-bottom-nav .active,body.app-menu-view .cc-bottom-nav [aria-current="page"]{color:var(--cc-blue)!important}
+@media(max-width:760px){
+ body.app-menu-view main{padding:12px 14px 96px!important}
+ body.app-menu-view .welcome-brand{grid-template-columns:44px minmax(0,1fr)!important;grid-template-areas:"logo brand-copy" "info info"!important;gap:8px!important;margin-bottom:20px!important;padding:11px 12px!important;border-radius:13px!important}
+ body.app-menu-view .welcome-brand .welcome-logo{width:42px!important;height:42px!important;min-width:42px!important}
+ body.app-menu-view .welcome-brand .cc-brand-copy strong{font-size:18px!important}
+ body.app-menu-view .welcome-brand .cc-brand-copy small{font-size:8px!important}
+ body.app-menu-view .welcome-brand .welcome-info{margin-top:3px!important}
+ body.app-menu-view .welcome-brand .date-time-row{display:grid!important;grid-template-columns:1fr 1.3fr!important;gap:6px!important}
+ body.app-menu-view .welcome-brand .date-chip{min-height:36px!important;padding:5px 7px!important}
+ body.app-menu-view .welcome-brand .mini-icon{width:23px!important;height:23px!important;min-width:23px!important}
+ body.app-menu-view .welcome-brand .date-chip strong,body.app-menu-view .welcome-brand .date-chip-right strong{font-size:9px!important}
+ body.app-menu-view .cc-home-greeting{margin-bottom:14px!important}
+ body.app-menu-view #menuPanel>.menu{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ body.app-menu-view #menuPanel>.menu>.module{min-height:92px!important;padding:10px 7px!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;text-align:center!important;border-radius:12px!important}
+ body.app-menu-view #menuPanel>.menu>.module .symbol{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;padding:7px!important;border-radius:10px!important}
+ body.app-menu-view #menuPanel>.menu>.module .symbol svg{width:26px!important;height:26px!important;max-width:26px!important;max-height:26px!important}
+ body.app-menu-view #menuPanel>.menu>.module .symbol.cs-tech-logo svg{width:38px!important;height:38px!important;max-width:38px!important;max-height:38px!important}
+ body.app-menu-view #menuPanel>.menu>.module h2{font-size:11px!important;text-align:center!important}
+ body.app-menu-view .cc-home-overview,body.app-menu-view .cc-home-agenda{padding:13px!important;margin-top:13px!important}
+ body.app-menu-view .cc-home-overview-grid{grid-template-columns:1fr!important}
+ body.app-menu-view .cc-home-more{display:grid!important;grid-template-columns:1fr 1fr!important}
+ body.app-menu-view #techZone .tz-grid,body.app-menu-view .cc-tech-group .cc-tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ body.app-menu-view #techZone .tz-card,body.app-menu-view .cc-tech-group .cc-tool-card{min-height:unset!important;padding:12px!important}
+ body.app-menu-view #techZone .tz-shell{padding:14px!important}
+ body.app-menu-view .cc-bottom-nav{left:0!important;right:0!important;bottom:0!important}
+}
+@media(max-width:360px){
+ body.app-menu-view #menuPanel>.menu{gap:6px!important}
+ body.app-menu-view #menuPanel>.menu>.module{min-height:86px!important;padding:8px 4px!important}
+ body.app-menu-view #menuPanel>.menu>.module h2{font-size:10px!important}
+}
+</style>
+
 </head>
 <body class="app-booting login-view">
 <main>
