@@ -1487,7 +1487,11 @@ function structure(r){
     });
     var title=(s.job||s.title||'').trim();
     var customTitle=s.job==='Servis Lainnya'?(s.jobCustom||'').trim():'';
-    if(title||lines.length||customTitle||(s.jobNote||'').trim()) secs.push({title:title,subTitle:customTitle,jobNote:(s.jobNote||'').trim(),bold:true,lines:lines});
+    var displayTitle=customTitle||title;
+    var jobNote=(s.jobNote||'').trim();
+    // Gabungkan keterangan pekerjaan ke nama pekerjaan untuk detail, teks, dan hasil cetak.
+    var combinedTitle=[displayTitle,jobNote].filter(Boolean).join(' ');
+    if(title||lines.length||customTitle||jobNote) secs.push({title:combinedTitle,subTitle:'',jobNote:'',bold:true,lines:lines});
   });
   var meta=[];
   if(r.showMeta){ if((r.address||'').trim()) meta.push(r.address.trim()); var d=fmtDate(r.date); if(d) meta.push(d); }
