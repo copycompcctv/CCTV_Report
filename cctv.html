@@ -2093,7 +2093,25 @@ function renderCatalog(){
 /* ---------- Riwayat ---------- */
 function renderHistory(){
   var q=($('sq').value||'').toLowerCase().trim();
-  var list=db.reports.filter(function(r){return r.saved!==false}).slice().sort(function(a,b){var da=String(a.date||''),dbb=String(b.date||'');if(da!==dbb)return dbb.localeCompare(da);return (b.createdAt||0)-(a.createdAt||0)}).filter(function(r){return !q||(r.customer+' '+r.address).toLowerCase().indexOf(q)>=0});
+  function historyDateValue(value,createdAt){
+    var raw=String(value||'').trim(),m,year,month,day;
+    m=/^(\\d{4})-(\\d{1,2})-(\\d{1,2})$/.exec(raw);
+    if(m){year=+m[1];month=+m[2];day=+m[3]}
+    else{
+      m=/^(\\d{1,2})[\\/.-](\\d{1,2})[\\/.-](\\d{4})$/.exec(raw);
+      if(m){day=+m[1];month=+m[2];year=+m[3]}
+    }
+    if(m&&year>0&&month>=1&&month<=12&&day>=1&&day<=31){
+      var dt=new Date(Date.UTC(year,month-1,day));
+      if(dt.getUTCFullYear()===year&&dt.getUTCMonth()===month-1&&dt.getUTCDate()===day)return dt.getTime();
+    }
+    var parsed=Date.parse(raw);
+    return Number.isFinite(parsed)?parsed:(Number(createdAt)||0);
+  }
+  var list=db.reports.filter(function(r){return r.saved!==false}).slice().sort(function(a,b){
+    var delta=historyDateValue(b.date,b.createdAt)-historyDateValue(a.date,a.createdAt);
+    return delta||((Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+  }).filter(function(r){return !q||(r.customer+' '+r.address).toLowerCase().indexOf(q)>=0});
   $('hist').innerHTML=list.length?list.map(function(r){
     var s=structure(r),n=0,tc=totalCable(r);s.secs.forEach(function(x){n+=x.lines.length});
     var id=esc(r.id),d=fmtDate(r.date);
