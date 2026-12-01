@@ -1025,7 +1025,7 @@ html.cc-dashboard-embed #appRoot .toast{bottom:16px!important}
 
   <div class="cols">
     <div class="main">
-      <section id="v-menu" class="cctv-submenu" aria-label="Menu CCTV Report">
+      <section id="v-menu" class="cctv-submenu" aria-label="Menu CCTV Report" hidden>
         <div class="cctv-submenu-head">
           <button type="button" class="cctv-back-dashboard" data-act="dashboard-home" aria-label="Kembali ke dashboard">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
@@ -1810,7 +1810,8 @@ function showReportPopup(r){
 
 /* ---------- Navigasi ---------- */
 function setView(v,keepScroll,keepCurrentReport){
-  if(['menu','isi','riwayat','barang'].indexOf(v)<0)v='isi';
+  /* Menu perantara lama sudah dihentikan: CCTV selalu masuk ke form atau History. */
+  if(['isi','riwayat','barang'].indexOf(v)<0)v='isi';
   if(v==='isi'&&!keepCurrentReport&&!isReadOnly&&cur().saved!==false){var fresh=blankReport();fresh.ownerId=currentUser?currentUser.id:'';db.reports=db.reports.filter(function(x){return x.saved!==false});db.reports.push(fresh);db.currentId=fresh.id;}
   view=v;
   try{localStorage.setItem(VIEW_KEY,v)}catch(e){}
@@ -2186,7 +2187,7 @@ async function enterApp(user){
   $('appRoot').hidden=false;setStatus();render();renderCatalog();renderHistory();setView('isi',true,true);
   if(cloudReady)startRealtime();
 }
-$('backBtn').addEventListener('click',function(){if(view!=='menu'){setView('menu');return}if(new URLSearchParams(location.search).get('embed')==='dashboard'){window.parent.postMessage({type:'cc-dashboard-home'},location.origin);return}if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)history.back();else location.href='./'});
+$('backBtn').addEventListener('click',function(){if(new URLSearchParams(location.search).get('embed')==='dashboard'){window.parent.postMessage({type:'cc-dashboard-home'},location.origin);return}if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1)history.back();else location.href='./'});
 $('logoutBtn').addEventListener('click',async function(){
   cloudReady=false;if(realtimeChannel){await sb.removeChannel(realtimeChannel);realtimeChannel=null}
   await sb.auth.signOut({scope:'local'});currentUser=null;currentProfile=null;sessionStorage.removeItem('cc_app_unlocked');localStorage.removeItem('cc_last_activity');location.href='./';
