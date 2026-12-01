@@ -975,10 +975,18 @@ window.addEventListener('online',refresh);
    }
   }catch(err){}
  }
- frame.addEventListener('load',enforceEmbeddedShell);
+ async function sendDashboardSession(){
+  try{
+   var result=await sb.auth.getSession(),session=result&&result.data&&result.data.session;
+   if(!session||!frame.contentWindow)return;
+   frame.contentWindow.postMessage({type:'cc-dashboard-auth-session',access_token:session.access_token,refresh_token:session.refresh_token},location.origin);
+  }catch(error){console.warn('Sesi untuk CCTV belum dapat diteruskan:',error)}
+ }
+ frame.addEventListener('load',function(){enforceEmbeddedShell();sendDashboardSession()});
  function openCctv(e){
   if(e)e.preventDefault();
   if(!frame.src||!frame.src.includes('cctv.html?embed=dashboard'))frame.src='./cctv.html?embed=dashboard';
+  else sendDashboardSession();
   host.hidden=false;menu.hidden=false;document.body.classList.add('cc-module-open');
   document.querySelectorAll('.cc-bottom-nav a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#menuPanel')});
  }
@@ -989,7 +997,7 @@ window.addEventListener('online',refresh);
  }
  document.querySelectorAll('#menuPanel a[href="./cctv.html"],#menuPanel a[href="cctv.html"]').forEach(function(a){a.addEventListener('click',openCctv)});
  document.querySelector('.cc-bottom-nav a[href="#menuPanel"]')?.addEventListener('click',goHome);
- window.addEventListener('message',function(ev){if(ev.origin!==location.origin)return;if(ev.data&&ev.data.type==='cc-dashboard-home')goHome();if(ev.data&&ev.data.type==='cc-dashboard-auth-required'){var lock=document.getElementById('lockButton');if(lock)lock.click()}});
+ window.addEventListener('message',function(ev){if(ev.origin!==location.origin)return;if(ev.data&&ev.data.type==='cc-dashboard-home')goHome();if(ev.data&&ev.data.type==='cc-dashboard-auth-required'){console.warn('CCTV belum menerima sesi aplikasi; dashboard tetap aktif.')}});
 })();
 </script>
 </body>
