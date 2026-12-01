@@ -2831,6 +2831,40 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
  color:#087fa4!important
 }
 </style>
+
+<style id="cctv-added-job-delete-align">
+/* Tombol Hapus pekerjaan pada section tambahan sejajar kanan seperti Hapus Item Barang */
+#form .job-section .sec-head{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-rows:auto auto!important;
+  align-items:center!important;
+  column-gap:12px!important;
+  row-gap:10px!important;
+  width:100%!important;
+}
+#form .job-section .sec-head>.job-label{
+  grid-column:1!important;
+  grid-row:1!important;
+  min-width:0!important;
+  margin:0!important;
+}
+#form .job-section .sec-head>.del-job-btn{
+  grid-column:2!important;
+  grid-row:1!important;
+  justify-self:end!important;
+  align-self:center!important;
+  margin:0!important;
+  white-space:nowrap!important;
+}
+#form .job-section .sec-head>select{
+  grid-column:1/-1!important;
+  grid-row:2!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+</style>
 </body>
 
 <style id="compact-catalog-list-style">
