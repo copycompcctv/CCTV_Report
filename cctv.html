@@ -2166,10 +2166,30 @@ $('logoutBtn').addEventListener('click',async function(){
   cloudReady=false;if(realtimeChannel){await sb.removeChannel(realtimeChannel);realtimeChannel=null}
   await sb.auth.signOut({scope:'local'});currentUser=null;currentProfile=null;sessionStorage.removeItem('cc_app_unlocked');localStorage.removeItem('cc_last_activity');location.href='./';
 });
+function waitForDashboardSession(timeoutMs){
+ return new Promise(function(resolve){
+  var done=false,timer=setTimeout(function(){finish(null)},timeoutMs||5000);
+  function finish(session){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',receive);resolve(session)}
+  async function receive(event){
+   if(event.origin!==location.origin||event.source!==window.parent||!event.data||event.data.type!=='cc-dashboard-auth-session')return;
+   try{
+    var result=await sb.auth.setSession({access_token:event.data.access_token,refresh_token:event.data.refresh_token});
+    if(result.error)throw result.error;
+    finish(result.data.session||null);
+   }catch(error){console.error('Sesi dashboard CCTV:',error);finish(null)}
+  }
+  window.addEventListener('message',receive);
+ });
+}
 (async function start(){
   $('appRoot').hidden=true;
   try{
     var session=await sb.auth.getSession();
+    if((!session.data||!session.data.session)&&new URLSearchParams(location.search).get('embed')==='dashboard'){
+      var parentSession=await waitForDashboardSession(7000);
+      if(parentSession)session={data:{session:parentSession},error:null};
+      else session=await sb.auth.getSession();
+    }
     if(session.error)throw session.error;
     if(session.data.session&&(session.data.session.user.email||'').toLowerCase()===CCTV_LOGIN_EMAIL){
       await enterApp(session.data.session.user);
