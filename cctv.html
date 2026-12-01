@@ -3094,6 +3094,37 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
   background:none!important;background-image:none!important;box-shadow:none!important;
 }
 </style>
+
+<style id="cctv-scroll-container-final-v2">
+/* FINAL: desktop + mobile share one scroll viewport; tabs remain pinned within it */
+html,body{width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+#appRoot{
+ position:relative!important;display:block!important;
+ width:100%!important;height:100dvh!important;min-height:0!important;
+ max-height:100dvh!important;overflow:hidden!important;
+}
+#appRoot>.cols{
+ position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important;
+ box-sizing:border-box!important;margin:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+}
+#appRoot #cctvFormTabs{
+ position:sticky!important;top:0!important;z-index:100!important;
+ display:grid!important;isolation:isolate!important;
+ background:#fff!important;box-shadow:0 6px 16px rgba(24,57,111,.10)!important;
+}
+#appRoot #cctvFormTabs[hidden]{display:none!important}
+@media(max-width:700px){
+ #appRoot>.cols{padding:12px 12px 24px!important}
+ #appRoot #cctvFormTabs{top:0!important;margin:0 0 10px!important;padding:5px!important}
+}
+@media(min-width:701px){
+ #appRoot>.cols{padding:18px 30px 30px!important}
+ #appRoot #cctvFormTabs{top:0!important;margin:0 auto 16px!important}
+}
+</style>
 </body>
 
 <style id="compact-catalog-list-style">
