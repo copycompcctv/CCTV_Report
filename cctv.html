@@ -1489,9 +1489,8 @@ function structure(r){
     var customTitle=s.job==='Servis Lainnya'?(s.jobCustom||'').trim():'';
     var displayTitle=customTitle||title;
     var jobNote=(s.jobNote||'').trim();
-    // Gabungkan keterangan pekerjaan ke nama pekerjaan untuk detail, teks, dan hasil cetak.
-    var combinedTitle=[displayTitle,jobNote].filter(Boolean).join(' ');
-    if(title||lines.length||customTitle||jobNote) secs.push({title:combinedTitle,subTitle:'',jobNote:'',bold:true,lines:lines});
+    // Jenis pekerjaan dan keterangannya ditampilkan sebagai kolom label-nilai, seperti item barang.
+    if(title||lines.length||customTitle||jobNote) secs.push({title:displayTitle,subTitle:'',jobNote:jobNote,bold:true,lines:lines});
   });
   var meta=[];
   if(r.showMeta){ if((r.address||'').trim()) meta.push(r.address.trim()); var d=fmtDate(r.date); if(d) meta.push(d); }
@@ -1506,9 +1505,8 @@ function buildText(r){
   if(meta.length){out.push(aligned(meta[0][0],meta[0][1]));if(meta.length>1)out.push(aligned(meta[1][0],meta[1][1]));if(meta.length>2){out.push('');meta.slice(2).forEach(function(x){out.push(aligned(x[0],x[1]))})}}
   st.secs.forEach(function(s,i){
     if(i===0&&meta.length)out.push('');else if(i>0)out.push('');
-    if(s.title) out.push(s.bold?'*'+s.title+'*':s.title);
+    if(s.title) out.push(s.jobNote?'*'+s.title+'* : '+s.jobNote:(s.bold?'*'+s.title+'*':s.title));
     if(s.subTitle) out.push('*'+s.subTitle+'*');
-    if(s.jobNote)out.push('Keterangan tambahan: '+s.jobNote);
     s.lines.forEach(function(l){var p=l.indexOf(' : ');if(p>=0)l=l.slice(0,p).padEnd(detailWidth,' ')+l.slice(p);out.push('- '+l)});
   });
   if(st.catatan){out.push('');out.push('Keterangan Tambahan: '+st.catatan)}
@@ -1691,10 +1689,16 @@ function buildPdf(r,kop,logoJpeg){
   var s=structure(r);
   if(!s.secs.length){T('Belum ada isi laporan.',M,y,11,'F3',MUTE);y-=16}
   s.secs.forEach(function(sec){
-    if(sec.title){need(44);T(sec.title,M,y,11.5,'F2',ACC);y-=7;L(M,y,PW-M,y,0.5,RULE);y-=17}
+    var detailLabelW=Math.max(labelW,sec.title?tw(sec.title,10.5,false):0,sec.lines.reduce(function(w,line){var p=line.indexOf(' : ');return p>=0?Math.max(w,tw(line.slice(0,p),10.5,false)):w},0));
+    if(sec.title){
+      var jobValue=sec.jobNote||'',jobValueX=M+16+detailLabelW+8;
+      var jobChunks=jobValue?wrapText(jobValue,10.5,PW-M-jobValueX,false):[];
+      need(18*Math.max(1,jobChunks.length));
+      T(sec.title,M+16,y,10.5,'F2',INK);
+      if(jobValue){T(':',M+16+detailLabelW+3,y,10.5,'F1',INK);jobChunks.forEach(function(ln,i){if(i) y-=15;T(ln,jobValueX,y,10.5,'F1',INK)})}
+      y-=17;
+    }
     if(sec.subTitle){need(20);T(sec.subTitle,M+8,y,10.5,'F1',INK);y-=17}
-    if(sec.jobNote){need(18);T('Keterangan tambahan: '+sec.jobNote,M+8,y,9.5,'F1',INK);y-=15}
-    var detailLabelW=Math.max(labelW,sec.lines.reduce(function(w,line){var p=line.indexOf(' : ');return p>=0?Math.max(w,tw(line.slice(0,p),10.5,false)):w},0));
     sec.lines.forEach(function(item){
       var first=true;
       item.split('\n').forEach(function(p){
@@ -2142,7 +2146,7 @@ function showReportPopup(r){
  var st=structure(r),escv=esc;
  function row(label,value){if(value==null||String(value)==='')return '';return '<div class="detail-row"><b>'+escv(label)+'</b><div class="detail-value">'+escv(value)+'</div></div>'}
  var body=row('Tanggal',fmtDate(r.date))+row('Nama Teknisi',r.tech)+row('Nama Pelanggan',st.name)+row('No. HP / WA',r.phone)+row('Alamat Pelanggan',r.address);
- st.secs.forEach(function(sec){body+='<div class="detail-section">'+escv(sec.title||'Rincian pekerjaan')+'</div>';if(sec.subTitle)body+='<div class="detail-subtitle">'+escv(sec.subTitle)+'</div>';if(sec.jobNote)body+=row('Keterangan tambahan pekerjaan',sec.jobNote);sec.lines.forEach(function(line){var p=line.indexOf(' : ');if(p>=0)body+=row(line.slice(0,p),line.slice(p+3));else body+='<div class="detail-free">'+escv(line)+'</div>'})});
+ st.secs.forEach(function(sec){if(sec.title)body+=row(sec.title,sec.jobNote);if(sec.subTitle)body+='<div class="detail-subtitle">'+escv(sec.subTitle)+'</div>';sec.lines.forEach(function(line){var p=line.indexOf(' : ');if(p>=0)body+=row(line.slice(0,p),line.slice(p+3));else body+='<div class="detail-free">'+escv(line)+'</div>'})});
  body+=row('Keterangan Tambahan',st.catatan)+row('Catatan',st.note);
  box.innerHTML='<section class="detail-sheet"><div class="detail-head"><div class="detail-brand"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer"><div><b>COPY COMPUTER</b><div>Detail Laporan CCTV</div></div></div></div><div class="detail-body">'+(body||'<div class="detail-free">Detail laporan tidak tersedia.</div>')+'</div><div class="detail-foot"><button type="button" data-close-detail>Tutup</button></div></section>';
  var style=document.createElement('style');style.id='reportDetailPopupStyle';style.textContent='#reportDetailPopup .detail-sheet{background:#fff;color:#182335;width:min(760px,100%);max-height:88vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 12px 40px #0004}#reportDetailPopup .detail-head{border-bottom:2px solid #14243b;padding-bottom:12px}#reportDetailPopup .detail-brand{display:flex;align-items:center;gap:12px}#reportDetailPopup .detail-brand img{width:54px;height:54px;object-fit:contain}#reportDetailPopup .detail-brand b{font-size:18px}#reportDetailPopup .detail-brand div div{font-size:12px;margin-top:2px}#reportDetailPopup .detail-body{display:grid;grid-template-columns:minmax(145px,1fr) minmax(0,2fr);gap:9px 16px;margin:16px 0;font-size:14px;line-height:1.5}#reportDetailPopup .detail-row{display:contents}#reportDetailPopup .detail-row b{font-weight:700}#reportDetailPopup .detail-value{overflow-wrap:anywhere;white-space:pre-wrap}#reportDetailPopup .detail-section{grid-column:1/-1;font-weight:700;padding-top:10px;border-top:1px solid #dbe3ef}#reportDetailPopup .detail-subtitle{grid-column:1/-1;font-weight:600}#reportDetailPopup .detail-free{grid-column:1/-1;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:10px}#reportDetailPopup .detail-foot{text-align:right}#reportDetailPopup button{padding:9px 16px;border:0;border-radius:8px;background:#eaf0fb;color:#1768e8;font-weight:700;cursor:pointer}@media(max-width:520px){#reportDetailPopup{padding:10px!important}#reportDetailPopup .detail-sheet{padding:15px}#reportDetailPopup .detail-body{grid-template-columns:minmax(110px,.9fr) minmax(0,1.4fr);gap:8px 10px;font-size:13px}}';
