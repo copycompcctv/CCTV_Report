@@ -88,14 +88,13 @@
   padding:0!important;border-radius:9px!important;font-size:0!important;gap:0!important;
  }
  .jobactions button::before{font-size:19px!important;line-height:1!important}
- .jobactions button:nth-child(1)::before{content:"◉"}
- .jobactions button:nth-child(2)::before{content:"⌕"}
- .jobactions button:nth-child(3)::before{content:"✎"}
- .jobactions button:nth-child(4)::before{content:"↻"}
- .jobactions button:nth-child(5)::before{content:"▤"}
- .jobactions button:nth-child(7)::before{content:"⌫"}
- .jobactions button:nth-child(6){background:#E5F4EC!important;color:#116B49!important}
- .jobactions button:nth-child(6) svg{width:20px!important;height:20px!important;margin:0!important}
+ .jobactions .chat-action::before,.jobactions button[onclick^="showRecordDetail"]::before{content:"◉"}
+ .jobactions button[onclick^="edit"]::before,.jobactions button[onclick^="editOrder"]::before{content:"✎"}
+ .jobactions button[onclick^="status"]::before,.jobactions button[onclick^="orderStatus"]::before{content:"↻"}
+ .jobactions button[onclick^="receipt"]::before,.jobactions button[onclick^="printOrder"]::before{content:"▤"}
+ .jobactions button[onclick^="del("]::before,.jobactions button[onclick^="deleteOrder"]::before{content:"⌫"}
+ .jobactions button[onclick^="shareWhatsApp"],.jobactions button[onclick^="shareOrderWA"]{background:#E5F4EC!important;color:#116B49!important}
+ .jobactions button[onclick^="shareWhatsApp"] svg,.jobactions button[onclick^="shareOrderWA"] svg{width:20px!important;height:20px!important;margin:0!important}
  .jobactions .chat-unread-badge{font-size:10px!important;min-width:17px!important;height:17px!important;margin:0!important;position:absolute!important;right:-4px!important;top:-5px!important}
  .jobactions .chat-action{position:relative!important}
  #invoiceList .listcard .actions button[data-history-action]{
@@ -120,14 +119,12 @@
  section:not([hidden]){animation:ccModuleEnter .18s ease-out both}
  @keyframes ccModuleEnter{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 }
-@media(max-width:760px){
- @media screen{
+@media screen and (max-width:760px){
   body{padding-left:max(10px,env(safe-area-inset-left))!important;padding-right:max(10px,env(safe-area-inset-right))!important}
   .wrap{margin-top:12px!important;padding-left:0!important;padding-right:0!important}
   header{border-radius:11px!important}
   .panel,.stat,.card,.job,.person{border-radius:11px!important}
   .tabs,.tabs-in,.source-tabs{gap:5px!important;padding:4px!important}
   .tab,.source-tabs button{min-height:42px!important;font-size:13px!important;padding:7px 5px!important}
- }
 }
 @media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none!important}*,*::before,*::after{transition:none!important}}
