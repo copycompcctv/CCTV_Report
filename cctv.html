@@ -1672,7 +1672,7 @@ function buildPdf(r,kop,logoJpeg){
     }else{y-=10;T(kn,M,y,18,'F2',ACC);y-=13;if(kad)wrapText(kad,9,CW,false).forEach(function(ln){y-=11;T(ln,M,y,9,'F1',MUTE)});}
   }
   if(ktag){y-=8;T(ktag,M,y,10,'F3',MUTE)}
-  y-=2;L(M,y,PW-M,y,1.5,ACC);y-=20;
+  y-=2;L(M,y,PW-M,y,1.5,ACC);y-=30;
   T('LAPORAN PEKERJAAN',M,y,13,'F2',INK);y-=18;
   var rows=[['Tanggal',fmtDate(r.date)],['Nama Teknisi',(r.tech||'').trim()],['Nama Pelanggan',cleanName(r.customer)],['No. HP / WA',(r.phone||'').trim()],['Alamat Pelanggan',(r.address||'').trim()]].filter(function(v){return v[1]});
   var labelW=rows.reduce(function(w,v){return Math.max(w,tw(v[0],9.5,false))},0),colonX=M+labelW+7,valueX=colonX+10;
