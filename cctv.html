@@ -397,8 +397,7 @@ textarea{min-height:76px}
 
 /* Consistent form hierarchy and progressive item details */
 #form .field-label,#form .job-label,#form .item-heading{display:flex;align-items:center;gap:9px;margin:0;color:#10265a;font-size:14px!important;font-weight:650;line-height:1.35;letter-spacing:0}
-#form .field-label svg,#form .job-label svg,#form .item-heading svg{display:block;flex:0 0 21px;width:21px!important;height:21px!important;color:#1768e8}
-#form .job-label em{font-style:normal;color:#e11d48}
+#form .field-label svg,#form .job-label svg,#form .item-heading svg{display:block;flex:0 0 21px;width:21px!important;height:21px!important;color:#1768e8}#form .job-label em{font-style:normal;color:#e11d48}
 #form .sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-bottom:10px}
 #form .sec-head .job-label{grid-column:1/-1}
 #form .sec-head select{grid-column:1;min-width:0}
@@ -797,8 +796,7 @@ body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
   padding:0 18px 0 0!important;border:0!important;border-right:2px solid #10265a!important;object-fit:contain!important
  }
  #appShell .brand-name,#appRoot .brand-name,body>header .brand-copy strong{
-  font-size:clamp(20px,2.1vw,28px)!important;line-height:1.15!important;font-weight:800!important;letter-spacing:.015em!important;color:#10265a!important
- }
+  font-size:clamp(20px,2.1vw,28px)!important;line-height:1.15!important;font-weight:800!important;letter-spacing:.015em!important;color:#10265a!important }
  #appShell .brand-section,#appRoot .brand-section,body>header .brand-copy small{
   display:block!important;margin:2px 0 0!important;font-size:clamp(16px,1.7vw,22px)!important;line-height:1.2!important;font-weight:750!important;color:#1768e8!important
  }
@@ -1197,8 +1195,7 @@ function normItem(it){
 }
 function normReport(r){
   if(!r||typeof r!=='object') return null;
-  var sections=[];
-  (Array.isArray(r.sections)?r.sections:[]).forEach(function(x){
+  var sections=[];  (Array.isArray(r.sections)?r.sections:[]).forEach(function(x){
     x=x||{};var items=(Array.isArray(x.items)?x.items:[]).map(normItem),groups=[];
     items.forEach(function(it){
       if(it.kind!=='structured') return;
@@ -1436,9 +1433,9 @@ function loadDb(){
 var DEFAULT_JOB_TYPES=['Instalasi Listrik','Krimping Ulang','Pasang Kamera Baru','Pasang Ulang Kamera','Reset DVR','Servis DVR/NVR','Servis Kamera','Servis Lainnya','Setting Online ke HP'];
 function mergeJobTypes(items){var hidden=(Array.isArray(items)?items:[]).filter(function(x){return x&&x.hidden}).map(function(x){return String(x.label||'').trim().toLowerCase()});var all=DEFAULT_JOB_TYPES.filter(function(x){return hidden.indexOf(x.toLowerCase())<0}).map(function(label){return {label:label,builtin:true}});(Array.isArray(items)?items:[]).forEach(function(x){if(x&&typeof x==='object'&&!x.hidden&&String(x.label||'').trim())all.push({label:String(x.label).trim(),builtin:!!x.builtin})});var seen={};return all.filter(function(x){var k=x.label.toLowerCase();if(seen[k])return false;seen[k]=true;return true}).sort(function(a,b){return a.label.localeCompare(b.label,'id')})}
 var db=loadDb();
-var view='menu',armed=null,st=null,tt=null,deferred=null,pendingFiles={},itemOptionsOpen=false,jobTypesOpen=false;
+var view='isi',armed=null,st=null,tt=null,deferred=null,pendingFiles={},itemOptionsOpen=false,jobTypesOpen=false;
 var VIEW_KEY='cc_cctv_active_view_v1';
-function getSavedView(){return 'menu'}
+function getSavedView(){return 'isi'}
 var mq=window.matchMedia?window.matchMedia('(min-width: 960px)'):{matches:false};
 function wide(){return !!mq.matches}
 
@@ -1597,8 +1594,7 @@ async function sharePdf(btn,reportOverride){
     }
     url=URL.createObjectURL(blob);
     var a=document.createElement('a');
-    a.href=url;a.download=name;a.rel='noopener';a.style.position='fixed';a.style.left='-9999px';
-    document.body.appendChild(a);
+    a.href=url;a.download=name;a.rel='noopener';a.style.position='fixed';a.style.left='-9999px';    document.body.appendChild(a);
     a.click();
     setTimeout(function(){a.remove()},1000);
     toast('Unduhan PDF dimulai. Jika tidak muncul, izinkan download untuk situs ini lalu coba lagi.');
@@ -1799,7 +1795,7 @@ function showReportPopup(r){
 
 /* ---------- Navigasi ---------- */
 function setView(v,keepScroll,keepCurrentReport){
-  if(['menu','isi','riwayat','barang'].indexOf(v)<0)v='menu';
+  if(['menu','isi','riwayat','barang'].indexOf(v)<0)v='isi';
   if(v==='isi'&&!keepCurrentReport&&!isReadOnly&&cur().saved!==false){var fresh=blankReport();fresh.ownerId=currentUser?currentUser.id:'';db.reports=db.reports.filter(function(x){return x.saved!==false});db.reports.push(fresh);db.currentId=fresh.id;}
   view=v;
   try{localStorage.setItem(VIEW_KEY,v)}catch(e){}
@@ -1997,8 +1993,7 @@ document.addEventListener('click',function(e){
       db.catalog=db.catalog.filter(function(x){return !x.hiddenItemOption});
       (async function(){try{await persistCatalogSettings();renderCatalog();toast('Item bawaan dipulihkan')}catch(err){toast('Gagal sinkronisasi: '+err.message)}})();break;
     }
-    case 'cat-del':{
-      c=getCat(b);if(!c)break;
+    case 'cat-del':{      c=getCat(b);if(!c)break;
       if(!arm(b,'c:'+c.id,'Yakin hapus?'))break;
       db.catalog=db.catalog.filter(function(x){return x!==c});save();renderCatalog();break;
     }
@@ -2397,8 +2392,7 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
 #v-barang .item-option-count{display:flex!important;align-items:center!important;gap:8px!important;flex:0 0 auto!important}
 #v-barang .item-option-count .mini{min-height:34px!important;padding:5px 13px!important;font-size:13px!important;font-weight:700!important}
 #v-barang #itemOptionList[hidden],#v-barang #jobTypeList[hidden]{display:none!important}
-#v-barang .item-option-row[hidden]{display:none!important}
-#v-barang #itemOptionList,#v-barang #jobTypeList{display:grid;gap:7px;margin-top:6px}
+#v-barang .item-option-row[hidden]{display:none!important}#v-barang #itemOptionList,#v-barang #jobTypeList{display:grid;gap:7px;margin-top:6px}
 @media(max-width:700px){#v-barang .item-option-count{gap:6px!important}#v-barang .item-option-count .mini{min-height:32px!important;padding:4px 11px!important;font-size:12px!important}}
 </style>
 </html>
@@ -2797,8 +2791,7 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
  #v-riwayat #hist>.hrow.card strong{font-size:15px!important}
  #v-riwayat #hist .hmeta{font-size:12px!important}
  #v-riwayat #hist .hact button,#v-riwayat #hist .hact .btn{min-height:38px!important;font-size:12px!important}
- #v-riwayat details.card{padding:12px!important}
- #v-riwayat details summary{font-size:14px!important}
+ #v-riwayat details.card{padding:12px!important} #v-riwayat details summary{font-size:14px!important}
 }
 </style>
 
@@ -2933,3 +2926,37 @@ body{padding:20px 24px 42px!important;font-family:system-ui,-apple-system,"Segoe
  #form .form-actions .btn{min-height:46px!important;font-size:13px!important}
 }
 </style>
+
+<style id="cctv-direct-form-layout">
+/* Buka CCTV langsung ke formulir; History menjadi tab kedua di atas form */
+#appRoot>.top{display:none!important}
+#appRoot>.cols{top:0!important;inset:0 0 calc(var(--shell-footer-h) + env(safe-area-inset-bottom)) 0!important}
+#appRoot #v-menu{display:none!important}
+#appRoot #cctvInnerBack{display:none!important}
+#appRoot #cctvFormTabs{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;width:100%!important;margin:0 0 12px!important;padding:5px!important;
+ border:1px solid #e0e9f7!important;border-radius:14px!important;background:#fff!important;
+}
+#appRoot #cctvFormTabs[hidden]{display:none!important}
+#appRoot #cctvFormTabs button{
+ min-width:0!important;min-height:44px!important;padding:9px 12px!important;
+ border:0!important;border-radius:10px!important;background:transparent!important;
+ color:#657895!important;font:650 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif!important;
+}
+#appRoot #cctvFormTabs button[aria-current="page"]{
+ background:#1768e8!important;color:#fff!important;
+}
+#appRoot #form .cctv-fresh-heading,
+#appRoot #form .cctv-block-heading{display:none!important}
+#appRoot #form{gap:12px!important}
+#appRoot #form .form-shell{padding-top:14px!important}
+@media(max-width:520px){
+ #appRoot>.cols{padding:12px 12px 18px!important}
+ #appRoot #cctvFormTabs{gap:6px!important;margin-bottom:10px!important}
+ #appRoot #cctvFormTabs button{min-height:42px!important;font-size:13px!important}
+ #appRoot #form{gap:10px!important}
+ #appRoot #form .form-shell{padding-top:12px!important}
+}
+</style>
+
