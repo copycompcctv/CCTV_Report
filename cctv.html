@@ -1877,12 +1877,12 @@ document.addEventListener('click',function(e){
       }
       setView(b.dataset.v);break;
     }
-    case 'new':{isReadOnly=false;var previous=cur(),n=blankReport();n.ownerId=currentUser?currentUser.id:'';db.reports=db.reports.filter(function(x){return x.saved!==false});db.reports.push(n);db.currentId=n.id;delete pendingFiles[previous.id];setView('isi');render();renderAttachments();renderHistory();saveNow();focusEl('customer');break}
+    case 'new':{isReadOnly=false;var previous=cur(),n=blankReport();n.ownerId=currentUser?currentUser.id:'';db.reports=db.reports.filter(function(x){return x.saved!==false});db.reports.push(n);db.currentId=n.id;if(previous&&previous.id)delete pendingFiles[previous.id];setView('isi');render();renderAttachments();renderHistory();saveNow();break}
     case 'reset-form':{
-      if(!confirm('Kosongkan formulir ini? Laporan yang sudah tersimpan di History tidak akan dihapus.'))break;
       var old=cur(),fresh=blankReport();fresh.ownerId=currentUser?currentUser.id:'';
       db.reports=db.reports.filter(function(x){return x.id!==old.id&&x.saved!==false});
-      db.reports.push(fresh);db.currentId=fresh.id;delete pendingFiles[old.id];isReadOnly=false;render();renderAttachments();renderHistory();toast('Form baru dikosongkan. History tetap aman.');break;
+      db.reports.push(fresh);db.currentId=fresh.id;if(old&&old.id)delete pendingFiles[old.id];isReadOnly=false;
+      render();renderAttachments();renderHistory();saveNow();toast('Form berhasil dikosongkan. History tetap aman.');break;
     }
     case 'dismiss-install':try{localStorage.setItem('laporan-cctv-install','1')}catch(x){}$('install').hidden=true;break;
     case 'kind':{
@@ -2353,6 +2353,40 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
 @media(max-width:360px){
  #appRoot #form .form-field,#appRoot #form .job-section .sec-head,#appRoot #form .job-custom-wrap,#appRoot #form .job-section .structured-item,#appRoot #form .structured-grid .item-extra>div,#appRoot #form .form-note,#appRoot #form .attachment-panel{grid-template-columns:minmax(96px,32%) minmax(0,1fr)!important}
  #appRoot #form .field-label,#appRoot #form .job-label,#appRoot #form .form-note .field-label,#appRoot #form .attach-title{font-size:11px!important}
+}
+</style>
+
+<style id="cctv-report-layout-lock">
+/* Layout lock: every report field stays inside the same card width */
+#appRoot #v-isi,#appRoot #form{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important}
+#appRoot #form *{box-sizing:border-box}
+#appRoot #form .form-shell,#appRoot #form .job-section,#appRoot #form>.form-note,#appRoot #form>.attachment-panel{width:100%!important;max-width:100%!important;min-width:0!important}
+#appRoot #form .job-section{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;overflow:hidden!important}
+#appRoot #form .job-section .sec-head{display:grid!important;width:100%!important;min-width:0!important;grid-template-columns:minmax(0,190px) minmax(0,1fr)!important;align-items:center!important;gap:10px!important}
+#appRoot #form .job-section .sec-head>*{min-width:0!important;max-width:100%!important}
+#appRoot #form .job-section .sec-head .del-job-btn{grid-column:1/-1!important;justify-self:end!important}
+#appRoot #form .job-section .structured-item{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important;gap:12px!important;padding:14px!important}
+#appRoot #form .job-section .structured-item-top{display:flex!important;width:100%!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+#appRoot #form .job-section .structured-grid{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;gap:10px!important}
+#appRoot #form .job-section .structured-grid .item-choice{display:grid!important;grid-template-columns:minmax(0,190px) minmax(0,1fr)!important;align-items:center!important;width:100%!important;min-width:0!important;gap:10px!important}
+#appRoot #form .job-section .structured-grid .item-choice>*{min-width:0!important;width:100%!important;max-width:100%!important}
+#appRoot #form .job-section .structured-grid .item-extra{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;gap:10px!important}
+#appRoot #form .job-section .structured-grid .item-extra>div{display:grid!important;grid-template-columns:minmax(0,190px) minmax(0,1fr)!important;align-items:center!important;width:100%!important;min-width:0!important;gap:10px!important}
+#appRoot #form .job-section .structured-grid .item-extra>div>*{min-width:0!important;width:100%!important;max-width:100%!important}
+#appRoot #form .job-section .item-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;min-width:0!important;gap:10px!important}
+#appRoot #form .job-section .item-actions>.btn{width:100%!important;min-width:0!important;white-space:normal!important;line-height:1.25!important}
+#appRoot #form .form-fields .form-field{grid-template-columns:minmax(0,190px) minmax(0,1fr)!important;width:100%!important;min-width:0!important}
+#appRoot #form .form-fields .form-field>*{min-width:0!important;max-width:100%!important}
+#appRoot #form .form-note,#appRoot #form .attachment-panel{grid-template-columns:minmax(0,190px) minmax(0,1fr)!important;width:100%!important;min-width:0!important}
+#appRoot #form .form-note>* ,#appRoot #form .attachment-panel>*{min-width:0!important;max-width:100%!important}
+#appRoot #form input:not([type=file]),#appRoot #form select,#appRoot #form textarea{width:100%!important;max-width:100%!important;min-width:0!important}
+@media(max-width:620px){
+ #appRoot #form .job-section .sec-head,#appRoot #form .job-section .structured-grid .item-choice,#appRoot #form .job-section .structured-grid .item-extra>div,#appRoot #form .form-fields .form-field,#appRoot #form .form-note,#appRoot #form .attachment-panel{grid-template-columns:minmax(0,34%) minmax(0,1fr)!important;gap:8px!important}
+ #appRoot #form .job-section .structured-item{padding:12px!important}
+ #appRoot #form .job-section .item-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+}
+@media(max-width:360px){
+ #appRoot #form .job-section .sec-head,#appRoot #form .job-section .structured-grid .item-choice,#appRoot #form .job-section .structured-grid .item-extra>div,#appRoot #form .form-fields .form-field,#appRoot #form .form-note,#appRoot #form .attachment-panel{grid-template-columns:minmax(0,31%) minmax(0,1fr)!important}
 }
 </style>
 </body>
