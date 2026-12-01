@@ -989,6 +989,34 @@ html.cc-dashboard-embed #appRoot .main>section{width:100%!important;max-width:10
 html.cc-dashboard-embed #appRoot .toast{bottom:16px!important}
 @media(max-width:700px){html.cc-dashboard-embed #appRoot>.cols{padding:10px 10px 24px!important}}
 </style>
+<style id="cctv-clean-page-theme">
+/* Clean module canvas: warm ivory, deep teal and fresh mint */
+html.cc-dashboard-embed,html.cc-dashboard-embed body{background:#f5f7f3!important;color:#183b3a!important}
+html.cc-dashboard-embed #appRoot>.cols{padding:clamp(18px,3vw,34px) clamp(16px,4vw,54px) 38px!important;background:#f5f7f3!important}
+html.cc-dashboard-embed #appRoot .main{max-width:1160px!important;margin:0 auto!important}
+#appRoot .cctv-page-heading{display:flex;align-items:center;gap:14px;max-width:1160px;margin:0 auto 22px;padding:2px 0}
+#appRoot .cctv-page-back{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid #dce8e1;border-radius:13px;background:#fff;color:#28635c;box-shadow:0 3px 10px rgba(24,59,58,.05);cursor:pointer}
+#appRoot .cctv-page-back svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#appRoot .cctv-page-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border-radius:17px;background:#dff4ed;color:#168477}
+#appRoot .cctv-page-icon svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#appRoot .cctv-page-copy>span{display:block;margin-bottom:3px;color:#218477;font-size:10px;font-weight:800;letter-spacing:.14em}
+#appRoot .cctv-page-copy h1{margin:0;color:#183b3a;font-size:clamp(23px,3vw,30px);font-weight:800;letter-spacing:-.035em;line-height:1.15}
+#appRoot .cctv-page-copy p{margin:4px 0 0;color:#738783;font-size:13px}
+#appRoot .cctv-form-tabs{max-width:1160px;margin:0 auto 18px;padding:5px;border:1px solid #dce8e1;border-radius:15px;background:#fff;box-shadow:0 4px 16px rgba(24,59,58,.045)}
+#appRoot .cctv-form-tabs button{min-height:48px;border-radius:11px;color:#71817c;font-size:14px;font-weight:750}
+#appRoot .cctv-form-tabs button[aria-current=page]{background:linear-gradient(105deg,#167c70,#21a58e);color:#fff;box-shadow:0 4px 10px rgba(22,124,112,.18)}
+#appRoot #form{max-width:1160px}
+#appRoot #form .cctv-fresh-heading{display:none!important}
+#appRoot #form .form-shell,#appRoot #form .job-section,#appRoot #form>.form-note,#appRoot #form>.attachment-panel{border-color:#dce8e1!important;background:#fff!important;box-shadow:0 4px 16px rgba(24,59,58,.045)!important}
+#appRoot #form .cctv-step{background:#dff4ed!important;color:#167c70!important}
+#appRoot #form .field-label svg{color:#168477!important}
+#appRoot #form input,#appRoot #form select,#appRoot #form textarea{border-color:#dce8e1!important;background:#fbfdfb!important;color:#183b3a!important}
+#appRoot #form input:focus,#appRoot #form select:focus,#appRoot #form textarea:focus{border-color:#36a58f!important;box-shadow:0 0 0 3px rgba(54,165,143,.12)!important;outline:0}
+#appRoot #form .btn:not(.ghost),#appRoot #form button.btn:not(.ghost){background:#167c70!important;border-color:#167c70!important;color:#fff!important}
+#appRoot #form .btn.ghost{border-color:#d5e5dd!important;color:#28635c!important;background:#f7fbf8!important}
+#appRoot .cctv-page-back:focus-visible,#appRoot .cctv-form-tabs button:focus-visible{outline:3px solid rgba(54,165,143,.25);outline-offset:2px}
+@media(max-width:700px){html.cc-dashboard-embed #appRoot>.cols{padding:15px 12px 26px!important}#appRoot .cctv-page-heading{gap:10px;margin-bottom:16px}#appRoot .cctv-page-icon{width:46px;height:46px;flex-basis:46px;border-radius:14px}#appRoot .cctv-page-back{width:38px;height:38px;flex-basis:38px}#appRoot .cctv-page-copy p{font-size:11px}#appRoot .cctv-form-tabs{margin-bottom:13px}}
+</style>
 </head>
 <body>
 <div class="wrap" id="appRoot" hidden>
@@ -1044,8 +1072,12 @@ html.cc-dashboard-embed #appRoot .toast{bottom:16px!important}
           </button>
         </div>
       </section>
-      <div class="cctv-inner-back" id="cctvInnerBack" hidden>
-        <button type="button" data-act="view" data-v="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Kembali</span></button>
+      <div class="cctv-page-heading">
+        <button type="button" class="cctv-page-back" data-act="dashboard-home" aria-label="Kembali ke Dashboard" title="Kembali ke Dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span class="cctv-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8.5 16 5l5 3v8l-5 3-13-3.5z"/><circle cx="10" cy="12" r="2.5"/><path d="m16 10 5-2v8l-5-2"/></svg></span>
+        <div class="cctv-page-copy"><span>MODUL OPERASIONAL</span><h1>Laporan CCTV</h1><p>Buat dan kelola laporan pekerjaan teknisi</p></div>
       </div>
       <nav id="cctvFormTabs" class="cctv-form-tabs" aria-label="Navigasi laporan" hidden>
         <button type="button" data-act="new" data-page="isi">
@@ -1675,8 +1707,7 @@ function sectionHTML(s,index){
 function render(){
   var r=cur();
   $('form').innerHTML=
-   '<div class="cctv-fresh-heading"><div class="cctv-fresh-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8.5 16 5l5 3v8l-5 3-13-3.5z"/><circle cx="10" cy="12" r="2.5"/><path d="m16 10 5-2v8l-5-2"/></svg></div><div class="cctv-fresh-copy"><span class="cctv-fresh-kicker">FORMULIR PEKERJAAN</span><h1>Laporan CCTV</h1><p>Catat pekerjaan teknisi, detail pelanggan, dan dokumentasi dalam satu tempat.</p></div><span class="cctv-fresh-state">Laporan baru</span></div>'
-   +'<div class="card stack form-shell"><div class="cctv-block-heading"><span class="cctv-step">01</span><div><h2>Informasi Laporan</h2><p>Isi tanggal, teknisi, dan data pelanggan</p></div></div><div class="stack form-fields">'
+   '<div class="card stack form-shell"><div class="cctv-block-heading"><span class="cctv-step">01</span><div><h2>Informasi Laporan</h2><p>Isi tanggal, teknisi, dan data pelanggan</p></div></div><div class="stack form-fields">'
    +'<div class="form-field"><label class="field-label" for="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3v4M17 3v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tanggal Laporan <em>*</em></label><input id="date" type="date" data-f="date" value="'+esc(r.date)+'" autocomplete="off"></div>'
    +'<div class="form-field"><label class="field-label" for="tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm-8 8.2c.4-4 3.5-6.2 8-6.2s7.6 2.2 8 6.2v.6H4z" fill="currentColor"/></svg>Nama Teknisi</label><input id="tech" data-f="tech" value="'+esc(r.tech)+'" placeholder="Masukkan nama teknisi..." autocomplete="off"></div>'
    +'<div class="form-field"><label class="field-label" for="customer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm-8 8.2c.4-4 3.5-6.2 8-6.2s7.6 2.2 8 6.2v.6H4z" fill="currentColor"/></svg>Nama Pelanggan <em>*</em></label><input id="customer" data-f="customer" value="'+esc(r.customer)+'" placeholder="Masukkan nama pelanggan..." autocomplete="off"></div>'
