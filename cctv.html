@@ -1661,15 +1661,17 @@ function buildPdf(r,kop,logoJpeg){
   var kn=latin(kop.name||''),ktag=latin(kop.tag||''),kad=latin(kop.addr||'');
   if(kn){
     if(logoJpeg&&logoJpeg.bytes&&logoJpeg.width&&logoJpeg.height){
-      var boxW=74,boxH=48,scale=Math.min(boxW/logoJpeg.width,boxH/logoJpeg.height),iw=logoJpeg.width*scale,ih=logoJpeg.height*scale;
+      // Logo dibuat setinggi blok nama toko + alamat; jarak ke garis kop dijaga rapat.
+      var boxW=88,boxH=54,scale=Math.min(boxW/logoJpeg.width,boxH/logoJpeg.height),iw=logoJpeg.width*scale,ih=logoJpeg.height*scale;
+      var headTextX=M+100;
       ops.push('q '+iw.toFixed(2)+' 0 0 '+ih.toFixed(2)+' '+M+' '+(PH-M-ih).toFixed(2)+' cm /Logo Do Q');
-      T(kn,M+86,PH-M-20,17,'F2',ACC);
-      if(kad)kad.split('\\n').forEach(function(p,i){wrapText(p,9,CW-90,false).forEach(function(ln,j){T(ln,M+86,PH-M-36-(i*22+j*12),9,'F1',MUTE)})});
-      y=PH-M-ih-7;
+      T(kn,headTextX,PH-M-20,17,'F2',ACC);
+      if(kad)kad.split('\\n').forEach(function(p,i){wrapText(p,9,CW-110,false).forEach(function(ln,j){T(ln,headTextX,PH-M-36-(i*22+j*12),9,'F1',MUTE)})});
+      y=PH-M-Math.max(ih,54)-5;
     }else{y-=10;T(kn,M,y,18,'F2',ACC);y-=13;if(kad)wrapText(kad,9,CW,false).forEach(function(ln){y-=11;T(ln,M,y,9,'F1',MUTE)});}
   }
   if(ktag){y-=8;T(ktag,M,y,10,'F3',MUTE)}
-  y-=4;L(M,y,PW-M,y,1.5,ACC);y-=20;
+  y-=2;L(M,y,PW-M,y,1.5,ACC);y-=20;
   T('LAPORAN PEKERJAAN',M,y,13,'F2',INK);y-=18;
   var rows=[['Tanggal',fmtDate(r.date)],['Nama Teknisi',(r.tech||'').trim()],['Nama Pelanggan',cleanName(r.customer)],['No. HP / WA',(r.phone||'').trim()],['Alamat Pelanggan',(r.address||'').trim()]].filter(function(v){return v[1]});
   var labelW=rows.reduce(function(w,v){return Math.max(w,tw(v[0],9.5,false))},0),colonX=M+labelW+7,valueX=colonX+10;
