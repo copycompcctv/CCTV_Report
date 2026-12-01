@@ -4146,3 +4146,59 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
  #appRoot .hact .history-icon-btn{flex-basis:29px!important;width:29px!important;min-width:29px!important;max-width:29px!important}
 }
 </style>
+
+<style id="cctv-history-cards-tight-icons-final">
+/* Compact history cards: title/meta first, then a clear full-width icon toolbar */
+#appRoot #v-riwayat #hist>.hrow.card{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ align-content:start!important;
+ justify-content:stretch!important;
+ align-items:start!important;
+ gap:8px!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ padding:16px 18px!important;
+}
+#appRoot #v-riwayat #hist>.hrow.card>div:first-child{
+ display:block!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+#appRoot #v-riwayat #hist>.hrow.card .hact{
+ display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;
+ align-items:center!important;justify-content:space-between!important;
+ width:100%!important;min-width:0!important;
+ margin:8px 0 0!important;padding:0!important;gap:4px!important;
+}
+#appRoot #v-riwayat #hist>.hrow.card .hact .history-icon-btn{
+ display:inline-flex!important;flex:0 1 44px!important;
+ width:44px!important;min-width:36px!important;max-width:44px!important;
+ height:44px!important;min-height:44px!important;max-height:44px!important;
+ align-items:center!important;justify-content:center!important;
+ padding:6px!important;margin:0!important;
+ border:0!important;border-radius:10px!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#287f73!important;
+}
+#appRoot #v-riwayat #hist>.hrow.card .hact .history-icon-btn svg{
+ display:block!important;width:28px!important;height:28px!important;
+ min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+#appRoot #v-riwayat #hist>.hrow.card .hact .history-icon-btn.danger{color:#d14b55!important}
+#appRoot #v-riwayat #hist>.hrow.card .hact .history-icon-btn:active{background:#e8f5f2!important;transform:scale(.94)!important}
+@media(max-width:700px){
+ #appRoot #v-riwayat #hist>.hrow.card{
+  gap:7px!important;padding:15px 16px!important;
+ }
+ #appRoot #v-riwayat #hist>.hrow.card .hact{margin-top:6px!important;gap:2px!important}
+ #appRoot #v-riwayat #hist>.hrow.card .hact .history-icon-btn{
+  flex:0 1 44px!important;width:44px!important;min-width:34px!important;max-width:44px!important;
+  height:44px!important;min-height:44px!important;max-height:44px!important;
+ }
+ #appRoot #v-riwayat #hist>.hrow.card .hact .history-icon-btn svg{
+  width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;
+  max-width:27px!important;max-height:27px!important;
+ }
+}
+</style>
