@@ -4314,3 +4314,52 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
  }
 }
 </style>
+
+
+<style id="cctv-tabs-viewport-fixed-v4">
+/* FINAL FIX: tabs are fixed to the viewport; only the content viewport scrolls */
+html,body{
+ width:100%!important;height:100%!important;min-height:0!important;
+ margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;
+}
+body{padding:0!important;position:fixed!important;inset:0!important}
+#appRoot.wrap{
+ position:fixed!important;inset:0!important;
+ display:block!important;width:100vw!important;height:100dvh!important;
+ min-height:0!important;max-height:100dvh!important;max-width:none!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;
+}
+#appRoot>.top{display:none!important}
+#appRoot>.cols{
+ position:absolute!important;top:0!important;right:0!important;bottom:calc(var(--shell-footer-h,82px) + env(safe-area-inset-bottom))!important;left:0!important;
+ width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;padding:12px 18px 24px!important;box-sizing:border-box!important;
+ overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+}
+#appRoot>.cols>.main{
+ position:relative!important;display:block!important;
+ width:100%!important;max-width:1080px!important;min-width:0!important;
+ min-height:100%!important;margin:0 auto!important;
+ padding-top:82px!important;box-sizing:border-box!important;overflow:visible!important;
+}
+#appRoot #cctvFormTabs{
+ position:fixed!important;top:10px!important;left:50%!important;
+ right:auto!important;transform:translateX(-50%)!important;
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ width:min(1080px,calc(100vw - 36px))!important;max-width:1080px!important;
+ margin:0!important;padding:6px!important;box-sizing:border-box!important;
+ z-index:2147483000!important;isolation:isolate!important;
+ background:#fff!important;border:1px solid #dce8f7!important;
+ border-radius:16px!important;box-shadow:0 8px 24px rgba(24,57,111,.16)!important;
+}
+#appRoot #cctvFormTabs[hidden]{display:none!important}
+#appRoot #cctvFormTabs button{min-height:52px!important}
+@media(max-width:700px){
+ #appRoot>.cols{padding:10px 11px 20px!important}
+ #appRoot>.cols>.main{padding-top:76px!important}
+ #appRoot #cctvFormTabs{top:7px!important;width:calc(100vw - 22px)!important;padding:4px!important;border-radius:14px!important}
+ #appRoot #cctvFormTabs button{min-height:46px!important;font-size:13px!important}
+}
+</style>
+
