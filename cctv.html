@@ -1041,6 +1041,7 @@ html.cc-dashboard-embed #appRoot .toast{bottom:16px!important}
       <div class="cctv-inner-back" id="cctvInnerBack" hidden>
         <button type="button" data-act="view" data-v="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg><span>Kembali</span></button>
       </div>
+      <nav id="cctvFormTabs" class="cctv-form-tabs" aria-label="Navigasi laporan" hidden><button type="button" data-act="new" data-page="isi">Buat Laporan</button><button type="button" data-act="view" data-v="riwayat" data-page="riwayat">History</button></nav>
       <section id="v-isi" hidden><div id="form" class="stack"></div></section>
 
       <section id="v-barang" hidden>
@@ -1165,7 +1166,7 @@ function structure(r){
   return {name:(r.customer||'').trim(),meta:meta,secs:secs,catatan:(r.catatan||'').trim(),note:(r.note||'').trim()};
 }
 function buildText(r){
-  var st=structure(r),out=[],meta=[['Tanggal',fmtDate(r.date)],['Nama Teknisi',(r.tech||'').trim()],['Nama Pelanggan',st.name],['Alamat Pelanggan',(r.address||'').trim()]].filter(function(x){return x[1]});
+  var st=structure(r),out=[],meta=[['Tanggal',fmtDate(r.date)],['Nama Teknisi',(r.tech||'').trim()],['Nama Pelanggan',st.name],['No. HP / WA',(r.phone||'').trim()],['Alamat Pelanggan',(r.address||'').trim()]].filter(function(x){return x[1]});
   var allLines=[];st.secs.forEach(function(sec){sec.lines.forEach(function(line){allLines.push(line)})});
   var detailWidth=allLines.reduce(function(n,line){var p=line.indexOf(' : ');return p>=0?Math.max(n,p):n},0);
   var width=meta.reduce(function(n,x){return Math.max(n,x[0].length)},detailWidth);
@@ -1209,7 +1210,7 @@ function normReport(r){
     groups.forEach(function(g){g.jobCustom=str(x.jobCustom);sections.push(g)});
     if(!items.length) sections.push({id:str(x.id)||uid(),title:str(x.title),job:str(x.job),jobCustom:str(x.jobCustom),bold:true,items:[]});
   });
-  return {id:str(r.id)||uid(),ownerId:str(r.ownerId),example:!!r.example,customer:str(r.customer),address:str(r.address),tech:str(r.tech),date:str(r.date),createdAt:+r.createdAt||Date.parse(r.created_at)||(r.date?new Date(r.date+'T00:00:00').getTime():0)||Date.now(),catatan:str(r.catatan),note:str(r.note),showMeta:!!r.showMeta,updatedAt:+r.updatedAt||Date.now(),attachments:Array.isArray(r.attachments)?r.attachments.filter(function(a){return a&&a.path}).map(function(a){return {path:str(a.path),name:str(a.name),type:str(a.type),size:+a.size||0}}):[],sections:sections};
+  return {id:str(r.id)||uid(),ownerId:str(r.ownerId),example:!!r.example,customer:str(r.customer),phone:str(r.phone),address:str(r.address),tech:str(r.tech),date:str(r.date),createdAt:+r.createdAt||Date.parse(r.created_at)||(r.date?new Date(r.date+'T00:00:00').getTime():0)||Date.now(),catatan:str(r.catatan),note:str(r.note),showMeta:!!r.showMeta,updatedAt:+r.updatedAt||Date.now(),attachments:Array.isArray(r.attachments)?r.attachments.filter(function(a){return a&&a.path}).map(function(a){return {path:str(a.path),name:str(a.name),type:str(a.type),size:+a.size||0}}):[],sections:sections};
 }
 function normCat(c){
   if(!c||typeof c!=='object') return null;
@@ -1254,7 +1255,7 @@ function getStructuredItemOptions(){
  var seen={};return all.filter(function(x){var k=x.trim().toLowerCase();if(!k||seen[k])return false;seen[k]=true;return true}).sort(function(a,b){return a.localeCompare(b,'id')});
 }
 function blankReport(){
-  return {id:uid(),example:false,saved:false,customer:'',address:'',tech:'',date:todayISO(),createdAt:Date.now(),showMeta:false,updatedAt:Date.now(),
+  return {id:uid(),example:false,saved:false,customer:'',phone:'',address:'',tech:'',date:todayISO(),createdAt:Date.now(),showMeta:false,updatedAt:Date.now(),
     catatan:'',note:'',sections:[{id:uid(),title:'',job:'',jobCustom:'',bold:true,items:[]}]};
 }
 function sampleReports(){
@@ -1345,7 +1346,7 @@ function buildPdf(r,kop,logoJpeg){
   if(ktag){y-=12;T(ktag,M,y,10,'F3',MUTE)}
   y-=10;L(M,y,PW-M,y,1.5,ACC);y-=30;
   T('LAPORAN PEKERJAAN',M,y,13,'F2',INK);y-=24;
-  var rows=[['Tanggal',fmtDate(r.date)],['Nama Teknisi',(r.tech||'').trim()],['Nama Pelanggan',cleanName(r.customer)],['Alamat Pelanggan',(r.address||'').trim()]].filter(function(v){return v[1]});
+  var rows=[['Tanggal',fmtDate(r.date)],['Nama Teknisi',(r.tech||'').trim()],['Nama Pelanggan',cleanName(r.customer)],['No. HP / WA',(r.phone||'').trim()],['Alamat Pelanggan',(r.address||'').trim()]].filter(function(v){return v[1]});
   var labelW=rows.reduce(function(w,v){return Math.max(w,tw(v[0],9.5,false))},0),colonX=M+labelW+7,valueX=colonX+10;
   rows.forEach(function(rw,i){
     if(i===2)y-=12;
@@ -1668,6 +1669,7 @@ function render(){
    +'<div class="form-field"><label class="field-label" for="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3v4M17 3v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tanggal Laporan <em>*</em></label><input id="date" type="date" data-f="date" value="'+esc(r.date)+'" autocomplete="off"></div>'
    +'<div class="form-field"><label class="field-label" for="tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm-8 8.2c.4-4 3.5-6.2 8-6.2s7.6 2.2 8 6.2v.6H4z" fill="currentColor"/></svg>Nama Teknisi</label><input id="tech" data-f="tech" value="'+esc(r.tech)+'" placeholder="Masukkan nama teknisi..." autocomplete="off"></div>'
    +'<div class="form-field"><label class="field-label" for="customer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm-8 8.2c.4-4 3.5-6.2 8-6.2s7.6 2.2 8 6.2v.6H4z" fill="currentColor"/></svg>Nama Pelanggan <em>*</em></label><input id="customer" data-f="customer" value="'+esc(r.customer)+'" placeholder="Masukkan nama pelanggan..." autocomplete="off"></div>'
+   +'<div class="form-field"><label class="field-label" for="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3h3l1.5 4-2 1.5a15 15 0 0 0 6.5 6.5l1.5-2 4 1.5v3c0 1.1-.9 2-2 2C10 19 5 14 4.5 5c0-1.1.9-2 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>No. HP / WA</label><input id="phone" type="tel" inputmode="tel" data-f="phone" value="'+esc(r.phone)+'" placeholder="Nomor WhatsApp pelanggan" autocomplete="tel"></div>'
    +'<div class="form-field"><label class="field-label" for="address"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.2 8-13a8 8 0 1 0-16 0c0 5.8 8 13 8 13Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.5" fill="currentColor"/></svg>Alamat</label><input id="address" data-f="address" value="'+esc(r.address)+'" placeholder="Masukkan alamat pelanggan..." autocomplete="off"></div></div>'
    +r.sections.map(function(sec,index){return sectionHTML(sec,index)}).join('')
    +'<div class="stack form-note"><label class="field-label" for="catatan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z" fill="currentColor"/><path d="M9 11h7M9 15h7" stroke="white" stroke-width="1.7" stroke-linecap="round"/></svg>Keterangan Tambahan</label><textarea id="catatan" data-f="catatan" rows="3" placeholder="Masukkan keterangan tambahan...">'+esc(r.catatan||'')+'</textarea></div>'
@@ -1784,7 +1786,7 @@ function showReportPopup(r){
  box.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.65);display:flex;align-items:center;justify-content:center;padding:16px';
  var st=structure(r),escv=esc;
  function row(label,value){if(value==null||String(value)==='')return '';return '<div class="detail-row"><b>'+escv(label)+'</b><div class="detail-value">'+escv(value)+'</div></div>'}
- var body=row('Tanggal',fmtDate(r.date))+row('Nama Teknisi',r.tech)+row('Nama Pelanggan',st.name)+row('Alamat Pelanggan',r.address);
+ var body=row('Tanggal',fmtDate(r.date))+row('Nama Teknisi',r.tech)+row('Nama Pelanggan',st.name)+row('No. HP / WA',r.phone)+row('Alamat Pelanggan',r.address);
  st.secs.forEach(function(sec){body+='<div class="detail-section">'+escv(sec.title||'Rincian pekerjaan')+'</div>';if(sec.subTitle)body+='<div class="detail-subtitle">'+escv(sec.subTitle)+'</div>';sec.lines.forEach(function(line){var p=line.indexOf(' : ');if(p>=0)body+=row(line.slice(0,p),line.slice(p+3));else body+='<div class="detail-free">'+escv(line)+'</div>'})});
  body+=row('Keterangan Tambahan',st.catatan)+row('Catatan',st.note);
  box.innerHTML='<section class="detail-sheet"><div class="detail-head"><div class="detail-brand"><img src="logo-copy-computer.PNG" alt="Logo Copy Computer"><div><b>COPY COMPUTER</b><div>Detail Laporan CCTV</div></div></div></div><div class="detail-body">'+(body||'<div class="detail-free">Detail laporan tidak tersedia.</div>')+'</div><div class="detail-foot"><button type="button" data-close-detail>Tutup</button></div></section>';
@@ -1802,6 +1804,8 @@ function setView(v,keepScroll){
   try{localStorage.setItem(VIEW_KEY,v)}catch(e){}
   ['menu','isi','riwayat','barang'].forEach(function(n){var el=$('v-'+n);if(el)el.hidden=n!==v});
   var innerBack=$('cctvInnerBack');if(innerBack)innerBack.hidden=v==='menu';
+  var formTabs=$('cctvFormTabs');if(formTabs)formTabs.hidden=!(v==='isi'||v==='riwayat');
+  document.querySelectorAll('#cctvFormTabs [data-page]').forEach(function(tab){if(tab.dataset.page===v)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current')});
   $('v-hasil').hidden=true;
   document.querySelectorAll('.tab').forEach(function(b){if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   if(v==='isi')render();
@@ -1829,7 +1833,7 @@ document.addEventListener('input',function(e){
     save();return;
   }
   var r=cur();
-  if(f==='customer'||f==='address'||f==='date'||f==='showMeta'||f==='tech'||f==='catatan'||f==='note'){r[f]=v}
+  if(f==='customer'||f==='phone'||f==='address'||f==='date'||f==='showMeta'||f==='tech'||f==='catatan'||f==='note'){r[f]=v}
   else{
     var sec=getSec(t);if(!sec)return;
     if(f==='title')sec.title=v;
@@ -2232,6 +2236,125 @@ $('logoutBtn').addEventListener('click',async function(){
 
 
 
+<style id="cctv-report-clean-redesign">
+html,body{width:100%!important;height:100%!important;min-height:100%!important;overflow:hidden!important;background:#f4f7fb!important}
+body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;color:#172b4d!important}
+#appRoot.wrap{display:block!important;width:100%!important;height:100dvh!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#f4f7fb!important}
+#appRoot>.top,#appRoot>nav.tabs,#appRoot>#install{display:none!important}
+#appRoot>.cols{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:clamp(14px,2.5vw,30px)!important;overflow-x:hidden!important;overflow-y:auto!important;background:#f4f7fb!important}
+#appRoot>.cols>.main{width:100%!important;max-width:920px!important;margin:0 auto!important}
+#appRoot #v-menu{width:100%;max-width:920px;margin:0 auto}
+#appRoot .cctv-submenu{gap:20px;padding:0}
+#appRoot .cctv-submenu-head{gap:16px}
+#appRoot .cctv-submenu-title span{font-size:11px;letter-spacing:.14em}
+#appRoot .cctv-submenu-title h1{font-size:clamp(24px,3vw,30px)}
+#appRoot .cctv-submenu-grid{width:100%;max-width:680px;gap:14px}
+#appRoot .cctv-submenu-card{min-height:164px;border-radius:18px;box-shadow:0 5px 18px rgba(30,55,95,.055)}
+#appRoot .cctv-submenu-icon{width:58px;height:58px;border-radius:16px}
+#appRoot .cctv-submenu-icon svg{width:29px;height:29px}
+#appRoot .cctv-inner-back{padding:0 0 10px}
+#appRoot .cctv-inner-back button{min-height:38px;background:#fff;border:1px solid #dce5f2;color:#2860ad;border-radius:10px;font-size:13px}
+#appRoot .cctv-form-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0 0 14px;padding:5px;border:1px solid #e1e8f2;border-radius:13px;background:#fff}
+#appRoot .cctv-form-tabs[hidden]{display:none!important}
+#appRoot .cctv-form-tabs button{min-width:0;min-height:42px;border:0;border-radius:9px;background:transparent;color:#6c7c94;font:650 13px/1.2 inherit;cursor:pointer}
+#appRoot .cctv-form-tabs button[aria-current=page]{background:#1768d5;color:#fff;box-shadow:0 3px 8px rgba(23,104,213,.16)}
+#appRoot #form{display:grid!important;gap:12px!important;width:100%;max-width:920px;margin:0 auto}
+#appRoot #form .cctv-fresh-heading{padding:2px 2px 6px;gap:12px}
+#appRoot #form .cctv-fresh-mark{width:44px;height:44px;flex-basis:44px;border-radius:12px}
+#appRoot #form .cctv-fresh-mark svg{width:23px;height:23px}
+#appRoot #form .cctv-fresh-kicker{font-size:10px;letter-spacing:.1em}
+#appRoot #form .cctv-fresh-copy h1{font-size:21px;line-height:1.2}
+#appRoot #form .cctv-fresh-copy p{font-size:12px;margin-top:3px}
+#appRoot #form .cctv-fresh-state{font-size:10px;padding:6px 9px}
+#appRoot #form .form-shell,#appRoot #form .job-section,#appRoot #form>.form-note,#appRoot #form>.attachment-panel{box-sizing:border-box!important;width:100%!important;min-width:0!important;margin:0!important;padding:17px!important;border:1px solid #e0e7f1!important;border-radius:15px!important;background:#fff!important;box-shadow:0 3px 12px rgba(23,43,77,.035)!important}
+#appRoot #form .form-shell{gap:13px!important}
+#appRoot #form .cctv-block-heading{padding-bottom:10px;gap:9px}
+#appRoot #form .cctv-step{width:29px;height:29px;flex-basis:29px;border-radius:9px;font-size:11px}
+#appRoot #form .cctv-block-heading h2{font-size:15px}
+#appRoot #form .cctv-block-heading p{font-size:11px}
+#appRoot #form .form-fields{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+#appRoot #form .form-field{display:grid!important;grid-template-columns:minmax(135px,190px) minmax(0,1fr)!important;align-items:center!important;gap:12px!important;min-width:0!important}
+#appRoot #form .field-label,#appRoot #form .job-label,#appRoot #form .form-note .field-label,#appRoot #form .attach-title{display:flex!important;align-items:center!important;gap:7px!important;margin:0!important;color:#334b70!important;font-size:13px!important;line-height:1.35!important;font-weight:650!important}
+#appRoot #form .field-label svg,#appRoot #form .job-label svg{width:16px!important;height:16px!important;flex:0 0 16px!important}
+#appRoot #form input:not([type=file]),#appRoot #form select,#appRoot #form textarea{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:42px!important;padding:9px 11px!important;border:1px solid #d9e2ee!important;border-radius:9px!important;background:#f9fbfe!important;color:#172b4d!important;font-family:inherit!important;font-size:13px!important;line-height:1.35!important;box-shadow:none!important}
+#appRoot #form input:focus,#appRoot #form select:focus,#appRoot #form textarea:focus{border-color:#83aef0!important;box-shadow:0 0 0 3px rgba(23,104,213,.09)!important;outline:0!important}
+#appRoot #form .job-section{display:grid!important;gap:11px!important}
+#appRoot #form .job-section:before{content:"DETAIL PEKERJAAN";font-size:10px;letter-spacing:.12em;font-weight:800;color:#1768d5}
+#appRoot #form .job-section .sec-head{display:grid!important;grid-template-columns:minmax(135px,190px) minmax(0,1fr) auto!important;grid-template-rows:auto!important;align-items:center!important;gap:12px!important;margin:0!important}
+#appRoot #form .job-section .sec-head .job-label{grid-column:1!important;grid-row:1!important}
+#appRoot #form .job-section .sec-head select{grid-column:2!important;grid-row:1!important}
+#appRoot #form .job-section .sec-head .del-job-btn{grid-column:3!important;grid-row:1!important}
+#appRoot #form .job-custom-wrap{display:grid;grid-template-columns:minmax(135px,190px) minmax(0,1fr);align-items:center;gap:12px}
+#appRoot #form .job-custom-wrap .lbl{margin:0!important;font-size:13px!important}
+#appRoot #form .job-section .structured-item{display:grid!important;grid-template-columns:minmax(135px,190px) minmax(0,1fr);gap:8px 12px!important;padding:12px!important;border:1px solid #e6ebf3!important;border-radius:11px!important;background:#fbfcfe!important}
+#appRoot #form .structured-item-top{grid-column:1/-1!important;display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important}
+#appRoot #form .structured-item-top .item-name{font-size:12px!important;font-weight:700!important;color:#64748b!important}
+#appRoot #form .structured-grid{display:contents!important}
+#appRoot #form .structured-grid>.item-choice{display:contents!important}
+#appRoot #form .structured-grid .item-field-label{grid-column:1!important;align-self:center!important;font-size:13px!important}
+#appRoot #form .structured-grid select{grid-column:2!important}
+#appRoot #form .structured-grid .item-extra{display:contents!important}
+#appRoot #form .structured-grid .item-extra>div{display:grid;grid-template-columns:minmax(135px,190px) minmax(0,1fr);align-items:center;gap:12px;grid-column:1/-1}
+#appRoot #form .structured-grid .item-extra .lbl{margin:0!important;font-size:13px!important}
+#appRoot #form .job-section .item-actions{display:flex!important;gap:8px!important;margin:0!important}
+#appRoot #form .job-section .item-actions>.btn{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:42px!important;font-size:12px!important}
+#appRoot #form .form-note{display:grid!important;grid-template-columns:minmax(135px,190px) minmax(0,1fr)!important;align-items:start!important;gap:12px!important}
+#appRoot #form .form-note .field-label{padding-top:11px}
+#appRoot #form .form-note textarea{min-height:76px!important;resize:vertical}
+#appRoot #form .attachment-panel{display:grid!important;grid-template-columns:minmax(135px,190px) minmax(0,1fr)!important;align-items:center!important;gap:10px 12px!important;border:1px dashed #c8d7ec!important;background:#fbfcfe!important}
+#appRoot #form .attachment-panel .attach-title{grid-column:1!important}
+#appRoot #form .attachment-pick{grid-column:2!important;min-height:64px!important;border:1px dashed #a9bfdf!important;border-radius:10px!important;background:#fff!important}
+#appRoot #form .attachment-pick svg{width:26px!important;height:26px!important}
+#appRoot #form .attachment-pick strong{font-size:12px!important}
+#appRoot #form .attachment-pick small{font-size:11px!important}
+#appRoot #form #attachmentInput,#appRoot #form .attachment-size-hint,#appRoot #form .attachment-list{grid-column:2!important}
+#appRoot #form #attachmentInput{font-size:12px!important}
+#appRoot #form .attachment-entry{font-size:12px!important}
+#appRoot #form .hint{font-size:11px!important}
+#appRoot #form .form-actions{display:grid!important;grid-template-columns:minmax(130px,.7fr) minmax(0,1.4fr)!important;gap:10px!important;margin:0!important}
+#appRoot #form .form-actions .btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:54px!important;border-radius:12px!important;font-size:15px!important;font-weight:750!important}
+#appRoot #form .form-actions .btn svg{width:20px!important;height:20px!important}
+#appRoot #form .form-actions .btn.ghost{background:#fff!important;color:#526985!important;border:1px solid #d9e2ee!important}
+#appRoot #form .form-actions .save-report-btn{background:#1768d5!important;color:#fff!important}
+#appRoot #form .mini{min-height:34px!important;padding:6px 10px!important;font-size:11px!important}
+#appRoot #v-riwayat>.stack{gap:10px!important}
+#appRoot #v-riwayat #hist>.hrow.card{padding:13px!important;border-radius:12px!important}
+@media(max-width:620px){
+ #appRoot>.cols{padding:12px!important}
+ #appRoot .cctv-submenu-grid{gap:10px}
+ #appRoot .cctv-submenu-card{min-height:145px;padding:14px 8px}
+ #appRoot #form .cctv-fresh-heading{gap:9px}
+ #appRoot #form .cctv-fresh-copy h1{font-size:19px}
+ #appRoot #form .cctv-fresh-copy p{font-size:11px}
+ #appRoot #form .cctv-fresh-state{font-size:9px;padding:5px 7px}
+ #appRoot #form .form-shell,#appRoot #form .job-section,#appRoot #form>.form-note,#appRoot #form>.attachment-panel{padding:12px!important;border-radius:12px!important}
+ #appRoot #form .form-field{grid-template-columns:minmax(108px,34%) minmax(0,1fr)!important;gap:8px!important}
+ #appRoot #form .field-label,#appRoot #form .job-label,#appRoot #form .form-note .field-label,#appRoot #form .attach-title{font-size:12px!important;gap:5px!important}
+ #appRoot #form .field-label svg,#appRoot #form .job-label svg{width:14px!important;height:14px!important;flex-basis:14px!important}
+ #appRoot #form input:not([type=file]),#appRoot #form select,#appRoot #form textarea{min-height:40px!important;padding:8px 9px!important;font-size:12px!important;border-radius:8px!important}
+ #appRoot #form .job-section .sec-head{grid-template-columns:minmax(108px,34%) minmax(0,1fr)!important;gap:8px!important}
+ #appRoot #form .job-section .sec-head .job-label{grid-column:1!important;grid-row:1!important}
+ #appRoot #form .job-section .sec-head select{grid-column:2!important;grid-row:1!important}
+ #appRoot #form .job-section .sec-head .del-job-btn{grid-column:1/-1!important;grid-row:2!important;justify-self:end!important}
+ #appRoot #form .job-custom-wrap{grid-template-columns:minmax(108px,34%) minmax(0,1fr)!important;gap:8px!important}
+ #appRoot #form .job-section .structured-item{grid-template-columns:minmax(108px,34%) minmax(0,1fr)!important;gap:8px!important;padding:10px!important}
+ #appRoot #form .structured-grid .item-extra>div{grid-template-columns:minmax(108px,34%) minmax(0,1fr)!important;gap:8px!important}
+ #appRoot #form .structured-grid .item-field-label,#appRoot #form .structured-grid .item-extra .lbl{font-size:12px!important}
+ #appRoot #form .job-section .item-actions>.btn{min-height:40px!important;font-size:11px!important;padding:7px 5px!important}
+ #appRoot #form .form-note{grid-template-columns:minmax(108px,34%) minmax(0,1fr)!important;gap:8px!important}
+ #appRoot #form .form-note .field-label{padding-top:9px}
+ #appRoot #form .attachment-panel{grid-template-columns:minmax(108px,34%) minmax(0,1fr)!important;gap:8px!important}
+ #appRoot #form .attachment-pick{min-height:56px!important;gap:7px!important}
+ #appRoot #form .attachment-pick svg{width:22px!important;height:22px!important}
+ #appRoot #form .form-actions{grid-template-columns:minmax(100px,.7fr) minmax(0,1.4fr)!important;gap:8px!important}
+ #appRoot #form .form-actions .btn{min-height:50px!important;font-size:13px!important}
+ #appRoot #form .form-actions .btn svg{width:18px!important;height:18px!important}
+}
+@media(max-width:360px){
+ #appRoot #form .form-field,#appRoot #form .job-section .sec-head,#appRoot #form .job-custom-wrap,#appRoot #form .job-section .structured-item,#appRoot #form .structured-grid .item-extra>div,#appRoot #form .form-note,#appRoot #form .attachment-panel{grid-template-columns:minmax(96px,32%) minmax(0,1fr)!important}
+ #appRoot #form .field-label,#appRoot #form .job-label,#appRoot #form .form-note .field-label,#appRoot #form .attach-title{font-size:11px!important}
+}
+</style>
 </body>
 
 <style id="compact-catalog-list-style">
