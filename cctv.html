@@ -1892,8 +1892,9 @@ document.addEventListener('click',function(e){
     case 'new':{isReadOnly=false;var previous=cur(),n=blankReport();n.ownerId=currentUser?currentUser.id:'';db.reports=db.reports.filter(function(x){return x.saved!==false});db.reports.push(n);db.currentId=n.id;if(previous&&previous.id)delete pendingFiles[previous.id];setView('isi');render();renderAttachments();renderHistory();saveNow();break}
     case 'reset-form':{
       var old=cur(),fresh=blankReport();fresh.ownerId=currentUser?currentUser.id:'';
-      db.reports=db.reports.filter(function(x){return x.id!==old.id&&x.saved!==false});
-      db.reports.push(fresh);db.currentId=fresh.id;if(old&&old.id)delete pendingFiles[old.id];isReadOnly=false;
+      /* Reset hanya membuang draft yang belum disimpan; seluruh laporan tersimpan tetap utuh. */
+      db.reports=db.reports.filter(function(x){return x.saved!==false});
+      db.reports.push(fresh);db.currentId=fresh.id;if(old&&old.saved===false&&old.id)delete pendingFiles[old.id];isReadOnly=false;
       render();renderAttachments();renderHistory();saveNow();toast('Form berhasil dikosongkan. History tetap aman.');break;
     }
     case 'dismiss-install':try{localStorage.setItem('laporan-cctv-install','1')}catch(x){}$('install').hidden=true;break;
@@ -2131,8 +2132,17 @@ async function refreshCloudHistory(){
     else if(op.action==='upsert'){var local=op.values.report;merged=merged.filter(function(x){return String(x.id)!==String(local.id)});merged.push(local)}
     else if(op.action==='remove_attachment'){merged=merged.map(function(x){if(String(x.id)!==String(op.report.id))return x;return op.report})}
   });
+  /* Jangan biarkan refresh cloud mengganti draft aktif dengan laporan tersimpan.
+     Draft baru tetap dipertahankan sampai pengguna menekan Simpan Laporan. */
+  var activeDraft=db.reports.find(function(x){return x.id===db.currentId&&x.saved===false});
   db.reports=merged;
-  if(!db.reports.some(function(x){return x.id===db.currentId}))db.currentId=db.reports[0]?db.reports[0].id:null;
+  if(activeDraft){
+    db.reports=db.reports.filter(function(x){return x.id!==activeDraft.id});
+    db.reports.push(activeDraft);
+    db.currentId=activeDraft.id;
+  }else if(!db.reports.some(function(x){return x.id===db.currentId})){
+    db.currentId=db.reports[0]?db.reports[0].id:null;
+  }
   try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}
   renderHistory();if(view==='isi')render();
 }
