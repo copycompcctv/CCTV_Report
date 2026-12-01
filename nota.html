@@ -938,8 +938,29 @@ const rupiah=n=>'Rp '+Math.round(Number(n)||0).toLocaleString('id-ID');
 const number=v=>Math.max(0,Number(String(v||'').replace(/[^0-9]/g,''))||0);
 const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function note(m,ok){const el=$('status');el.textContent=m;el.hidden=false;el.style.display='block';el.style.background=ok?'#eaf7ef':'#fff1f0';el.style.color=ok?'#17623f':'#a12622';}
-function lineText(it){if(it.kind==='text')return (it.text||'').trim();if(it.kind==='qty')return [it.label,it.qty].filter(Boolean).join(' : ');if(it.kind==='cable')return [it.label,it.expr||it.text,it.unit].filter(Boolean).join(' : ');if(it.kind==='structured'){let name=it.item==='Isi Sendiri'?(it.itemCustom||''):it.item;return [name,it.note].filter(Boolean).join(' : ')}return [it.label,it.text,it.note].filter(Boolean).join(' : ')}
-function reportLines(r){let out=[],other=[];(r.sections||[]).forEach(s=>{let job=String(s.job||s.title||'').trim();if(job==='Servis Lainnya'){if(String(s.jobCustom||'').trim())other.push(String(s.jobCustom).trim())}else if(job&&job!=='Rincian pekerjaan')out.push(job);(s.items||[]).forEach(it=>{let t=lineText(it);if(t)out.push(t)})});return {lines:out.filter(Boolean),other:other.join('; ')}}
+function lineText(it){
+ if(it.kind==='text')return (it.text||'').trim();
+ if(it.kind==='qty')return [it.label,it.qty].filter(Boolean).join(' : ');
+ if(it.kind==='cable')return [it.label,it.expr||it.text,it.unit].filter(Boolean).join(' : ');
+ if(it.kind==='structured'){
+  let name=it.item==='Isi Sendiri'?(it.itemCustom||''):it.item;
+  return [name,it.note].map(v=>String(v||'').trim()).filter(Boolean).join(' ');
+ }
+ return [it.label,it.text,it.note].filter(Boolean).join(' : ');
+}
+function reportLines(r){
+ let out=[];
+ (r.sections||[]).forEach(s=>{
+  let rawJob=String(s.job||s.title||'').trim();
+  let job=rawJob==='Servis Lainnya'?String(s.jobCustom||'').trim():rawJob;
+  if(job&&job!=='Rincian pekerjaan'){
+   let jobNote=String(s.jobNote||'').trim();
+   out.push([job,jobNote].filter(Boolean).join(' '));
+  }
+  (s.items||[]).forEach(it=>{let t=lineText(it);if(t)out.push(t)});
+ });
+ return {lines:out.filter(Boolean),other:''};
+}
 function serviceLines(j){let device=((j.jenis==='Lainnya'?(j.customType||'Lainnya'):j.jenis)||'Perangkat')+' '+(j.model||'');return ['Jasa servis — '+device.trim()]}
 function orderLines(o){let detail=String(o.detail||o.jenis||'').trim();if(!detail)return [];if(o.jumlah&&String(o.jumlah).trim())detail+=' × '+String(o.jumlah).trim();return [detail]}
 function selectedSource(){return sources.find(x=>x.key===$('sourceSelect').value)}
