@@ -4068,3 +4068,25 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
   }
 }
 </style>
+
+
+<style id="cctv-history-tabs-sticky-mobile">
+/* Keep the two CCTV page tabs reachable while scrolling the long report form */
+#appRoot #cctvFormTabs{
+  position:sticky!important;
+  top:0!important;
+  z-index:25!important;
+  isolation:isolate!important;
+  background:#fff!important;
+  box-shadow:0 6px 14px rgba(24,57,111,.08)!important;
+  scroll-margin-top:0!important;
+}
+#appRoot #cctvFormTabs[hidden]{display:none!important}
+@media(max-width:700px){
+  #appRoot #cctvFormTabs{
+    top:0!important;
+    margin-top:0!important;
+    padding:5px!important;
+  }
+}
+</style>
