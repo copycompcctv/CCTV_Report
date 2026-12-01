@@ -2185,7 +2185,7 @@ function waitForDashboardSession(timeoutMs){
   $('appRoot').hidden=true;
   try{
     var session=await sb.auth.getSession();
-    if((!session.data||!session.data.session)&&new URLSearchParams(location.search).get('embed')==='dashboard'){
+    if((!session.data||!session.data.session||(session.data.session.user.email||'').toLowerCase()!==CCTV_LOGIN_EMAIL)&&new URLSearchParams(location.search).get('embed')==='dashboard'){
       var parentSession=await waitForDashboardSession(7000);
       if(parentSession)session={data:{session:parentSession},error:null};
       else session=await sb.auth.getSession();
