@@ -2166,19 +2166,35 @@ $('logoutBtn').addEventListener('click',async function(){
   cloudReady=false;if(realtimeChannel){await sb.removeChannel(realtimeChannel);realtimeChannel=null}
   await sb.auth.signOut({scope:'local'});currentUser=null;currentProfile=null;sessionStorage.removeItem('cc_app_unlocked');localStorage.removeItem('cc_last_activity');location.href='./';
 });
+var dashboardSessionWaiters=[];
+var dashboardBootComplete=false;
+/* Keep this listener active for the entire iframe lifetime. The dashboard
+   can log out and authenticate again without reloading the CCTV frame. */
+window.addEventListener('message',async function(event){
+ if(event.origin!==location.origin||event.source!==window.parent||!event.data||event.data.type!=='cc-dashboard-auth-session')return;
+ try{
+  var result=await sb.auth.setSession({access_token:event.data.access_token,refresh_token:event.data.refresh_token});
+  if(result.error)throw result.error;
+  var session=result.data.session||null;
+  dashboardSessionWaiters.slice().forEach(function(resolve){resolve(session)});
+  if(dashboardBootComplete&&session&&(session.user.email||'').toLowerCase()===CCTV_LOGIN_EMAIL&&$('appRoot').hidden){
+   await enterApp(session.user);
+  }
+ }catch(error){
+  console.error('Sesi dashboard CCTV:',error);
+  dashboardSessionWaiters.slice().forEach(function(resolve){resolve(null)});
+ }
+});
 function waitForDashboardSession(timeoutMs){
  return new Promise(function(resolve){
-  var done=false,timer=setTimeout(function(){finish(null)},timeoutMs||5000);
-  function finish(session){if(done)return;done=true;clearTimeout(timer);window.removeEventListener('message',receive);resolve(session)}
-  async function receive(event){
-   if(event.origin!==location.origin||event.source!==window.parent||!event.data||event.data.type!=='cc-dashboard-auth-session')return;
-   try{
-    var result=await sb.auth.setSession({access_token:event.data.access_token,refresh_token:event.data.refresh_token});
-    if(result.error)throw result.error;
-    finish(result.data.session||null);
-   }catch(error){console.error('Sesi dashboard CCTV:',error);finish(null)}
+  var done=false;
+  var timer=setTimeout(function(){finish(null)},timeoutMs||5000);
+  function finish(session){
+   if(done)return;done=true;clearTimeout(timer);
+   dashboardSessionWaiters=dashboardSessionWaiters.filter(function(fn){return fn!==finish});
+   resolve(session);
   }
-  window.addEventListener('message',receive);
+  dashboardSessionWaiters.push(finish);
  });
 }
 (async function start(){
@@ -2205,6 +2221,8 @@ function waitForDashboardSession(timeoutMs){
     if(new URLSearchParams(location.search).get('embed')==='dashboard'){
       window.parent.postMessage({type:'cc-dashboard-auth-required',message:'Sesi aplikasi perlu diperiksa. Masukkan password kembali.'},location.origin);
     }else{location.replace('./')}
+  }finally{
+    dashboardBootComplete=true;
   }
 })();
 
