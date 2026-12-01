@@ -87,12 +87,8 @@
   width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
   padding:0!important;border-radius:9px!important;font-size:0!important;gap:0!important;
  }
- .jobactions button::before{font-size:19px!important;line-height:1!important}
- .jobactions .chat-action::before,.jobactions button[onclick^="showRecordDetail"]::before{content:"◉"}
- .jobactions button[onclick^="edit"]::before,.jobactions button[onclick^="editOrder"]::before{content:"✎"}
- .jobactions button[onclick^="status"]::before,.jobactions button[onclick^="orderStatus"]::before{content:"↻"}
- .jobactions button[onclick^="receipt"]::before,.jobactions button[onclick^="printOrder"]::before{content:"▤"}
- .jobactions button[onclick^="del("]::before,.jobactions button[onclick^="deleteOrder"]::before{content:"⌫"}
+ .jobactions button::before{content:none!important}
+ .jobactions button svg{width:19px!important;height:19px!important;display:block!important;flex:none!important}
  .jobactions button[onclick^="shareWhatsApp"],.jobactions button[onclick^="shareOrderWA"]{background:#E5F4EC!important;color:#116B49!important}
  .jobactions button[onclick^="shareWhatsApp"] svg,.jobactions button[onclick^="shareOrderWA"] svg{width:20px!important;height:20px!important;margin:0!important}
  .jobactions .chat-unread-badge{font-size:10px!important;min-width:17px!important;height:17px!important;margin:0!important;position:absolute!important;right:-4px!important;top:-5px!important}
@@ -101,21 +97,21 @@
   width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
   padding:0!important;font-size:0!important;position:relative!important;
  }
- #invoiceList .listcard .actions button[data-history-action]::before{font-size:19px!important;line-height:1}
- #invoiceList button[data-history-action="open"]::before{content:"◉"}
- #invoiceList button[data-history-action="print"]::before{content:"▤"}
- #invoiceList button[data-history-action="delete"]::before{content:"⌫"}
+ #invoiceList .listcard .actions button[data-history-action]::before{content:none!important}
+ #invoiceList .listcard .actions button[data-history-action] svg{width:19px!important;height:19px!important;display:block!important}
  .schedule-history-item .card-actions button{
   width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
   padding:0!important;font-size:0!important;gap:0!important;
  }
  .schedule-history-item .card-actions button svg{width:19px!important;height:19px!important;margin:0!important}
- .schedule-history-item .card-actions button:not(:has(svg))::before{content:"✎";font-size:19px!important}
+ .schedule-history-item .card-actions button::before{content:none!important}
  .history-date-row{background:#fff!important;border:1px solid var(--cc-module-line)!important;color:var(--cc-module-ink)!important;border-radius:9px!important}
  .history-date-arrow{font-size:0!important}
- .history-date-arrow::before{content:"›";font-size:22px!important;color:var(--cc-module-blue)!important}
+ .history-date-arrow::before{content:none!important}
+ .history-date-arrow svg{width:20px!important;height:20px!important;color:var(--cc-module-blue)!important;display:block!important}
  .history-detail-head button{font-size:0!important;width:40px!important;height:40px!important;padding:0!important}
- .history-detail-head button::before{content:"←";font-size:21px!important}
+ .history-detail-head button::before{content:none!important}
+ .history-detail-head button svg{width:20px!important;height:20px!important;display:block!important}
  section:not([hidden]){animation:ccModuleEnter .18s ease-out both}
  @keyframes ccModuleEnter{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 }
