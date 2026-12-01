@@ -960,6 +960,22 @@ window.addEventListener('online',refresh);
 (function(){
  var host=document.getElementById('ccModuleHost'),frame=document.getElementById('ccModuleFrame'),menu=document.getElementById('menuPanel');
  if(!host||!frame||!menu)return;
+ // Enforce the dashboard shell inside the iframe even when an older cached
+ // CCTV document misses its embed-mode stylesheet.
+ function enforceEmbeddedShell(){
+  try{
+   var doc=frame.contentDocument;
+   if(!doc||!doc.head)return;
+   var guard=doc.getElementById('cc-parent-shell-guard');
+   if(!guard){
+    guard=doc.createElement('style');
+    guard.id='cc-parent-shell-guard';
+    guard.textContent='html,body{width:100%!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}#appRoot>.top,#appRoot>.tabs{display:none!important}#appRoot.wrap{width:100%!important;max-width:none!important;height:100%!important;min-height:100%!important;margin:0!important;padding:0!important;overflow:hidden!important}#appRoot>.cols{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:100%!important;margin:0!important;padding:10px 10px 24px!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important}';
+    doc.head.appendChild(guard);
+   }
+  }catch(err){}
+ }
+ frame.addEventListener('load',enforceEmbeddedShell);
  function openCctv(e){
   if(e)e.preventDefault();
   if(!frame.src||!frame.src.includes('cctv.html?embed=dashboard'))frame.src='./cctv.html?embed=dashboard';
