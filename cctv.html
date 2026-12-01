@@ -1665,12 +1665,12 @@ function buildPdf(r,kop,logoJpeg){
       ops.push('q '+iw.toFixed(2)+' 0 0 '+ih.toFixed(2)+' '+M+' '+(PH-M-ih).toFixed(2)+' cm /Logo Do Q');
       T(kn,M+86,PH-M-20,17,'F2',ACC);
       if(kad)kad.split('\\n').forEach(function(p,i){wrapText(p,9,CW-90,false).forEach(function(ln,j){T(ln,M+86,PH-M-36-(i*22+j*12),9,'F1',MUTE)})});
-      y=PH-M-ih-18;
-    }else{y-=18;T(kn,M,y,18,'F2',ACC);y-=16;if(kad)wrapText(kad,9,CW,false).forEach(function(ln){y-=12.5;T(ln,M,y,9,'F1',MUTE)});}
+      y=PH-M-ih-7;
+    }else{y-=10;T(kn,M,y,18,'F2',ACC);y-=13;if(kad)wrapText(kad,9,CW,false).forEach(function(ln){y-=11;T(ln,M,y,9,'F1',MUTE)});}
   }
-  if(ktag){y-=12;T(ktag,M,y,10,'F3',MUTE)}
-  y-=10;L(M,y,PW-M,y,1.5,ACC);y-=30;
-  T('LAPORAN PEKERJAAN',M,y,13,'F2',INK);y-=24;
+  if(ktag){y-=8;T(ktag,M,y,10,'F3',MUTE)}
+  y-=4;L(M,y,PW-M,y,1.5,ACC);y-=20;
+  T('LAPORAN PEKERJAAN',M,y,13,'F2',INK);y-=18;
   var rows=[['Tanggal',fmtDate(r.date)],['Nama Teknisi',(r.tech||'').trim()],['Nama Pelanggan',cleanName(r.customer)],['No. HP / WA',(r.phone||'').trim()],['Alamat Pelanggan',(r.address||'').trim()]].filter(function(v){return v[1]});
   var labelW=rows.reduce(function(w,v){return Math.max(w,tw(v[0],9.5,false))},0),colonX=M+labelW+7,valueX=colonX+10;
   rows.forEach(function(rw,i){
@@ -1680,39 +1680,42 @@ function buildPdf(r,kop,logoJpeg){
     T(rw[0],M,y,9.5,'F1',MUTE);T(':',colonX,y,9.5,'F1',MUTE);
     lines.forEach(function(ln,j){T(ln,valueX,y,11,rw[0]==='Nama Pelanggan'?'F2':'F1',INK);y-=15});
   });
-  y-=2;L(M,y,PW-M,y,0.75,RULE);y-=24;
+  y-=2;L(M,y,PW-M,y,0.75,RULE);y-=15;
   var s=structure(r);
-  if(!s.secs.length){T('Belum ada isi laporan.',M,y,11,'F3',MUTE);y-=16}
+  var detailLabelW=Math.max(labelW,s.secs.reduce(function(w,sec){
+    var sw=sec.title?tw(sec.title,10.5,false):0;
+    sec.lines.forEach(function(item){item.split('\\n').forEach(function(line){var at=line.indexOf(' : ');if(at>=0)sw=Math.max(sw,tw(line.slice(0,at),10.5,false))})});
+    return Math.max(w,sw);
+  },0));
+  var detailValueX=M+16+detailLabelW+8;
+  if(!s.secs.length){T('Belum ada isi laporan.',M,y,10.5,'F3',MUTE);y-=13}
   s.secs.forEach(function(sec){
-    var detailLabelW=Math.max(labelW,sec.title?tw(sec.title,10.5,false):0,sec.lines.reduce(function(w,line){var p=line.indexOf(' : ');return p>=0?Math.max(w,tw(line.slice(0,p),10.5,false)):w},0));
     if(sec.title){
-      var jobValue=sec.jobNote||'',jobValueX=M+16+detailLabelW+8;
-      var jobChunks=jobValue?wrapText(jobValue,10.5,PW-M-jobValueX,false):[];
-      need(18*Math.max(1,jobChunks.length));
+      var jobValue=sec.jobNote||'';
+      var jobChunks=jobValue?wrapText(jobValue,10,PW-M-detailValueX,false):[];
+      need(14*Math.max(1,jobChunks.length));
       T(sec.title,M+16,y,10.5,'F2',INK);
-      if(jobValue){T(':',M+16+detailLabelW+3,y,10.5,'F1',INK);jobChunks.forEach(function(ln,i){if(i) y-=15;T(ln,jobValueX,y,10.5,'F1',INK)})}
-      y-=17;
+      jobChunks.forEach(function(ln,i){if(i)y-=13;T(ln,detailValueX,y,10,'F1',INK)});
+      y-=13;
     }
-    if(sec.subTitle){need(20);T(sec.subTitle,M+8,y,10.5,'F1',INK);y-=17}
+    if(sec.subTitle){need(15);T(sec.subTitle,M+16,y,10,'F1',INK);y-=13}
     sec.lines.forEach(function(item){
-      var first=true;
-      item.split('\n').forEach(function(p){
-        var at=p.indexOf(' : '),hasColon=at>=0,label=hasColon?p.slice(0,at):'',value=hasColon?p.slice(at+3):p;
-        var valueX=hasColon?M+16+detailLabelW+8:M+16;
-        var chunks=hasColon?wrapText(value,10.5,PW-M-valueX,false):wrapText(value,10.5,CW-16,false);
-        if(hasColon&&tw(label,10.5,false)>detailLabelW)chunks=wrapText(p,10.5,CW-16,false);
-        chunks.forEach(function(ln,i){
-          need(16);
-          if(first&&i===0)T('-',M+2,y,10.5,'F1',MUTE);
-          if(hasColon&&tw(label,10.5,false)<=detailLabelW&&i===0){T(label,M+16,y,10.5,'F1',INK);T(':',M+16+detailLabelW+3,y,10.5,'F1',INK);T(ln,valueX,y,10.5,'F1',INK)}
-          else T(ln,M+16,y,10.5,'F1',INK);
-          y-=15;
-        });
-        first=false;
+      item.split('\\n').forEach(function(line){
+        var at=line.indexOf(' : '),hasPair=at>=0,label=hasPair?line.slice(0,at):'',value=hasPair?line.slice(at+3):line;
+        if(hasPair&&tw(label,10.5,false)<=detailLabelW){
+          var chunks=wrapText(value,10,PW-M-detailValueX,false);
+          need(13*Math.max(1,chunks.length));
+          T(label,M+16,y,10.5,'F2',INK);
+          chunks.forEach(function(ln,i){if(i)y-=13;T(ln,detailValueX,y,10,'F1',INK)});
+          y-=13;
+        }else{
+          var chunks=wrapText(line,10,CW-16,false);
+          need(13*chunks.length);
+          chunks.forEach(function(ln){T(ln,M+16,y,10,'F1',INK);y-=13});
+        }
       });
-      y-=2;
     });
-    y-=10;
+    y-=4;
   });
   if(s.catatan){need(34);y-=4;T('Catatan',M,y,10.5,'F2',ACC);y-=16;wrapText(s.catatan,10.5,CW,false).forEach(function(ln){need(16);T(ln,M,y,10.5,'F1',INK);y-=15})}
   var tc=totalCable(r);
