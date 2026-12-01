@@ -1,0 +1,133 @@
+/* Copy Computer — shared module UI, aligned with CCTV Report */
+:root{
+  --cc-module-blue:#0A6C8B;
+  --cc-module-blue-dark:#07536D;
+  --cc-module-blue-soft:#E3F1F5;
+  --cc-module-green:#16845B;
+  --cc-module-green-dark:#116B49;
+  --cc-module-green-soft:#E5F4EC;
+  --cc-module-bg:#F1F4F6;
+  --cc-module-ink:#13202B;
+  --cc-module-muted:#56677A;
+  --cc-module-line:#D0D9E0;
+}
+@media screen{
+ html,body{background:var(--cc-module-bg)!important;color:var(--cc-module-ink)!important;font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif!important}
+ body{overflow-x:hidden!important}
+ header,.service-header,#appShell>header{
+  background:#fff!important;border:1px solid var(--cc-module-line)!important;
+  border-radius:12px!important;box-shadow:0 2px 8px rgba(19,32,43,.045)!important;
+ }
+ header img,.brand-logo,.mark,.service-brand img{object-fit:contain!important}
+ header strong,.brand-copy strong,.brand-name{color:#13202B!important}
+ header small,.brand-copy small,.brand-section{color:var(--cc-module-blue)!important}
+ .wrap{max-width:1120px!important}
+ .panel,.stat,.card,.job,.listcard,.person,.auth-card,.auth-panel,.history-detail,.schedule-day-group{
+  background:#fff!important;border:1px solid var(--cc-module-line)!important;
+  border-radius:12px!important;box-shadow:0 2px 8px rgba(19,32,43,.035)!important;
+  color:var(--cc-module-ink)!important;
+ }
+ h1,h2,h3,.panel h2{color:var(--cc-module-ink)!important}
+ .sub,.muted,.meta,.hint,.empty,.stat small{color:var(--cc-module-muted)!important}
+ input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea{
+  background:#fff!important;color:var(--cc-module-ink)!important;
+  border:1px solid #C9D5DE!important;border-radius:8px!important;
+  box-shadow:none!important;min-height:44px!important;font:inherit!important;
+ }
+ input:focus,select:focus,textarea:focus{
+  border-color:var(--cc-module-blue)!important;
+  box-shadow:0 0 0 3px rgba(10,108,139,.12)!important;outline:0!important;
+ }
+ label,.field-label{color:#405365!important;font-weight:650!important}
+ button,.btn,.tab,.nav-icon{
+  font-family:inherit!important;border-radius:9px!important;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .16s ease!important;
+ }
+ button:not(.secondary):not(.light):not(.danger):not(.tab):not(.nav-icon):not(.icon-btn),
+ .btn:not(.secondary):not(.light):not(.danger),.save-action{
+  background:var(--cc-module-green)!important;border-color:var(--cc-module-green)!important;color:#fff!important;
+ }
+ button.secondary,button.light,.btn.secondary,.btn.light,.back,.nav-icon,.icon-btn{
+  background:var(--cc-module-blue-soft)!important;border:1px solid #C9DDE5!important;color:var(--cc-module-blue-dark)!important;
+ }
+ button.danger,.btn.danger,.delete{background:#FFF0EF!important;border:1px solid #F1D2CF!important;color:#B3261E!important}
+ button:active,.btn:active,.tab:active,.nav-icon:active{transform:scale(.98)!important}
+ .tabs,.tabs-in,.source-tabs{
+  display:flex!important;gap:8px!important;padding:5px!important;
+  background:#E8EDF1!important;border:1px solid var(--cc-module-line)!important;
+  border-radius:11px!important;
+ }
+ .tab,.source-tabs button{
+  min-height:44px!important;flex:1 1 0!important;justify-content:center!important;
+  background:transparent!important;border:1px solid transparent!important;
+  color:#526779!important;border-radius:8px!important;font-size:14px!important;font-weight:650!important;
+ }
+ .tab.active,.source-tabs button.active{
+  background:var(--cc-module-blue)!important;border-color:var(--cc-module-blue)!important;
+  color:#fff!important;box-shadow:0 2px 6px rgba(10,108,139,.18)!important;
+ }
+ .tab svg,.source-tabs svg{width:19px!important;height:19px!important;flex:none!important}
+ .panel h1 svg,.panel h2 svg,.field-label svg,.label-icon,.section-icon,.tab svg{
+  color:var(--cc-module-blue)!important;
+ }
+ .panel h1 svg,.panel h2 svg,.field-label svg,.label-icon,.section-icon{
+  background:linear-gradient(135deg,#D9EDF3 0%,#E3F4E9 100%)!important;
+  border-radius:7px!important;padding:3px!important;
+ }
+ .form-actions,.actions{gap:8px!important}
+ .form-actions button,.actions button,.btn{min-height:42px!important}
+ .save-action{background:var(--cc-module-green)!important;color:#fff!important}
+ .reset-action{background:var(--cc-module-blue-soft)!important;color:var(--cc-module-blue-dark)!important}
+ .pill,.badge,.status{border-radius:999px!important}
+ .notice,.total{background:#F0F6F7!important;border:1px solid #D9E7E9!important;color:#365363!important;border-radius:9px!important}
+ .history-toolbar{align-items:end}
+ .card-actions,.jobactions{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important}
+ /* History action controls use compact icon buttons; titles/aria-labels retain their meaning. */
+ .jobactions button{
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0!important;border-radius:9px!important;font-size:0!important;gap:0!important;
+ }
+ .jobactions button::before{font-size:19px!important;line-height:1!important}
+ .jobactions button:nth-child(1)::before{content:"◉"}
+ .jobactions button:nth-child(2)::before{content:"⌕"}
+ .jobactions button:nth-child(3)::before{content:"✎"}
+ .jobactions button:nth-child(4)::before{content:"↻"}
+ .jobactions button:nth-child(5)::before{content:"▤"}
+ .jobactions button:nth-child(7)::before{content:"⌫"}
+ .jobactions button:nth-child(6){background:#E5F4EC!important;color:#116B49!important}
+ .jobactions button:nth-child(6) svg{width:20px!important;height:20px!important;margin:0!important}
+ .jobactions .chat-unread-badge{font-size:10px!important;min-width:17px!important;height:17px!important;margin:0!important;position:absolute!important;right:-4px!important;top:-5px!important}
+ .jobactions .chat-action{position:relative!important}
+ #invoiceList .listcard .actions button[data-history-action]{
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0!important;font-size:0!important;position:relative!important;
+ }
+ #invoiceList .listcard .actions button[data-history-action]::before{font-size:19px!important;line-height:1}
+ #invoiceList button[data-history-action="open"]::before{content:"◉"}
+ #invoiceList button[data-history-action="print"]::before{content:"▤"}
+ #invoiceList button[data-history-action="delete"]::before{content:"⌫"}
+ .schedule-history-item .card-actions button{
+  width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
+  padding:0!important;font-size:0!important;gap:0!important;
+ }
+ .schedule-history-item .card-actions button svg{width:19px!important;height:19px!important;margin:0!important}
+ .schedule-history-item .card-actions button:not(:has(svg))::before{content:"✎";font-size:19px!important}
+ .history-date-row{background:#fff!important;border:1px solid var(--cc-module-line)!important;color:var(--cc-module-ink)!important;border-radius:9px!important}
+ .history-date-arrow{font-size:0!important}
+ .history-date-arrow::before{content:"›";font-size:22px!important;color:var(--cc-module-blue)!important}
+ .history-detail-head button{font-size:0!important;width:40px!important;height:40px!important;padding:0!important}
+ .history-detail-head button::before{content:"←";font-size:21px!important}
+ section:not([hidden]){animation:ccModuleEnter .18s ease-out both}
+ @keyframes ccModuleEnter{from{opacity:.75;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:760px){
+ @media screen{
+  body{padding-left:max(10px,env(safe-area-inset-left))!important;padding-right:max(10px,env(safe-area-inset-right))!important}
+  .wrap{margin-top:12px!important;padding-left:0!important;padding-right:0!important}
+  header{border-radius:11px!important}
+  .panel,.stat,.card,.job,.person{border-radius:11px!important}
+  .tabs,.tabs-in,.source-tabs{gap:5px!important;padding:4px!important}
+  .tab,.source-tabs button{min-height:42px!important;font-size:13px!important;padding:7px 5px!important}
+ }
+}
+@media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none!important}*,*::before,*::after{transition:none!important}}
