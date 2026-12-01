@@ -437,7 +437,34 @@ body.app-menu-view #menuPanel>.menu>.module .symbol svg{overflow:visible}
 body.app-menu-view .cc-coco-mark{background:#fff!important;border-radius:50%!important;box-shadow:0 8px 20px rgba(22,55,110,.10)!important}
 body.app-menu-view .cc-coco-mark svg{width:34px!important;height:34px!important;display:block}
 @media(max-width:760px){body.app-menu-view .cc-coco-mark svg{width:28px!important;height:28px!important}}
-</style></head>
+</style><style id="cc-summary-silver-gradient">
+/* Ringkasan mengikuti kartu Silver / XL Poin: charcoal ke silver, teks putih, ikon terang */
+body.app-menu-view .cc-summary-stats{gap:10px!important}
+body.app-menu-view .cc-summary-stat{
+  min-width:0!important;
+  padding:14px 10px!important;
+  border:0!important;
+  border-radius:16px!important;
+  background:linear-gradient(112deg,#414141 0%,#66676a 52%,#929496 100%)!important;
+  box-shadow:0 7px 18px rgba(35,45,60,.12)!important;
+  text-align:center!important;
+}
+body.app-menu-view .cc-summary-stat svg{
+  color:#fff!important;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.12));
+}
+body.app-menu-view .cc-summary-stat strong{
+  color:#fff!important;
+  font-weight:800!important;
+}
+body.app-menu-view .cc-summary-stat small{
+  color:#e1e4e8!important;
+}
+@media(max-width:760px){
+  body.app-menu-view .cc-summary-stat{padding:13px 7px!important;border-radius:15px!important}
+}
+</style>
+</head>
 <body class="app-booting login-view">
 <main>
 <section class="welcome-brand" aria-label="Identitas Copy Computer">
