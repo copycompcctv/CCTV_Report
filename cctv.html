@@ -2961,6 +2961,36 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
   stroke:#fff!important;
 }
 </style>
+
+<style id="cctv-reset-save-equal-final">
+/* Final override: Reset and Simpan Laporan exactly equal in width and height */
+#appRoot #form .form-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-auto-flow:column!important;
+  align-items:stretch!important;
+  gap:12px!important;
+  width:100%!important;
+}
+#appRoot #form .form-actions > button.btn{
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:68px!important;
+  min-height:68px!important;
+  max-height:68px!important;
+  margin:0!important;
+  padding:10px 8px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+@media(max-width:700px){
+  #appRoot #form .form-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}
+  #appRoot #form .form-actions > button.btn{height:68px!important;min-height:68px!important;max-height:68px!important}
+}
+</style>
 </body>
 
 <style id="compact-catalog-list-style">
