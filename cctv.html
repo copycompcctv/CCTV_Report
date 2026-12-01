@@ -1682,8 +1682,19 @@ function buildPdf(r,kop,logoJpeg){
   });
   y-=2;L(M,y,PW-M,y,0.75,RULE);y-=15;
   var s=structure(r);
-  // Kolom detail memakai posisi label dan tab nilai yang sama dengan informasi pelanggan di atas.
-  var detailValueX=valueX,detailLabelMax=detailValueX-M-8,lineH=13;
+  // Lebar kolom uraian mengikuti label terpanjang agar semua keterangan berada pada satu tab yang sejajar.
+  var detailLabelW=0;
+  s.secs.forEach(function(sec){
+    [sec.title,sec.subTitle].forEach(function(label){if(label)detailLabelW=Math.max(detailLabelW,tw(latin(String(label)),9.5,true))});
+    sec.lines.forEach(function(item){
+      String(item).split('\\n').forEach(function(line){
+        var at=line.indexOf(' : '),label=at>=0?line.slice(0,at):line;
+        if(label)detailLabelW=Math.max(detailLabelW,tw(latin(label),9.5,true));
+      });
+    });
+  });
+  detailLabelW=Math.min(detailLabelW,CW*0.55);
+  var detailValueX=M+detailLabelW+10,detailLabelMax=detailLabelW,lineH=13;
   function drawDetailPair(label,value,bold){
     label=String(label||'');value=String(value||'');
     var labelLines=wrapText(label,9.5,detailLabelMax,false);
