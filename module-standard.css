@@ -53,7 +53,7 @@
  button.danger,.btn.danger,.delete{background:#FFF0EF!important;border:1px solid #F1D2CF!important;color:#B3261E!important}
  button:active,.btn:active,.tab:active,.nav-icon:active{transform:scale(.98)!important}
  .tabs,.tabs-in,.source-tabs{
-  display:flex!important;gap:8px!important;padding:5px!important;
+  display:flex!important;width:100%!important;gap:8px!important;padding:5px!important;
   background:#E8EDF1!important;border:1px solid var(--cc-module-line)!important;
   border-radius:11px!important;
  }
@@ -88,6 +88,8 @@
   padding:0!important;border-radius:9px!important;font-size:0!important;gap:0!important;
  }
  .jobactions button::before{content:none!important}
+ .jobactions button:not([onclick^="shareWhatsApp"]):not([onclick^="shareOrderWA"]):not([onclick^="del("]):not([onclick^="deleteOrder"]){background:var(--cc-module-blue-soft)!important;border:1px solid #C9DDE5!important;color:var(--cc-module-blue-dark)!important}
+ .jobactions button[onclick^="del("],.jobactions button[onclick^="deleteOrder"]{background:#FFF0EF!important;border:1px solid #F1D2CF!important;color:#B3261E!important}
  .jobactions button svg{width:19px!important;height:19px!important;display:block!important;flex:none!important}
  .jobactions button[onclick^="shareWhatsApp"],.jobactions button[onclick^="shareOrderWA"]{background:#E5F4EC!important;color:#116B49!important}
  .jobactions button[onclick^="shareWhatsApp"] svg,.jobactions button[onclick^="shareOrderWA"] svg{width:20px!important;height:20px!important;margin:0!important}
@@ -103,6 +105,7 @@
   width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important;
   padding:0!important;font-size:0!important;gap:0!important;
  }
+ .schedule-history-item .card-actions button:not(.danger){background:var(--cc-module-blue-soft)!important;border:1px solid #C9DDE5!important;color:var(--cc-module-blue-dark)!important}
  .schedule-history-item .card-actions button svg{width:19px!important;height:19px!important;margin:0!important}
  .schedule-history-item .card-actions button::before{content:none!important}
  .history-date-row{background:#fff!important;border:1px solid var(--cc-module-line)!important;color:var(--cc-module-ink)!important;border-radius:9px!important}
