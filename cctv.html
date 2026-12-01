@@ -681,7 +681,15 @@ body{background:#f7f9fd;color:var(--ink);padding:14px 20px 38px}
 (function(){
 'use strict';
 document.documentElement.classList.add('cc-gate-pending');
+var embedded=new URLSearchParams(location.search).get('embed')==='dashboard';
 var IDLE_LIMIT=5*60*1000,last=Number(localStorage.getItem('cc_last_activity'))||0;
+/* In dashboard mode, the parent app owns login/logout and idle expiry.
+   Never redirect this iframe to index.html: doing so nests the login page
+   inside the CCTV module and breaks reopening after a fresh login. */
+if(embedded){
+ document.documentElement.classList.remove('cc-gate-pending');
+ return;
+}
 function expire(){sessionStorage.removeItem('cc_app_unlocked');localStorage.removeItem('cc_last_activity');location.replace('./')}
 function checkIdle(){last=Number(localStorage.getItem('cc_last_activity'))||0;if(sessionStorage.getItem('cc_app_unlocked')!=='1'||!last||Date.now()-last>=IDLE_LIMIT)expire()}
 if(sessionStorage.getItem('cc_app_unlocked')!=='1'||!last||Date.now()-last>=IDLE_LIMIT){expire();return}
