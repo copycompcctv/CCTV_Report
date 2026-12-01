@@ -1139,7 +1139,7 @@ html.cc-dashboard-embed #appRoot .chip{
         <button type="button" class="cctv-page-back" data-act="dashboard-home" aria-label="Kembali ke Dashboard" title="Kembali ke Dashboard">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <span class="cctv-page-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8.5 16 5l5 3v8l-5 3-13-3.5z"/><circle cx="10" cy="12" r="2.5"/><path d="m16 10 5-2v8l-5-2"/></svg></span>
+        <span class="cctv-page-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a11 11 0 0 1 16 0" stroke="#08b8a9"/><path d="M11.5 9a6.2 6.2 0 0 1 9 0" stroke="#08b8a9"/><path d="M5 14.5h22v3.2c0 5.2-4.9 9.3-11 9.3S5 22.9 5 17.7z"/><path d="M9 14.5v-2.2h14v2.2"/><circle cx="16" cy="20" r="3.1" stroke="#08b8a9"/><path d="M3 16.5v3M29 16.5v3" stroke="#08b8a9"/></svg></span>
         <div class="cctv-page-copy"><span>MODUL OPERASIONAL</span><h1>Laporan CCTV</h1><p>Buat dan kelola laporan pekerjaan teknisi</p></div>
       </div>
       <nav id="cctvFormTabs" class="cctv-form-tabs" aria-label="Navigasi laporan" hidden>
@@ -2992,6 +2992,104 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
 /* Standar tombol kembali: biru default, putih saat disentuh */
 
 
+</style>
+
+
+<style id="copycomputer-cctv-dashboard-redesign">
+/* CCTV Report — dashboard-matched navy + turquoise visual system */
+html.cc-dashboard-embed,html.cc-dashboard-embed body{background:#edf4ff!important;color:#142d60!important}
+html.cc-dashboard-embed #appRoot>.cols{background:#edf4ff!important;padding:clamp(14px,2.5vw,28px) clamp(12px,3vw,30px) 36px!important}
+#appRoot .cctv-page-heading{max-width:1080px!important;gap:13px!important;margin:0 auto 16px!important;padding:8px 2px!important;align-items:center!important}
+#appRoot .cctv-page-back{width:46px!important;height:46px!important;flex:0 0 46px!important;border:0!important;border-radius:14px!important;background:#1746c8!important;color:#fff!important;box-shadow:0 5px 12px rgba(23,70,200,.16)!important}
+#appRoot .cctv-page-back svg{width:23px!important;height:23px!important}
+#appRoot .cctv-page-icon{width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:19px!important;background:#fff!important;color:#1746c8!important;box-shadow:0 5px 16px rgba(24,65,145,.08)!important}
+#appRoot .cctv-page-icon svg{width:37px!important;height:37px!important;stroke-width:2.1!important}
+#appRoot .cctv-page-copy>span{color:#08a99e!important;font-size:10px!important;letter-spacing:.16em!important;font-weight:850!important}
+#appRoot .cctv-page-copy h1{color:#142d60!important;font-size:clamp(22px,2.5vw,29px)!important;font-weight:800!important;letter-spacing:-.035em!important}
+#appRoot .cctv-page-copy p{color:#7485a6!important;font-size:13px!important;margin-top:4px!important}
+#appRoot .cctv-form-tabs{max-width:1080px!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:7px!important;margin:0 auto 14px!important;padding:6px!important;border:1px solid #dce7fa!important;border-radius:17px!important;background:#fff!important;box-shadow:0 4px 15px rgba(26,66,135,.045)!important}
+#appRoot .cctv-form-tabs button{display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:49px!important;border:0!important;border-radius:12px!important;background:transparent!important;color:#6f80a2!important;font-size:15px!important;font-weight:750!important}
+#appRoot .cctv-form-tabs button svg{width:21px!important;height:21px!important;fill:none!important;stroke:currentColor!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#appRoot .cctv-form-tabs button[aria-current=page]{background:linear-gradient(105deg,#1746c8,#08aeb0)!important;color:#fff!important;box-shadow:0 4px 11px rgba(23,70,200,.17)!important}
+#appRoot #v-isi{max-width:1080px!important;margin:0 auto!important}
+#appRoot #form{display:grid!important;gap:13px!important;width:100%!important;max-width:none!important;margin:0!important}
+#appRoot #form .form-shell{display:grid!important;gap:17px!important;width:100%!important;padding:20px!important;border:1px solid #dce7fa!important;border-radius:21px!important;background:#fff!important;box-shadow:0 5px 18px rgba(24,65,145,.055)!important}
+#appRoot #form .cctv-block-heading{display:flex!important;align-items:center!important;gap:12px!important;padding:0 0 14px!important;border-bottom:1px solid #e5edfa!important}
+#appRoot #form .cctv-step{width:42px!important;height:42px!important;flex:0 0 42px!important;display:grid!important;place-items:center!important;border-radius:14px!important;background:#e8f0ff!important;color:#1746c8!important;font-size:15px!important;font-weight:850!important}
+#appRoot #form .cctv-block-heading h2{margin:0!important;color:#142d60!important;font-size:22px!important;line-height:1.2!important;font-weight:800!important;letter-spacing:-.025em!important}
+#appRoot #form .cctv-block-heading p{margin:4px 0 0!important;color:#7787a7!important;font-size:14px!important}
+#appRoot #form .form-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px 20px!important;width:100%!important}
+#appRoot #form .form-fields>.form-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:7px!important;min-width:0!important;width:100%!important}
+#appRoot #form .form-fields>.form-field:nth-child(5){grid-column:1/-1!important}
+#appRoot #form .field-label,#appRoot #form .job-label,#appRoot #form .item-heading{display:flex!important;align-items:center!important;gap:9px!important;margin:0!important;color:#1a376f!important;font-size:15px!important;font-weight:700!important;line-height:1.35!important;letter-spacing:-.01em!important}
+#appRoot #form .field-label svg,#appRoot #form .job-label svg,#appRoot #form .item-heading svg{width:22px!important;height:22px!important;flex:0 0 22px!important;color:#08a99e!important}
+#appRoot #form .field-label em,#appRoot #form .job-label em{font-style:normal!important;color:#e34e67!important}
+#appRoot #form input:not([type=file]),#appRoot #form select,#appRoot #form textarea{width:100%!important;min-width:0!important;min-height:49px!important;padding:10px 13px!important;border:0!important;border-bottom:1.5px solid #cbdaf3!important;border-radius:8px 8px 3px 3px!important;background:#f7faff!important;color:#142d60!important;font-size:16px!important;box-shadow:none!important}
+#appRoot #form textarea{min-height:88px!important;resize:vertical!important}
+#appRoot #form input:focus,#appRoot #form select:focus,#appRoot #form textarea:focus{outline:0!important;border-bottom:2px solid #08a99e!important;background:#f2fbfc!important;box-shadow:0 3px 0 rgba(8,184,169,.08)!important}
+#appRoot #form .job-section{display:grid!important;gap:12px!important;width:100%!important;margin:0!important;padding:17px 19px!important;border:1px solid #dce7fa!important;border-radius:19px!important;background:#fff!important;box-shadow:0 4px 15px rgba(24,65,145,.045)!important}
+#appRoot #form .job-section:before{content:"DETAIL PEKERJAAN";display:block!important;color:#08a99e!important;font-size:11px!important;letter-spacing:.16em!important;font-weight:850!important}
+#appRoot #form .job-section .sec-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:9px!important;align-items:center!important;margin:0!important}
+#appRoot #form .job-section .sec-head .job-label{grid-column:1/-1!important}
+#appRoot #form .job-section .sec-head select{grid-column:1!important;min-width:0!important}
+#appRoot #form .job-section .sec-head .mini{grid-column:2!important}
+#appRoot #form .job-note-wrap{display:grid!important;gap:6px!important;margin:0!important;padding:0 0 12px!important;border-bottom:1px solid #e7eef9!important}
+#appRoot #form .job-note-wrap .lbl,#appRoot #form .structured-grid .lbl{margin:0!important;color:#667b9f!important;font-size:13px!important;font-weight:700!important}
+#appRoot #form .structured-item{display:grid!important;gap:10px!important;padding:14px!important;border:1px solid #dce7fa!important;border-radius:15px!important;background:#f8faff!important}
+#appRoot #form .structured-item .item-top{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0!important}
+#appRoot #form .structured-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+#appRoot #form .structured-grid>div{display:grid!important;gap:6px!important;min-width:0!important}
+#appRoot #form .structured-grid select,#appRoot #form .structured-grid input{min-height:46px!important;font-size:15px!important}
+#appRoot #form .structured-item .item-extra{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;padding-top:2px!important}
+#appRoot #form .item-extra>div{display:grid!important;gap:5px!important;min-width:0!important}
+#appRoot #form .item-extra .lbl{margin:0!important;color:#667b9f!important;font-size:13px!important;font-weight:700!important}
+#appRoot #form .item-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:3px 0 0!important}
+#appRoot #form .item-actions .btn{width:100%!important;min-width:0!important;min-height:48px!important;border:0!important;border-radius:12px!important;background:#eaf1ff!important;color:#1746c8!important;font-size:14px!important;font-weight:750!important;box-shadow:none!important}
+#appRoot #form .item-actions .btn.add-job-btn{background:#e5f8f6!important;color:#078f88!important}
+#appRoot #form>.form-note{display:grid!important;gap:8px!important;margin:0!important;padding:15px 18px!important;border:1px solid #dce7fa!important;border-radius:17px!important;background:#fff!important;box-shadow:0 4px 15px rgba(24,65,145,.04)!important}
+#appRoot #form .form-actions{display:grid!important;grid-template-columns:.75fr 1.5fr!important;gap:10px!important;margin:0!important;padding:0!important}
+#appRoot #form .form-actions>.btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-height:52px!important;border:0!important;border-radius:13px!important;font-size:15px!important;font-weight:800!important}
+#appRoot #form .form-actions>.btn svg{width:20px!important;height:20px!important}
+#appRoot #form .form-actions>[data-act="reset-form"]{background:#e8f0ff!important;color:#1746c8!important}
+#appRoot #form .form-actions>[data-act="save-report"]{background:linear-gradient(105deg,#1746c8,#08aeb0)!important;color:#fff!important;box-shadow:0 5px 13px rgba(23,70,200,.16)!important}
+#appRoot #form .attachment-panel{border:1px dashed #a8c0e9!important;border-radius:16px!important;background:#f8fbff!important}
+#appRoot #form .btn:not(.ghost){border-color:transparent!important}
+#appRoot #form .mini{border-radius:9px!important}
+@media(max-width:700px){
+ html.cc-dashboard-embed #appRoot>.cols{padding:12px 11px 26px!important}
+ #appRoot .cctv-page-heading{gap:9px!important;margin-bottom:12px!important;padding:5px 1px!important}
+ #appRoot .cctv-page-back{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:12px!important}
+ #appRoot .cctv-page-icon{width:49px!important;height:49px!important;flex-basis:49px!important;border-radius:16px!important}
+ #appRoot .cctv-page-icon svg{width:32px!important;height:32px!important}
+ #appRoot .cctv-page-copy>span{font-size:9px!important}
+ #appRoot .cctv-page-copy h1{font-size:21px!important}
+ #appRoot .cctv-page-copy p{font-size:11px!important;margin-top:3px!important}
+ #appRoot .cctv-form-tabs{margin-bottom:12px!important;padding:4px!important;border-radius:14px!important;gap:5px!important}
+ #appRoot .cctv-form-tabs button{min-height:45px!important;font-size:13px!important;gap:7px!important}
+ #appRoot #form{gap:11px!important}
+ #appRoot #form .form-shell{gap:13px!important;padding:15px!important;border-radius:17px!important}
+ #appRoot #form .cctv-block-heading{gap:10px!important;padding-bottom:11px!important}
+ #appRoot #form .cctv-step{width:36px!important;height:36px!important;flex-basis:36px!important;border-radius:12px!important;font-size:13px!important}
+ #appRoot #form .cctv-block-heading h2{font-size:19px!important}
+ #appRoot #form .cctv-block-heading p{font-size:12px!important}
+ #appRoot #form .form-fields{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #appRoot #form .form-fields>.form-field:nth-child(5){grid-column:1!important}
+ #appRoot #form .field-label,#appRoot #form .job-label{font-size:14px!important;gap:8px!important}
+ #appRoot #form .field-label svg,#appRoot #form .job-label svg{width:20px!important;height:20px!important;flex-basis:20px!important}
+ #appRoot #form input:not([type=file]),#appRoot #form select,#appRoot #form textarea{min-height:46px!important;padding:9px 11px!important;font-size:15px!important;border-radius:7px 7px 2px 2px!important}
+ #appRoot #form .job-section{padding:14px!important;gap:10px!important;border-radius:16px!important}
+ #appRoot #form .job-section:before{font-size:10px!important}
+ #appRoot #form .job-note-wrap .lbl,#appRoot #form .structured-grid .lbl,#appRoot #form .item-extra .lbl{font-size:12px!important}
+ #appRoot #form .structured-item{padding:11px!important;border-radius:13px!important}
+ #appRoot #form .structured-grid select,#appRoot #form .structured-grid input{min-height:43px!important;font-size:14px!important}
+ #appRoot #form .item-actions{grid-template-columns:minmax(0,1fr)!important;gap:8px!important}
+ #appRoot #form .item-actions .btn{min-height:45px!important;font-size:13px!important}
+ #appRoot #form>.form-note{padding:13px!important;border-radius:14px!important}
+ #appRoot #form .form-actions{grid-template-columns:.78fr 1.42fr!important;gap:8px!important}
+ #appRoot #form .form-actions>.btn{min-height:49px!important;font-size:13px!important;border-radius:12px!important}
+}
+@media(min-width:900px){#appRoot #form .form-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(prefers-reduced-motion:reduce){#appRoot #form *{animation:none!important;transition:none!important}}
 </style>
 
 </html>
