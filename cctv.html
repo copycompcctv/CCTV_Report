@@ -1629,7 +1629,7 @@ function fieldsHTML(it){
       +(it.item?'<div class="item-extra">'
         +(it.item==='Isi Sendiri'?'<div><label class="lbl" for="itemc-'+id+'">Nama barang</label><input id="itemc-'+id+'" data-f="itemCustom" value="'+esc(it.itemCustom)+'" placeholder="Ketik nama barang" autocomplete="off"></div>':'')
         +'<div><label class="lbl" for="note-'+id+'">Keterangan</label><input id="note-'+id+'" data-f="itemNote" value="'+esc(it.note)+'" placeholder="Isi keterangan" autocomplete="off"></div>'
-        +'</div>':'');
+        +'</div>':'')+'</div>';
   }
   if(it.kind==='text') return '<textarea id="foc-'+id+'" data-f="text" rows="2" aria-label="Isi baris" placeholder="mis. DVR 4 Ch + HDD 500 Gb">'+esc(it.text)+'</textarea>';
   var lab='<input id="lab-'+id+'" data-f="label" value="'+esc(it.label)+'" placeholder="Nama barang" aria-label="Nama barang" autocomplete="off">';
@@ -1798,8 +1798,9 @@ function showReportPopup(r){
 }
 
 /* ---------- Navigasi ---------- */
-function setView(v,keepScroll){
+function setView(v,keepScroll,keepCurrentReport){
   if(['menu','isi','riwayat','barang'].indexOf(v)<0)v='menu';
+  if(v==='isi'&&!keepCurrentReport&&!isReadOnly&&cur().saved!==false){var fresh=blankReport();fresh.ownerId=currentUser?currentUser.id:'';db.reports=db.reports.filter(function(x){return x.saved!==false});db.reports.push(fresh);db.currentId=fresh.id;}
   view=v;
   try{localStorage.setItem(VIEW_KEY,v)}catch(e){}
   ['menu','isi','riwayat','barang'].forEach(function(n){var el=$('v-'+n);if(el)el.hidden=n!==v});
@@ -2005,7 +2006,7 @@ document.addEventListener('click',function(e){
     case 'h-copy':{id=b.closest('[data-rid]').dataset.rid;var cr=db.reports.find(function(x){return String(x.id)===String(id)});if(cr){copyText(buildText(cr)).then(function(ok){toast(ok?'Teks laporan disalin':'Gagal menyalin teks')})}break;}
     case 'h-wa':{id=b.closest('[data-rid]').dataset.rid;var wr=db.reports.find(function(x){return String(x.id)===String(id)});if(wr){var wt=buildText(wr);if(wt)window.open('https://wa.me/?text='+encodeURIComponent(wt),'_blank','noopener,noreferrer');else toast('Laporan masih kosong')}break;}
     case 'h-pdf':{id=b.closest('[data-rid]').dataset.rid;var pr=db.reports.find(function(x){return String(x.id)===String(id)});if(pr)sharePdf(null,pr);break;}
-    case 'h-edit':id=b.closest('[data-rid]').dataset.rid;db.currentId=id;isReadOnly=false;setView('isi');toast('Mode edit aktif. Perubahan tersimpan setelah menekan Simpan laporan.');break;
+    case 'h-edit':id=b.closest('[data-rid]').dataset.rid;db.currentId=id;isReadOnly=false;setView('isi',false,true);toast('Mode edit aktif. Perubahan tersimpan setelah menekan Simpan laporan.');break;
     case 'h-open':{id=b.closest('[data-rid]').dataset.rid;var viewed=db.reports.find(function(x){return String(x.id)===String(id)});if(viewed)showReportPopup(viewed);break;}
     case 'h-dup':{
       id=b.closest('[data-rid]').dataset.rid;
