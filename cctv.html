@@ -1255,7 +1255,7 @@ function getStructuredItemOptions(){
  var seen={};return all.filter(function(x){var k=x.trim().toLowerCase();if(!k||seen[k])return false;seen[k]=true;return true}).sort(function(a,b){return a.localeCompare(b,'id')});
 }
 function blankReport(){
-  return {id:uid(),example:false,saved:false,customer:'',phone:'',address:'',tech:'',date:todayISO(),createdAt:Date.now(),showMeta:false,updatedAt:Date.now(),
+  return {id:uid(),example:false,saved:false,customer:'',phone:'',address:'',tech:'',date:'',createdAt:Date.now(),showMeta:false,updatedAt:Date.now(),
     catatan:'',note:'',sections:[{id:uid(),title:'',job:'',jobCustom:'',bold:true,items:[]}]};
 }
 function sampleReports(){
@@ -1625,7 +1625,7 @@ function fieldsHTML(it){
   if(it.kind==='structured'){
     var items=getStructuredItemOptions();
     return '<div class="structured-grid">'
-      +'<div class="item-choice"><label class="field-label item-field-label" for="item-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 7 8 4.5V22l-8-4.5V9Zm18 0v8.5L13 22v-8.5L21 9Z" fill="currentColor"/></svg>Item Barang</label><select id="item-'+id+'" data-f="item"><option value=""'+(!it.item?' selected':'')+' disabled>Pilih item barang...</option>'+((it.item&&items.indexOf(it.item)<0)?'<option value="'+esc(it.item)+'" selected>'+esc(it.item)+'</option>':'')+items.map(function(v){return '<option value="'+esc(v)+'"'+(it.item===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'</select></div>'
+      +'<div class="item-choice"><label class="field-label item-field-label" for="item-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 7 8 4.5V22l-8-4.5V9Zm18 0v8.5L13 22v-8.5L21 9Z" fill="currentColor"/></svg>Item Barang</label><select id="item-'+id+'" data-f="item"><option value=""'+(!it.item?' selected':'')+' disabled>Pilih item barang...</option>'+((it.item&&items.indexOf(it.item)<0)?'<option value="'+esc(it.item)+'" selected>'+esc(it.item)+'</option>':'')+items.map(function(v){return '<option value="'+esc(v)+'"'+(it.item===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'<option value="__add_item_option__">＋ Tambah item barang...</option></select></div>'
       +(it.item?'<div class="item-extra">'
         +(it.item==='Isi Sendiri'?'<div><label class="lbl" for="itemc-'+id+'">Nama barang</label><input id="itemc-'+id+'" data-f="itemCustom" value="'+esc(it.itemCustom)+'" placeholder="Ketik nama barang" autocomplete="off"></div>':'')
         +'<div><label class="lbl" for="note-'+id+'">Keterangan</label><input id="note-'+id+'" data-f="itemNote" value="'+esc(it.note)+'" placeholder="Isi keterangan" autocomplete="off"></div>'
@@ -1654,7 +1654,7 @@ function itemHTML(it,idx){
 function sectionHTML(s,index){
   var id=esc(s.id),jobs=db.jobTypes.map(function(x){return x.label}),selectedJob=(s.job||s.title||'');if(selectedJob==='Pasang Baru')selectedJob='Pasang Kamera Baru';
   return '<section class="job-section" data-sec="'+id+'">'
-   +'<div class="sec-head"><label class="lbl job-label" for="jobsec-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 6.3a6 6 0 0 1-7.9 7.9L7 21a2.1 2.1 0 0 1-3-3l6.8-6.8a6 6 0 0 1 7.9-7.9l-3.5 3.5 3.1 3.1 3.4-3.6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m5.1 18.9 2 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Jenis Pekerjaan <em>*</em></label>'+(index>0?'<button type="button" class="mini danger del-job-btn" data-act="del-sec" aria-label="Hapus pekerjaan">Hapus pekerjaan</button>':'')+'<select id="jobsec-'+id+'" data-f="job"><option value=""'+(!selectedJob?' selected':'')+'>Pilih jenis pekerjaan...</option>'+jobs.map(function(v){return '<option value="'+esc(v)+'"'+(selectedJob===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select></div>'
+   +'<div class="sec-head"><label class="lbl job-label" for="jobsec-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 6.3a6 6 0 0 1-7.9 7.9L7 21a2.1 2.1 0 0 1-3-3l6.8-6.8a6 6 0 0 1 7.9-7.9l-3.5 3.5 3.1 3.1 3.4-3.6Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m5.1 18.9 2 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Jenis Pekerjaan <em>*</em></label>'+(index>0?'<button type="button" class="mini danger del-job-btn" data-act="del-sec" aria-label="Hapus pekerjaan">Hapus pekerjaan</button>':'')+'<select id="jobsec-'+id+'" data-f="job"><option value=""'+(!selectedJob?' selected':'')+'>Pilih jenis pekerjaan...</option>'+jobs.map(function(v){return '<option value="'+esc(v)+'"'+(selectedJob===v?' selected':'')+'>'+v+'</option>'}).join('')+'<option value="__add_job_type__">＋ Tambah jenis pekerjaan...</option></select></div>'
    +(selectedJob==='Servis Lainnya'?'<div class="job-custom-wrap"><label class="lbl" for="jobcustom-'+id+'">Nama pekerjaan</label><input id="jobcustom-'+id+'" data-f="jobCustom" value="'+esc(s.jobCustom||'')+'" placeholder="Tulis jenis pekerjaan lainnya..." autocomplete="off"></div>':'')
    +s.items.map(itemHTML).join('')
    +'<div class="item-actions"><button type="button" class="btn small" data-act="add-structured">＋ Tambah item barang</button>'
@@ -1818,7 +1818,7 @@ if(mq.addEventListener)mq.addEventListener('change',function(){setView(view,true
 else if(mq.addListener)mq.addListener(function(){setView(view,true)});
 
 /* ---------- Input ---------- */
-document.addEventListener('change',function(e){var t=e.target,f=t.dataset&&t.dataset.f;if(f==='job'){var sec=getSec(t);if(!sec)return;sec.job=t.value;sec.title='';if(t.value!=='Servis Lainnya')sec.jobCustom='';changed();render()}else if(f==='item'){var it=getItem(t);if(!it)return;it.item=t.value;it.itemCustom='';it.note='';changed();render()}});
+document.addEventListener('change',function(e){var t=e.target,f=t.dataset&&t.dataset.f;if(f==='job'){var sec=getSec(t);if(!sec)return;if(t.value==='__add_job_type__'){var added=prompt('Masukkan jenis pekerjaan baru:');if(added&&added.trim()){var label=added.trim();if(!db.jobTypes.some(function(x){return x.label.toLowerCase()===label.toLowerCase()})){db.jobTypes=mergeJobTypes(db.jobTypes.concat([{label:label,builtin:false}]));persistCatalogSettings().catch(function(err){toast('Jenis pekerjaan tersimpan lokal; sinkronisasi gagal: '+err.message)});}sec.job=label;sec.title='';changed();renderJobTypes();render()}else{t.value=sec.job||''}return;}sec.job=t.value;sec.title='';if(t.value!=='Servis Lainnya')sec.jobCustom='';changed();render()}else if(f==='item'){var it=getItem(t);if(!it)return;if(t.value==='__add_item_option__'){var addedItem=prompt('Masukkan nama item barang baru:');if(addedItem&&addedItem.trim()){var itemLabel=addedItem.trim();if(!getStructuredItemOptions().some(function(x){return x.toLowerCase()===itemLabel.toLowerCase()})){db.catalog.push({id:uid(),label:itemLabel,type:'',note:'',kind:'qty',colon:true});persistCatalogSettings().catch(function(err){toast('Item tersimpan lokal; sinkronisasi gagal: '+err.message)});}it.item=itemLabel;it.itemCustom='';it.note='';changed();renderCatalog();render()}else{t.value=it.item||''}return;}it.item=t.value;it.itemCustom='';it.note='';changed();render()}});
 document.addEventListener('input',function(e){
   var t=e.target,f=t.dataset&&t.dataset.f;
   if(t.id==='itemOptionSearch'){var q=t.value.toLowerCase().trim();document.querySelectorAll('#cats .item-option-row').forEach(function(row){row.hidden=!!q&&row.dataset.search.indexOf(q)<0});return}
@@ -2256,7 +2256,7 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
 #appRoot .cctv-inner-back button{min-height:38px;background:#fff;border:1px solid #dce5f2;color:#2860ad;border-radius:10px;font-size:13px}
 #appRoot .cctv-form-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin:0 0 14px;padding:5px;border:1px solid #e1e8f2;border-radius:13px;background:#fff}
 #appRoot .cctv-form-tabs[hidden]{display:none!important}
-#appRoot .cctv-form-tabs button{min-width:0;min-height:42px;border:0;border-radius:9px;background:transparent;color:#6c7c94;font:650 13px/1.2 inherit;cursor:pointer}
+#appRoot .cctv-form-tabs button{min-width:0;min-height:42px;border:0;border-radius:9px;background:transparent;color:#6c7c94;font-family:inherit;font-size:13px;line-height:1.2;font-weight:650;cursor:pointer}
 #appRoot .cctv-form-tabs button[aria-current=page]{background:#1768d5;color:#fff;box-shadow:0 3px 8px rgba(23,104,213,.16)}
 #appRoot #form{display:grid!important;gap:12px!important;width:100%;max-width:920px;margin:0 auto}
 #appRoot #form .cctv-fresh-heading{padding:2px 2px 6px;gap:12px}
