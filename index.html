@@ -270,6 +270,144 @@ body.app-menu-view.cc-module-open main{padding:0!important;margin:0!important;mi
 body.app-menu-view.cc-module-open #ccModuleHost{position:fixed!important;z-index:2000!important;inset:0!important;top:0!important;bottom:0!important;left:0!important;right:0!important;width:100%!important;max-width:none!important;height:100vh!important;height:100svh!important;margin:0!important;background:#f5f7f3!important}
 body.app-menu-view.cc-module-open #ccModuleHost iframe{width:100%!important;height:100%!important;background:#f5f7f3!important}
 </style>
+
+<style id="cc-dashboard-xl-inspired-v1">
+/* Copy Computer dashboard — XL-inspired, clean two-tone visual system */
+:root{
+ --cc-bg:#eef5ff;--cc-surface:#fff;--cc-ink:#102b62;--cc-muted:#7183a2;
+ --cc-line:#dfe9f6;--cc-blue:#123fc4;--cc-blue-dark:#0d2d91;
+ --cc-blue-soft:#eaf2ff;--cc-cyan:#08bfae;--cc-shadow:0 9px 24px rgba(25,55,104,.09);
+}
+@media screen{
+ body.app-menu-view{background:linear-gradient(145deg,#e6f2ff 0%,#f4fbfb 48%,#eef2ff 100%)!important}
+ body.app-menu-view main{padding-top:82px!important;padding-bottom:calc(72px + env(safe-area-inset-bottom))!important;background:transparent!important}
+ body.app-menu-view .welcome-brand{
+  background:rgba(255,255,255,.94)!important;border:0!important;border-bottom:1px solid rgba(215,228,245,.7)!important;
+  box-shadow:0 3px 18px rgba(28,57,101,.045)!important;backdrop-filter:blur(18px)!important
+ }
+ body.app-menu-view .welcome-brand .welcome-logo{width:46px!important;height:46px!important;min-width:46px!important;border-radius:50%!important;background:#fff!important;box-shadow:0 5px 16px rgba(20,55,110,.12)!important}
+ body.app-menu-view .welcome-brand .welcome-logo img{padding:2px!important}
+ body.app-menu-view .welcome-brand .cc-brand-copy strong{color:#1039b4!important;font-size:18px!important;font-weight:850!important;letter-spacing:-.045em!important}
+ body.app-menu-view .welcome-brand .cc-brand-copy strong span{color:#08bca9!important}
+ body.app-menu-view .welcome-brand .cc-brand-copy small{color:#7183a2!important;letter-spacing:.11em!important}
+ body.app-menu-view .menu-toolbar .lock-btn{
+  width:40px!important;height:40px!important;min-width:40px!important;border:0!important;border-radius:50%!important;
+  background:#fff!important;color:#123fc4!important;box-shadow:0 5px 16px rgba(20,55,110,.12)!important
+ }
+ body.app-menu-view #menuPanel{padding:22px clamp(16px,3vw,34px) 34px!important}
+ body.app-menu-view #menuPanel>.menu{
+  display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:14px 10px!important;
+  margin:0 0 24px!important;align-items:start!important
+ }
+ body.app-menu-view #menuPanel>.menu>.module{
+  min-height:0!important;padding:0 4px 8px!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:flex-start!important;gap:9px!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:var(--cc-ink)!important;text-align:center!important;transition:transform .18s ease!important
+ }
+ body.app-menu-view #menuPanel>.menu>.module:hover{transform:translateY(-3px)!important;box-shadow:none!important;border:0!important}
+ body.app-menu-view #menuPanel>.menu>.module .symbol{
+  width:76px!important;height:76px!important;min-width:76px!important;margin:0!important;padding:0!important;
+  display:grid!important;place-items:center!important;border:0!important;border-radius:50%!important;
+  background:#fff!important;color:#103dbb!important;box-shadow:0 7px 17px rgba(27,61,110,.12)!important
+ }
+ body.app-menu-view #menuPanel>.menu>.module .symbol svg{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important;filter:none!important}
+ body.app-menu-view #menuPanel>.menu>.module .symbol svg path:nth-of-type(even),
+ body.app-menu-view #menuPanel>.menu>.module .symbol svg circle{stroke:var(--cc-cyan)!important}
+ body.app-menu-view #menuPanel>.menu>.module>span:last-child{display:block!important;min-width:0!important}
+ body.app-menu-view #menuPanel>.menu>.module h2{margin:0!important;color:#122b58!important;font-size:13px!important;line-height:1.2!important;font-weight:790!important;letter-spacing:-.025em!important}
+ body.app-menu-view #menuPanel>.menu>.module .module-caption{display:block!important;margin-top:3px!important;color:#7183a2!important;font-size:9px!important;line-height:1.25!important}
+ body.app-menu-view #menuPanel>.menu>.module:after{display:none!important}
+ body.app-menu-view .cc-coco-banner{
+  min-height:82px!important;margin:0 0 23px!important;padding:13px 18px!important;gap:14px!important;
+  border:0!important;border-radius:20px!important;background:rgba(255,255,255,.92)!important;
+  box-shadow:var(--cc-shadow)!important;color:var(--cc-ink)!important
+ }
+ body.app-menu-view .cc-coco-mark{
+  width:56px!important;height:56px!important;min-width:56px!important;border-radius:50%!important;
+  background:#fff!important;overflow:hidden!important;box-shadow:0 5px 14px rgba(25,55,104,.10)!important
+ }
+ body.app-menu-view .cc-coco-mark img{width:100%!important;height:100%!important;object-fit:contain!important;padding:3px!important}
+ body.app-menu-view .cc-coco-copy{gap:3px!important}
+ body.app-menu-view .cc-coco-copy strong{color:#1239b2!important;font-size:16px!important;font-weight:820!important}
+ body.app-menu-view .cc-coco-copy small{color:#657a9b!important;font-size:11px!important;line-height:1.35!important;white-space:pre-line!important}
+ body.app-menu-view .cc-coco-cta{padding:10px 15px!important;border-radius:999px!important;background:#123fc4!important;color:#fff!important;font-size:10px!important}
+ body.app-menu-view .cc-home-panels{gap:22px!important;margin:0 0 22px!important}
+ body.app-menu-view .cc-home-panel{
+  min-width:0!important;padding:3px 2px 4px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important
+ }
+ body.app-menu-view .cc-home-panel+ .cc-home-panel{border-left:1px solid rgba(139,164,202,.35)!important;padding-left:20px!important}
+ body.app-menu-view .cc-panel-heading{margin:0 0 12px!important}
+ body.app-menu-view .cc-panel-title{color:#15356e!important;font-size:14px!important;font-weight:800!important}
+ body.app-menu-view .cc-panel-title svg{color:#0aafa7!important}
+ body.app-menu-view .cc-panel-heading a{color:#1649c4!important;font-size:10px!important}
+ body.app-menu-view .cc-summary-stats{gap:8px!important}
+ body.app-menu-view .cc-summary-stat{padding:10px 6px!important;border:0!important;border-radius:13px!important;background:rgba(255,255,255,.76)!important;text-align:center!important}
+ body.app-menu-view .cc-summary-stat svg{color:#123fc4!important}
+ body.app-menu-view .cc-summary-stat strong{color:#15356e!important}
+ body.app-menu-view .cc-summary-stat small{color:#7183a2!important}
+ body.app-menu-view .cc-agenda-loading,body.app-menu-view .cc-agenda-none{background:rgba(255,255,255,.7)!important;border-radius:12px!important}
+ body.app-menu-view .cc-agenda-row{background:rgba(255,255,255,.76)!important;border-radius:12px!important}
+ body.app-menu-view .cc-agenda-time{background:#e8f0ff!important;color:#123fc4!important}
+ body.app-menu-view .cc-agenda-status{background:#e8f0ff!important;color:#123fc4!important}
+ body.app-menu-view .cc-more-heading h2{color:#15356e!important}
+ body.app-menu-view .cc-tool-card{
+  border:0!important;border-radius:15px!important;background:rgba(255,255,255,.88)!important;
+  box-shadow:0 5px 16px rgba(25,55,104,.07)!important
+ }
+ body.app-menu-view .cc-tool-icon{border-radius:50%!important;background:#edf3ff!important;color:#123fc4!important}
+ body.app-menu-view #techZone .tz-shell{padding:16px 2px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ body.app-menu-view #techZone .tz-card{border:0!important;border-radius:14px!important;background:rgba(255,255,255,.82)!important;box-shadow:0 4px 14px rgba(25,55,104,.06)!important}
+ body.app-menu-view #techZone .tz-game-icon,body.app-menu-view #techZone .tz-card-art{border-radius:50%!important;background:#fff!important;color:#123fc4!important;box-shadow:0 4px 12px rgba(25,55,104,.08)!important}
+ body.app-menu-view #techZone .tz-heading h2,body.app-menu-view #techZone .tz-card h3{color:#15356e!important}
+ body.app-menu-view #ccModuleHost{background:#f1f6ff!important}
+ body.app-menu-view #ccModuleHost iframe{background:#f1f6ff!important}
+ body.app-menu-view .cc-bottom-nav{
+  min-height:70px!important;padding:8px max(14px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important;
+  border:0!important;border-radius:0!important;background:#fff!important;box-shadow:0 -5px 22px rgba(25,55,104,.08)!important;
+  backdrop-filter:none!important
+ }
+ body.app-menu-view .cc-bottom-nav a,body.app-menu-view .cc-bottom-nav button{color:#7283a0!important;gap:4px!important}
+ body.app-menu-view .cc-bottom-nav svg{width:22px!important;height:22px!important}
+ body.app-menu-view .cc-bottom-nav span{font-size:10px!important;font-weight:700!important}
+ body.app-menu-view .cc-bottom-nav .is-active,body.app-menu-view .cc-bottom-nav a[href="#menuPanel"]{color:#123fc4!important}
+}
+@media(max-width:760px){
+ body.app-menu-view main{padding-top:66px!important;padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}
+ body.app-menu-view .welcome-brand{height:62px!important;min-height:62px!important;padding:7px 88px 7px 14px!important}
+ body.app-menu-view .welcome-brand .welcome-logo{width:39px!important;height:39px!important;min-width:39px!important}
+ body.app-menu-view .welcome-brand .cc-brand-copy strong{font-size:15px!important}
+ body.app-menu-view .menu-toolbar{top:11px!important;right:18px!important}
+ body.app-menu-view #menuPanel{padding:17px 13px 28px!important}
+ body.app-menu-view #menuPanel>.menu{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:17px 5px!important;margin-bottom:20px!important}
+ body.app-menu-view #menuPanel>.menu>.module{gap:8px!important;padding:0 2px 5px!important}
+ body.app-menu-view #menuPanel>.menu>.module .symbol{width:66px!important;height:66px!important;min-width:66px!important}
+ body.app-menu-view #menuPanel>.menu>.module .symbol svg{width:32px!important;height:32px!important}
+ body.app-menu-view #menuPanel>.menu>.module h2{font-size:12px!important}
+ body.app-menu-view #menuPanel>.menu>.module .module-caption{font-size:8px!important}
+ body.app-menu-view .cc-coco-banner{min-height:70px!important;padding:10px 12px!important;gap:10px!important;border-radius:16px!important;margin-bottom:19px!important}
+ body.app-menu-view .cc-coco-mark{width:46px!important;height:46px!important;min-width:46px!important}
+ body.app-menu-view .cc-coco-copy strong{font-size:14px!important}
+ body.app-menu-view .cc-coco-copy small{font-size:9px!important}
+ body.app-menu-view .cc-coco-cta{padding:8px 10px!important;font-size:9px!important}
+ body.app-menu-view .cc-home-panels{grid-template-columns:1fr!important;gap:15px!important}
+ body.app-menu-view .cc-home-panel{padding:0 1px 12px!important}
+ body.app-menu-view .cc-home-panel+ .cc-home-panel{border-left:0!important;border-top:1px solid rgba(139,164,202,.35)!important;padding:14px 1px 0!important}
+ body.app-menu-view .cc-panel-title{font-size:13px!important}
+ body.app-menu-view .cc-summary-stat{padding:9px 5px!important}
+ body.app-menu-view .cc-more-heading{margin:20px 0 10px!important}
+ body.app-menu-view .cc-tool-grid{gap:8px!important}
+ body.app-menu-view .cc-tool-card{border-radius:13px!important}
+ body.app-menu-view #techZone .tz-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.app-menu-view .cc-bottom-nav{min-height:65px!important}
+}
+@media(min-width:761px) and (max-width:1050px){
+ body.app-menu-view #menuPanel>.menu{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){body.app-menu-view #menuPanel>.menu>.module{transition:none!important}}
+</style>
+
 </head>
 <body class="app-booting login-view">
 <main>
@@ -310,7 +448,7 @@ body.app-menu-view.cc-module-open #ccModuleHost iframe{width:100%!important;heig
 <a class="module" href="./absensi.html" aria-label="Absensi Teknisi"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/></svg></span><span><h2>Absensi</h2><small class="module-caption">Presensi teknisi</small></span></a>
 <a class="module" href="#ccMoreModulesContent" aria-label="Lainnya"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><h2>Lainnya</h2><small class="module-caption">Tools & Tech Zone</small></span></a>
 </nav>
-<a class="cc-coco-banner" href="./coco-ai.html" aria-label="Buka Coco AI"><span class="cc-coco-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01M9 17h6M2 12h2M20 12h2"/></svg></span><span class="cc-coco-copy"><strong>Coco AI</strong><small>Smart Assistant · Copy Computer</small></span><span class="cc-coco-cta">Chat Sekarang ›</span></a>
+<a class="cc-coco-banner" href="./coco-ai.html" aria-label="Buka Coco AI"><span class="cc-coco-mark" aria-hidden="true"><img src="logo-copy-computer.PNG" alt=""></span><span class="cc-coco-copy"><strong>Coco AI</strong><small>Smart Assistant\nCopy Computer</small></span><span class="cc-coco-cta">Chat Sekarang ›</span></a>
 <section class="cc-home-panels" aria-label="Ringkasan dan jadwal">
 <article class="cc-home-panel"><div class="cc-panel-heading"><div class="cc-panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3"/></svg>Ringkasan</div><a href="#ccMoreModulesContent">Lihat lainnya ›</a></div><div class="cc-summary-stats">
 <div class="cc-summary-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5h8v2M3 12h18"/></svg><strong>5 Menu</strong><small>Operasional</small></div>
