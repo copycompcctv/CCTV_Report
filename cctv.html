@@ -4025,3 +4025,46 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important}
  background:none!important;background-image:none!important;box-shadow:none!important
 }
 </style>
+
+
+<style id="cctv-mobile-actions-equal-width-last">
+/* FINAL MOBILE OVERRIDE — both action buttons occupy identical grid tracks */
+#appRoot #form .form-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-auto-columns:1fr!important;
+  grid-auto-flow:row!important;
+  align-items:stretch!important;
+  justify-content:stretch!important;
+  width:100%!important;
+  gap:10px!important;
+}
+#appRoot #form .form-actions > button,
+#appRoot #form .form-actions > .btn,
+#appRoot #form .form-actions > [data-act="reset-form"],
+#appRoot #form .form-actions > [data-act="save-report"]{
+  box-sizing:border-box!important;
+  grid-column:auto!important;
+  flex:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:68px!important;
+  min-height:68px!important;
+  max-height:68px!important;
+  margin:0!important;
+}
+@media(max-width:700px){
+  #appRoot #form .form-actions{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+  }
+  #appRoot #form .form-actions > button,
+  #appRoot #form .form-actions > .btn{
+    width:100%!important;
+    height:68px!important;
+    min-height:68px!important;
+    max-height:68px!important;
+  }
+}
+</style>
