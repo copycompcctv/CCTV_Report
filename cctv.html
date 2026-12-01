@@ -2865,6 +2865,51 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
   margin:0!important;
 }
 </style>
+
+<style id="cctv-tabs-save-actions-match">
+/* Tab Buat Laporan / History memakai aksen warna tombol Simpan */
+#appRoot #cctvFormTabs button[aria-current="page"],
+#appRoot #cctvFormTabs button:active,
+#appRoot #cctvFormTabs button:focus-visible{
+  background:linear-gradient(110deg,#1642c5,#00bfae)!important;
+  color:#fff!important;
+  border-color:transparent!important;
+  box-shadow:0 5px 13px rgba(22,66,197,.16)!important;
+}
+#appRoot #cctvFormTabs button:not([aria-current="page"]):active{
+  background:linear-gradient(110deg,#1642c5,#00bfae)!important;
+  color:#fff!important;
+}
+/* Tombol Reset dan Simpan sama lebar serta sama tinggi */
+#appRoot #form .form-actions{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px!important;
+  align-items:stretch!important;
+}
+#appRoot #form .form-actions>.btn,
+#appRoot #form .form-actions>[data-act="reset-form"],
+#appRoot #form .form-actions>[data-act="save-report"]{
+  box-sizing:border-box!important;
+  display:flex!important;
+  width:100%!important;
+  min-width:0!important;
+  min-height:64px!important;
+  height:64px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0!important;
+  padding:12px 10px!important;
+  border-radius:16px!important;
+  line-height:1.2!important;
+}
+@media(max-width:600px){
+  #appRoot #form .form-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  #appRoot #form .form-actions>.btn,
+  #appRoot #form .form-actions>[data-act="reset-form"],
+  #appRoot #form .form-actions>[data-act="save-report"]{height:56px!important;min-height:56px!important}
+}
+</style>
 </body>
 
 <style id="compact-catalog-list-style">
