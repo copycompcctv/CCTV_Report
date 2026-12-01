@@ -347,7 +347,7 @@ async function queueAttendance(values){await CCOfflineStore.enqueue({scope:'atte
 function renderHistory(rows,selectedDate){
  const sorted=[...rows].sort((a,b)=>TECHNICIANS.indexOf(a.technician_name)-TECHNICIANS.indexOf(b.technician_name));
  if(!sorted.length){$('attendanceSummary').innerHTML='<div class="empty">Belum ada catatan absensi pada '+dateText(selectedDate)+'.</div>';return;}
- $('attendanceSummary').innerHTML='<div class="history-detail"><div class="history-detail-head"><strong>'+esc(dateText(selectedDate))+'</strong><button type="button" class="btn light" onclick="showHistoryDates()">Kembali ke tanggal</button></div><div class="history-compact">'+sorted.map(row=>{
+ $('attendanceSummary').innerHTML='<div class="history-detail"><div class="history-detail-head"><strong>'+esc(dateText(selectedDate))+'</strong><button type="button" class="btn light" title="Kembali ke daftar tanggal" aria-label="Kembali ke daftar tanggal" onclick="showHistoryDates()">Kembali ke tanggal</button></div><div class="history-compact">'+sorted.map(row=>{
   const leave=row.attendance_status==='izin';
   const detail=leave?'Izin · '+(row.leave_reason||'Alasan tidak diisi'):'Masuk '+(row.arrival_at?timeText(row.arrival_at):'—')+' · Pulang '+(row.departure_at?timeText(row.departure_at):'—');
   return '<div class="history-compact-row"><strong>'+esc(row.technician_name)+'</strong><span>'+esc(detail)+'</span></div>';
@@ -356,7 +356,7 @@ function renderHistory(rows,selectedDate){
 function renderHistoryDates(rows){
  const dates=[...new Set(rows.map(row=>row.attendance_date))].sort((a,b)=>b.localeCompare(a));
  if(!dates.length){$('attendanceSummary').innerHTML='<div class="empty">Belum ada riwayat absensi.</div>';return;}
- $('attendanceSummary').innerHTML='<div class="history-date-list">'+dates.map(date=>'<button type="button" class="history-date-row" onclick="openHistoryDate(\''+date+'\')"><span>'+esc(dateText(date))+'</span><span class="history-date-arrow">Lihat teknisi ›</span></button>').join('')+'</div>';
+ $('attendanceSummary').innerHTML='<div class="history-date-list">'+dates.map(date=>'<button type="button" class="history-date-row" onclick="openHistoryDate(\''+date+'\')"><span>'+esc(dateText(date))+'</span><span class="history-date-arrow" aria-hidden="true">Lihat teknisi ›</span></button>').join('')+'</div>';
 }
 window.showHistoryDates=()=>renderHistoryDates(historyRows);
 window.openHistoryDate=date=>{
