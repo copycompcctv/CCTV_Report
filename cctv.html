@@ -1682,40 +1682,33 @@ function buildPdf(r,kop,logoJpeg){
   });
   y-=2;L(M,y,PW-M,y,0.75,RULE);y-=15;
   var s=structure(r);
-  var detailLabelW=Math.max(labelW,s.secs.reduce(function(w,sec){
-    var sw=sec.title?tw(sec.title,10.5,false):0;
-    sec.lines.forEach(function(item){item.split('\\n').forEach(function(line){var at=line.indexOf(' : ');if(at>=0)sw=Math.max(sw,tw(line.slice(0,at),10.5,false))})});
-    return Math.max(w,sw);
-  },0));
-  var detailValueX=M+16+detailLabelW+8;
-  if(!s.secs.length){T('Belum ada isi laporan.',M,y,10.5,'F3',MUTE);y-=13}
-  s.secs.forEach(function(sec){
-    if(sec.title){
-      var jobValue=sec.jobNote||'';
-      var jobChunks=jobValue?wrapText(jobValue,10,PW-M-detailValueX,false):[];
-      need(14*Math.max(1,jobChunks.length));
-      T(sec.title,M+16,y,10.5,'F2',INK);
-      jobChunks.forEach(function(ln,i){if(i)y-=13;T(ln,detailValueX,y,10,'F1',INK)});
-      y-=13;
+  // Kolom detail memakai posisi label dan tab nilai yang sama dengan informasi pelanggan di atas.
+  var detailValueX=valueX,detailLabelMax=detailValueX-M-8,lineH=13;
+  function drawDetailPair(label,value,bold){
+    label=String(label||'');value=String(value||'');
+    var labelLines=wrapText(label,9.5,detailLabelMax,false);
+    var valueLines=value?wrapText(value,10,PW-M-detailValueX,false):[];
+    var count=Math.max(1,labelLines.length,valueLines.length);
+    need(lineH*count);
+    for(var ri=0;ri<count;ri++){
+      if(ri<labelLines.length)T(labelLines[ri],M,y,9.5,bold?'F2':'F1',INK);
+      if(ri<valueLines.length)T(valueLines[ri],detailValueX,y,10,'F1',INK);
+      if(ri<count-1)y-=lineH;
     }
-    if(sec.subTitle){need(15);T(sec.subTitle,M+16,y,10,'F1',INK);y-=13}
+    y-=lineH;
+  }
+  if(!s.secs.length){T('Belum ada isi laporan.',M,y,10,'F3',MUTE);y-=lineH}
+  s.secs.forEach(function(sec){
+    if(sec.title)drawDetailPair(sec.title,sec.jobNote||'',true);
+    if(sec.subTitle)drawDetailPair(sec.subTitle,'',true);
     sec.lines.forEach(function(item){
       item.split('\\n').forEach(function(line){
-        var at=line.indexOf(' : '),hasPair=at>=0,label=hasPair?line.slice(0,at):'',value=hasPair?line.slice(at+3):line;
-        if(hasPair&&tw(label,10.5,false)<=detailLabelW){
-          var chunks=wrapText(value,10,PW-M-detailValueX,false);
-          need(13*Math.max(1,chunks.length));
-          T(label,M+16,y,10.5,'F2',INK);
-          chunks.forEach(function(ln,i){if(i)y-=13;T(ln,detailValueX,y,10,'F1',INK)});
-          y-=13;
-        }else{
-          var chunks=wrapText(line,10,CW-16,false);
-          need(13*chunks.length);
-          chunks.forEach(function(ln){T(ln,M+16,y,10,'F1',INK);y-=13});
-        }
+        var at=line.indexOf(' : ');
+        if(at>=0)drawDetailPair(line.slice(0,at),line.slice(at+3),true);
+        else drawDetailPair(line,'',false);
       });
     });
-    y-=4;
+    y-=2;
   });
   if(s.catatan){need(34);y-=4;T('Catatan',M,y,10.5,'F2',ACC);y-=16;wrapText(s.catatan,10.5,CW,false).forEach(function(ln){need(16);T(ln,M,y,10.5,'F1',INK);y-=15})}
   var tc=totalCable(r);
