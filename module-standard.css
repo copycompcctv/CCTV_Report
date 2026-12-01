@@ -76,6 +76,7 @@
  }
  .form-actions,.actions{gap:8px!important}
  .form-actions button,.actions button,.btn{min-height:42px!important}
+ .form-actions>button{flex:1 1 0!important;min-width:0!important}
  .save-action{background:var(--cc-module-green)!important;color:#fff!important}
  .reset-action{background:var(--cc-module-blue-soft)!important;color:var(--cc-module-blue-dark)!important}
  .pill,.badge,.status{border-radius:999px!important}
