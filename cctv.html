@@ -1299,7 +1299,29 @@ html.cc-dashboard-embed #appRoot>.cols{
   #appRoot #form .job-section .structured-grid .item-field-label{font-size:14px!important}
   #appRoot #form .job-section .structured-grid .item-extra .lbl{font-size:13px!important}
 }
-</style></head>
+</style>
+<style id="cctv-desktop-scroll-sticky-fix">
+/* Desktop/web: jadikan area form sebagai satu-satunya scroll container agar tab tidak ikut hanyut */
+html,body{height:100%!important;min-height:0!important;overflow:hidden!important}
+#appRoot{height:100dvh!important;min-height:0!important;overflow:hidden!important}
+#appRoot>.cols{
+ position:relative!important;inset:auto!important;
+ height:100dvh!important;min-height:0!important;max-height:100dvh!important;
+ box-sizing:border-box!important;overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;
+}
+#appRoot #cctvFormTabs{
+ position:sticky!important;top:0!important;z-index:80!important;
+ margin-top:0!important;isolation:isolate!important;
+ background:#fff!important;box-shadow:0 6px 16px rgba(24,57,111,.09)!important;
+}
+#appRoot #cctvFormTabs[hidden]{display:none!important}
+@media(min-width:701px){
+ #appRoot>.cols{padding-top:18px!important;padding-bottom:30px!important}
+ #appRoot #cctvFormTabs{scroll-margin-top:0!important}
+}
+</style>
+</head>
 <body>
 <div class="wrap" id="appRoot" hidden>
   <header class="top">
