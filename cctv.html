@@ -1080,6 +1080,95 @@ html.cc-dashboard-embed #appRoot .chip{
  color:#28635c!important;border-color:#d5e5dd!important;background:#f1f8f4!important;
 }
 </style>
+
+<style id="cc-dashboard-theme-cctv-final">
+/* CCTV Report diselaraskan penuh dengan tema dashboard Copy Computer */
+:root{
+ --c2-ink:#142f63!important;--c2-muted:#7186a8!important;--c2-blue:#1642c5!important;
+ --c2-cyan:#00bfae!important;--c2-pale:#edf4ff!important;--c2-line:#dce7f8!important;
+}
+html.cc-dashboard-embed,html.cc-dashboard-embed body{background:#edf4ff!important;color:#142f63!important}
+html.cc-dashboard-embed #appRoot.wrap{max-width:1120px!important;width:100%!important}
+html.cc-dashboard-embed #appRoot>.cols{
+ box-sizing:border-box!important;width:100%!important;max-width:1120px!important;
+ margin:0 auto!important;padding:clamp(14px,2.2vw,26px)!important;
+ background:transparent!important;overflow-x:hidden!important
+}
+#appRoot .cctv-page-heading{gap:13px!important;margin:0 auto 17px!important;align-items:center!important}
+#appRoot .cctv-page-back{
+ width:48px!important;height:48px!important;flex:0 0 48px!important;border:0!important;
+ border-radius:15px!important;background:#1642c5!important;color:#fff!important;
+ box-shadow:0 7px 16px rgba(22,66,197,.16)!important
+}
+#appRoot .cctv-page-back svg{width:24px!important;height:24px!important}
+#appRoot .cctv-page-icon{
+ width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:19px!important;
+ background:#fff!important;color:#1642c5!important;box-shadow:0 7px 19px rgba(24,57,111,.08)!important
+}
+#appRoot .cctv-page-icon svg{width:34px!important;height:34px!important}
+#appRoot .cctv-page-copy>span{color:#00a995!important;font-size:11px!important;letter-spacing:.16em!important}
+#appRoot .cctv-page-copy h1{color:#142f63!important;font-size:clamp(22px,2.5vw,29px)!important}
+#appRoot .cctv-page-copy p{color:#7186a8!important;font-size:13px!important}
+#appRoot #cctvFormTabs{
+ box-sizing:border-box!important;width:100%!important;max-width:1080px!important;
+ margin:0 auto 15px!important;padding:5px!important;border:1px solid #dce7f8!important;
+ border-radius:17px!important;background:#fff!important;box-shadow:0 5px 18px rgba(24,57,111,.055)!important
+}
+#appRoot #cctvFormTabs button{min-height:49px!important;border-radius:12px!important;color:#7186a8!important;font-weight:750!important}
+#appRoot #cctvFormTabs button[aria-current=page]{
+ background:linear-gradient(110deg,#1642c5,#00bfae)!important;color:#fff!important;
+ box-shadow:0 5px 13px rgba(22,66,197,.16)!important
+}
+#appRoot #cctvFormTabs button svg{stroke:currentColor!important}
+#appRoot #v-isi,#appRoot #v-riwayat,#appRoot #form{box-sizing:border-box!important;width:100%!important;max-width:1080px!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important}
+#appRoot #form{gap:13px!important}
+#appRoot #form .form-shell,#appRoot #form .job-section,#appRoot #form>.form-note,#appRoot #form>.attachment-panel,
+#appRoot #v-riwayat .card{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ border:1px solid #dce7f8!important;border-radius:19px!important;background:#fff!important;
+ box-shadow:0 5px 18px rgba(24,57,111,.045)!important
+}
+#appRoot #form .form-shell{padding:18px!important;gap:15px!important}
+#appRoot #form .cctv-block-heading{border-color:#e8eef8!important}
+#appRoot #form .cctv-step{background:#eaf2ff!important;color:#1642c5!important}
+#appRoot #form .cctv-block-heading h2{color:#142f63!important}
+#appRoot #form .cctv-block-heading p{color:#7186a8!important}
+#appRoot #form .field-label,#appRoot #form .job-label,#appRoot #form .lbl,
+#appRoot #form .form-note .field-label,#appRoot #form .attach-title{color:#244477!important}
+#appRoot #form .field-label svg,#appRoot #form .job-label svg{color:#1642c5!important}
+#appRoot #form input:not([type=file]),#appRoot #form select,#appRoot #form textarea,
+#appRoot #v-riwayat input{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+ border:1px solid #d5e2f6!important;border-radius:12px!important;background:#f7faff!important;color:#142f63!important
+}
+#appRoot #form input:focus,#appRoot #form select:focus,#appRoot #form textarea:focus{
+ border-color:#00bfae!important;box-shadow:0 0 0 3px rgba(0,191,174,.12)!important
+}
+#appRoot #form .job-section{padding:17px!important;gap:13px!important}
+#appRoot #form .job-section:before{color:#1642c5!important}
+#appRoot #form .job-section .structured-item{border:1px solid #e3ebf8!important;border-radius:13px!important;background:#f8faff!important}
+#appRoot #form .form-note,#appRoot #form>.attachment-panel{background:#f9fbff!important}
+#appRoot #form .attachment-panel{border-color:#b9cbed!important}
+#appRoot #form .attachment-pick{border-color:#b9cbed!important;color:#1642c5!important}
+#appRoot #form .form-actions>[data-act="reset-form"]{background:#edf4ff!important;color:#1642c5!important;border-color:#d5e2f6!important}
+#appRoot #form .form-actions>[data-act="save-report"]{background:linear-gradient(110deg,#1642c5,#00bfae)!important;color:#fff!important}
+#appRoot #form .btn:not(.ghost){background:#1642c5!important;border-color:#1642c5!important;color:#fff!important}
+#appRoot #form .btn.ghost{background:#edf4ff!important;border-color:#d5e2f6!important;color:#1642c5!important}
+#appRoot #form .mini,#appRoot #form .chip{border-color:#d5e2f6!important;color:#1642c5!important;background:#f7faff!important}
+#appRoot #v-riwayat .hrow.card{border-color:#dce7f8!important;background:#fff!important}
+@media(max-width:700px){
+ html.cc-dashboard-embed #appRoot>.cols{padding:13px 12px 26px!important}
+ #appRoot .cctv-page-heading{gap:9px!important;margin-bottom:14px!important}
+ #appRoot .cctv-page-back{width:42px!important;height:42px!important;flex-basis:42px!important;border-radius:13px!important}
+ #appRoot .cctv-page-icon{width:49px!important;height:49px!important;flex-basis:49px!important;border-radius:16px!important}
+ #appRoot .cctv-page-icon svg{width:29px!important;height:29px!important}
+ #appRoot .cctv-page-copy h1{font-size:21px!important}
+ #appRoot .cctv-page-copy p{font-size:11px!important}
+ #appRoot #cctvFormTabs{margin-bottom:12px!important}
+ #appRoot #form .form-shell,#appRoot #form .job-section,#appRoot #form>.form-note,#appRoot #form>.attachment-panel{padding:14px!important;border-radius:16px!important}
+ #appRoot #form .form-fields{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap" id="appRoot" hidden>
@@ -1139,7 +1228,7 @@ html.cc-dashboard-embed #appRoot .chip{
         <button type="button" class="cctv-page-back" data-act="dashboard-home" aria-label="Kembali ke Dashboard" title="Kembali ke Dashboard">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
         </button>
-        <span class="cctv-page-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a11 11 0 0 1 16 0" stroke="#08b8a9"/><path d="M11.5 9a6.2 6.2 0 0 1 9 0" stroke="#08b8a9"/><path d="M5 14.5h22v3.2c0 5.2-4.9 9.3-11 9.3S5 22.9 5 17.7z"/><path d="M9 14.5v-2.2h14v2.2"/><circle cx="16" cy="20" r="3.1" stroke="#08b8a9"/><path d="M3 16.5v3M29 16.5v3" stroke="#08b8a9"/></svg></span>
+        <span class="cctv-page-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.5h11l6 6V27H8z" stroke="#1642c5" stroke-width="2.1"/><path d="M19 4.5v6h6" stroke="#00bfae" stroke-width="2.1"/><path d="M12 15h9M12 19h7" stroke="#1642c5" stroke-width="2" /><path d="m19.5 23.5 5.4-5.4 2.2 2.2-5.4 5.4-3 .8z" fill="#00bfae" stroke="#00bfae" stroke-width="1.2"/><path d="m23.8 19.2 2.2 2.2" stroke="#fff" stroke-width="1.2"/></svg></span>
         <div class="cctv-page-copy"><span>MODUL OPERASIONAL</span><h1>Laporan CCTV</h1><p>Buat dan kelola laporan pekerjaan teknisi</p></div>
       </div>
       <nav id="cctvFormTabs" class="cctv-form-tabs" aria-label="Navigasi laporan" hidden>
