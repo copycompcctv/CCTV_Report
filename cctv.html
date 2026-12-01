@@ -1953,7 +1953,7 @@ function fieldsHTML(it){
   if(it.kind==='structured'){
     var items=getStructuredItemOptions();
     return '<div class="structured-grid">'
-      +'<div class="item-choice"><label class="field-label item-field-label" for="item-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 7 8 4.5V22l-8-4.5V9Zm18 0v8.5L13 22v-8.5L21 9Z" fill="currentColor"/></svg>Item Barang</label><select id="item-'+id+'" data-f="item"><option value=""'+(!it.item?' selected':'')+' disabled>Pilih item barang...</option>'+((it.item&&items.indexOf(it.item)<0)?'<option value="'+esc(it.item)+'" selected>'+esc(it.item)+'</option>':'')+items.map(function(v){return '<option value="'+esc(v)+'"'+(it.item===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'<option value="__add_item_option__">＋ Tambah item barang...</option></select></div>'
+      +'<div class="item-choice"><select id="item-'+id+'" data-f="item"><option value=""'+(!it.item?' selected':'')+' disabled>Pilih item barang...</option>'+((it.item&&items.indexOf(it.item)<0)?'<option value="'+esc(it.item)+'" selected>'+esc(it.item)+'</option>':'')+items.map(function(v){return '<option value="'+esc(v)+'"'+(it.item===v?' selected':'')+'>'+esc(v)+'</option>'}).join('')+'<option value="__add_item_option__">＋ Tambah item barang...</option></select></div>'
       +'<div class="item-extra">'
         +(it.item==='Isi Sendiri'?'<div><label class="lbl" for="itemc-'+id+'">Nama barang</label><input id="itemc-'+id+'" data-f="itemCustom" value="'+esc(it.itemCustom)+'" placeholder="Ketik nama barang" autocomplete="off"></div>':'')
         +'<div><label class="lbl" for="note-'+id+'">Keterangan tambahan barang</label><input id="note-'+id+'" data-f="itemNote" value="'+esc(it.note)+'" placeholder="Keterangan untuk item barang ini..." autocomplete="off"></div>'
@@ -1965,7 +1965,7 @@ function fieldsHTML(it){
   return lab+'<input id="val-'+id+'" class="mono" data-f="expr" value="'+esc(it.expr)+'" inputmode="tel" placeholder="50+10+5" aria-label="Panjang kabel dalam meter" autocomplete="off">';
 }
 function itemHTML(it,idx){
-  if(it.kind==='structured') return '<div class="item structured-item" data-item="'+esc(it.id)+'"><div class="item-top structured-item-top"><span class="item-name">Item Barang</span><button type="button" class="mini danger" data-act="del-item" aria-label="Hapus item barang">Hapus</button></div>'+fieldsHTML(it)+'</div>';
+  if(it.kind==='structured') return '<div class="item structured-item" data-item="'+esc(it.id)+'"><div class="item-top structured-item-top"><span class="item-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 7 8 4.5V22l-8-4.5V9Zm18 0v8.5L13 22v-8.5L21 9Z" fill="currentColor"/></svg>Item Barang</span><button type="button" class="mini danger" data-act="del-item" aria-label="Hapus item barang">Hapus</button></div>'+fieldsHTML(it)+'</div>';
   var kinds=[['text','Teks'],['qty','Barang'],['cable','Kabel']];
   var c=it.kind==='cable'?calcInfo(it):null;
   return '<div class="item" data-item="'+esc(it.id)+'">'
@@ -2784,6 +2784,38 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
 
 
 
+
+<style id="cctv-item-card-compact-header">
+/* Header Item Barang sejajar seperti header Detail Pekerjaan; hilangkan ruang kosong */
+#appRoot #form .job-section .structured-item{gap:12px!important;padding:15px!important}
+#appRoot #form .job-section .structured-item-top{
+ display:flex!important;flex-direction:row!important;justify-content:space-between!important;
+ align-items:center!important;gap:12px!important;min-height:42px!important
+}
+#appRoot #form .job-section .structured-item-top .item-name{
+ display:inline-flex!important;align-items:center!important;gap:10px!important;
+ flex:1 1 auto!important;min-width:0!important;margin:0!important;
+ color:#193565!important;font-size:16px!important;font-weight:750!important;line-height:1.3!important
+}
+#appRoot #form .job-section .structured-item-top .item-name svg{
+ display:block!important;width:23px!important;height:23px!important;flex:0 0 23px!important;color:#10998f!important
+}
+#appRoot #form .job-section .structured-item-top .mini{
+ flex:0 0 auto!important;min-width:76px!important;min-height:38px!important
+}
+#appRoot #form .job-section .structured-grid{display:flex!important;flex-direction:column!important;gap:12px!important}
+#appRoot #form .job-section .structured-grid>.item-choice{
+ display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important
+}
+#appRoot #form .job-section .structured-grid>.item-choice>.item-field-label{display:none!important}
+#appRoot #form .job-section .structured-grid>.item-choice>select{width:100%!important;min-height:44px!important}
+#appRoot #form .job-section .structured-grid .item-extra{gap:10px!important}
+#appRoot #form .job-section .structured-grid .item-extra>div{gap:7px!important}
+@media(max-width:700px){
+ #appRoot #form .job-section .structured-item{padding:14px!important;gap:11px!important}
+ #appRoot #form .job-section .structured-item-top{min-height:40px!important}
+}
+</style>
 </body>
 
 <style id="compact-catalog-list-style">
