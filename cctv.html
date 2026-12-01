@@ -1992,7 +1992,7 @@ function sectionHTML(s,index){
 function render(){
   var r=cur();
   $('form').innerHTML=
-   '<div class="card stack form-shell"><div class="cctv-block-heading"><span class="cctv-step">01</span><div><h2>Informasi Laporan</h2><p>Isi tanggal, teknisi, dan data pelanggan</p></div></div><div class="stack form-fields">'
+   '<div class="card stack form-shell"><div class="cctv-block-heading"><div><h2>Informasi Laporan</h2><p>Isi tanggal, teknisi, dan data pelanggan</p></div></div><div class="stack form-fields">'
    +'<div class="form-field"><label class="field-label" for="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3v4M17 3v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Tanggal Laporan <em>*</em></label><input id="date" type="date" data-f="date" value="'+esc(r.date)+'" autocomplete="off"></div>'
    +'<div class="form-field tech-picker-field"><label class="field-label" for="tech"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm-8 8.2c.4-4 3.5-6.2 8-6.2s7.6 2.2 8 6.2v.6H4z" fill="currentColor"/></svg>Nama Teknisi</label><input id="tech" data-f="tech" value="'+esc(r.tech)+'" placeholder="Pilih nama teknisi..." autocomplete="off" readonly aria-haspopup="true" aria-expanded="false"><div id="techPicker" class="tech-picker" hidden><div class="tech-picker-title">Pilih teknisi yang bertugas</div>'+["Huda","Arif","Hermanto","Yazid"].map(function(n){return '<label class="tech-option"><input type="checkbox" data-tech-name="'+n+'" '+(r.tech.split(",").map(function(x){return x.trim()}).indexOf(n)>=0?"checked":"")+'><span>'+n+'</span><i></i></label>'}).join("")+'<p class="tech-picker-hint">Bisa memilih lebih dari satu teknisi</p></div></div>'
    +'<div class="form-field"><label class="field-label" for="customer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4.2 4.2 0 1 0 0-8.4A4.2 4.2 0 0 0 12 12Zm-8 8.2c.4-4 3.5-6.2 8-6.2s7.6 2.2 8 6.2v.6H4z" fill="currentColor"/></svg>Nama Pelanggan <em>*</em></label><input id="customer" data-f="customer" value="'+esc(r.customer)+'" placeholder="Masukkan nama pelanggan..." autocomplete="off"></div>'
@@ -2990,6 +2990,23 @@ body{margin:0!important;padding:0!important;font-family:Inter,ui-sans-serif,syst
   #appRoot #form .form-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:10px!important}
   #appRoot #form .form-actions > button.btn{height:68px!important;min-height:68px!important;max-height:68px!important}
 }
+</style>
+
+<style id="cctv-green-theme-final-details">
+#appRoot #cctvFormTabs button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease!important}
+#appRoot #cctvFormTabs button[aria-current="page"],
+#appRoot #cctvFormTabs button:active,
+#appRoot #cctvFormTabs button:focus,
+#appRoot #cctvFormTabs button:focus-visible,
+#appRoot #cctvFormTabs button:not([aria-current="page"]):active{
+ background:#167c70!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#167c70!important;box-shadow:0 4px 12px rgba(22,124,112,.18)!important;outline:none!important
+}
+#appRoot #cctvFormTabs button[aria-current="page"] svg,
+#appRoot #cctvFormTabs button:active svg,
+#appRoot #cctvFormTabs button:focus-visible svg{color:#fff!important;stroke:#fff!important}
+#appRoot #form .cctv-block-heading .cctv-step{display:none!important}
+#appRoot #form .tech-picker-field .field-label svg,
+#appRoot #form label.field-label[for="customer"] svg{color:#168477!important;fill:#168477!important;stroke:#168477!important}
 </style>
 </body>
 
