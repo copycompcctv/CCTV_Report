@@ -938,13 +938,18 @@ const rupiah=n=>'Rp '+Math.round(Number(n)||0).toLocaleString('id-ID');
 const number=v=>Math.max(0,Number(String(v||'').replace(/[^0-9]/g,''))||0);
 const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 function note(m,ok){const el=$('status');el.textContent=m;el.hidden=false;el.style.display='block';el.style.background=ok?'#eaf7ef':'#fff1f0';el.style.color=ok?'#17623f':'#a12622';}
+function joinInvoiceDescription(name,detail){
+ name=String(name||'').trim();detail=String(detail||'').trim();
+ if(detail)detail=detail.charAt(0).toLocaleLowerCase('id-ID')+detail.slice(1);
+ return [name,detail].filter(Boolean).join(' ');
+}
 function lineText(it){
  if(it.kind==='text')return (it.text||'').trim();
  if(it.kind==='qty')return [it.label,it.qty].filter(Boolean).join(' : ');
  if(it.kind==='cable')return [it.label,it.expr||it.text,it.unit].filter(Boolean).join(' : ');
  if(it.kind==='structured'){
   let name=it.item==='Isi Sendiri'?(it.itemCustom||''):it.item;
-  return [name,it.note].map(v=>String(v||'').trim()).filter(Boolean).join(' ');
+  return joinInvoiceDescription(name,it.note);
  }
  return [it.label,it.text,it.note].filter(Boolean).join(' : ');
 }
@@ -953,10 +958,7 @@ function reportLines(r){
  (r.sections||[]).forEach(s=>{
   let rawJob=String(s.job||s.title||'').trim();
   let job=rawJob==='Servis Lainnya'?String(s.jobCustom||'').trim():rawJob;
-  if(job&&job!=='Rincian pekerjaan'){
-   let jobNote=String(s.jobNote||'').trim();
-   out.push([job,jobNote].filter(Boolean).join(' '));
-  }
+  if(job&&job!=='Rincian pekerjaan')out.push(joinInvoiceDescription(job,s.jobNote));
   (s.items||[]).forEach(it=>{let t=lineText(it);if(t)out.push(t)});
  });
  return {lines:out.filter(Boolean),other:''};
