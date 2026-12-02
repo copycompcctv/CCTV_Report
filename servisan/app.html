@@ -1201,6 +1201,55 @@ html body #appRoot .service-form-panel .form-actions>button svg{display:block!im
  .form-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style>
+
+<style id="service-tabs-one-white-column-and-hide-form-heading">
+/* Navigasi: satu wadah putih, tiga tab sejajar dalam satu baris */
+html body #appShell>nav.tabs{
+ display:block!important;width:100%!important;
+ padding:5px!important;margin:0 0 4px!important;
+ background:#fff!important;background-color:#fff!important;
+ border:0!important;border-radius:14px!important;
+ box-shadow:none!important;
+}
+html body #appShell>nav.tabs>.tabs-in{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-auto-flow:column!important;
+ grid-auto-columns:minmax(0,1fr)!important;
+ width:100%!important;max-width:none!important;
+ gap:0!important;padding:0!important;margin:0!important;
+ background:#fff!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;
+}
+html body #appShell>nav.tabs>.tabs-in>.tab{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;
+ margin:0!important;padding:6px 8px!important;
+ background:#fff!important;background-color:#fff!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:#174a9c!important;font-size:14px!important;font-weight:700!important;
+ text-align:center!important;white-space:normal!important;
+}
+html body #appShell>nav.tabs>.tabs-in>.tab[aria-current="page"],
+html body #appShell>nav.tabs>.tabs-in>.tab.active{
+ background:#fff!important;background-color:#fff!important;
+ color:#168477!important;box-shadow:inset 0 -3px 0 #168477!important;
+}
+html body #appShell>nav.tabs>.tabs-in>.tab[aria-current="page"] *,
+html body #appShell>nav.tabs>.tabs-in>.tab.active *{color:#168477!important}
+html body #appShell>nav.tabs>.tabs-in>.tab svg{
+ width:19px!important;height:19px!important;flex:0 0 19px!important;
+ color:inherit!important;stroke:currentColor!important;
+}
+/* Hilangkan judul "Form Penerimaan Servisan"; form langsung mulai di bawah tab */
+html body #appShell #formTitle{display:none!important}
+html body #appShell #receiveFormPanel{padding-top:12px!important}
+@media(max-width:700px){
+ html body #appShell>nav.tabs{padding:4px!important}
+ html body #appShell>nav.tabs>.tabs-in>.tab{height:44px!important;min-height:44px!important;font-size:12px!important;gap:5px!important;padding:6px 3px!important}
+ html body #appShell>nav.tabs>.tabs-in>.tab svg{width:17px!important;height:17px!important;flex-basis:17px!important}
+}
+</style>
 </body></html>
 <style id="service-cctv-unified-theme-v1">
 body{background:#edf4ff!important;color:#142f63!important;padding:14px 20px 34px!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
