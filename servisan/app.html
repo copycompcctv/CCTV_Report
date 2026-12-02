@@ -700,13 +700,13 @@ body{padding:14px 20px 112px!important}
 <button type="button" class="icon-btn service-back-btn" onclick="if(history.length>1)history.back();else location.href='../'" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <span class="service-page-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="16" height="21" rx="2.5" stroke="#1642c5" stroke-width="2.1"/><path d="M10 11h7M10 15h7M10 19h4" stroke="#1642c5" stroke-width="2"/><path d="m18 23 7.5-7.5 3 3L21 26l-4 1z" fill="#00bfae" stroke="#00bfae" stroke-width="1.2"/><path d="m23.5 17.5 3 3" stroke="#fff" stroke-width="1.2"/></svg></span>
 <div class="service-page-title"><h1>Form Servis</h1><p>Terima dan kelola perbaikan perangkat pelanggan</p></div>
-<button type="button" class="icon-btn notify-btn service-notify-btn" id="servicePushButton" onclick="enableServiceChatNotifications()" aria-label="Aktifkan notifikasi chat" title="Aktifkan notifikasi chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
+
 </header>
 <nav class="tabs" aria-label="Menu Manajemen Servis"><div class="tabs-in">
 <button type="button" class="tab" id="receiveTab" aria-current="page" onclick="showServiceForm('receive')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5 4 4M4 20l4.2-.9L20 7.3 16.7 4 4.9 15.8 4 20Z"/></svg><span>Penerimaan Servis</span></button>
 <button type="button" class="tab" id="orderTab" onclick="showServiceForm('order')"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5M8 17h3"/><path d="M16 15v4m-2-2h4"/></svg><span>Pesanan Khusus</span></button>
 <button type="button" class="tab" id="historyTab" onclick="showHistoryView()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>History</span></button>
-</div></nav>
+</div><button type="button" class="icon-btn notify-btn service-notify-btn" id="servicePushButton" onclick="enableServiceChatNotifications()" aria-label="Aktifkan notifikasi chat" title="Aktifkan notifikasi chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button></nav>
 <div class="cols"><div class="main">
 <section id="serviceView">
 
@@ -1520,63 +1520,35 @@ html body #appShell nav.tabs .tabs-in>.tab:not([aria-current="page"]):not(.activ
 </style>
 
 
+
 <style id="cc-servisan-cctv-layout-840-final">
-/* Samakan tipografi, header, dan satu lapis tab dengan CCTV. */
+/* Layout CCTV untuk Servisan: header bersih, notifikasi di ujung kanan bar tab. */
 @media screen and (min-width:761px){
  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
  body{padding:18px 24px 42px!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;font-size:14px!important;line-height:1.5!important}
  #appShell.wrap,main#appShell{width:min(100%,840px)!important;max-width:840px!important;margin:0 auto!important;padding:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
- #appShell>.top.service-page-header{
-  width:100%!important;max-width:840px!important;min-height:64px!important;margin:0!important;padding:0!important;
-  display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;
-  text-align:left!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important
- }
+ #appShell>.top.service-page-header{width:100%!important;max-width:840px!important;min-height:64px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;text-align:left!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
  .service-page-header .service-page-icon{width:44px!important;height:44px!important;flex:0 0 44px!important;display:grid!important;place-items:center!important}
  .service-page-header .service-page-title{min-width:0!important;flex:1 1 auto!important}
  .service-page-header .service-page-title h1{margin:0!important;font-family:inherit!important;font-size:29px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:-.035em!important;color:#142f63!important}
  .service-page-header .service-page-title p{margin:4px 0 0!important;font-family:inherit!important;font-size:13px!important;line-height:1.35!important;color:#7186a8!important}
- .service-page-header .service-back-btn{order:0!important;position:static!important;flex:0 0 44px!important;width:44px!important;height:44px!important}
- .service-page-header .service-page-icon{order:1!important}
- .service-page-header .service-page-title{order:2!important}
- .service-page-header .service-notify-btn{order:3!important;position:static!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-height:44px!important;margin-left:auto!important}
- #appShell .service-page-header .icon-btn{display:flex!important;align-items:center!important;justify-content:center!important;background:#1642c5!important;color:#fff!important;border:0!important;border-radius:13px!important;box-shadow:0 5px 12px rgba(22,66,197,.15)!important}
- #appShell .service-page-header .icon-btn svg{width:23px!important;height:23px!important}
- /* Satu wadah tab saja: nav sebagai bingkai, tabs-in hanya pengatur tiga tombol. */
- #appShell>nav.tabs{
-  display:block!important;width:100%!important;max-width:840px!important;margin:0 0 4px!important;padding:5px!important;
-  background:#fff!important;border:1px solid #dce8e1!important;border-radius:15px!important;
-  box-shadow:0 4px 16px rgba(24,59,58,.045)!important
- }
- #appShell>nav.tabs .tabs-in{
-  display:grid!important;width:100%!important;max-width:none!important;margin:0!important;
-  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;
-  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important
- }
- #appShell>nav.tabs .tab{
-  display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
-  width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;
-  padding:6px 9px!important;border:0!important;border-radius:11px!important;
-  background:transparent!important;color:#71817c!important;font-family:inherit!important;
-  font-size:14px!important;line-height:1.2!important;font-weight:700!important;text-align:center!important
- }
- #appShell>nav.tabs .tab[aria-current="page"],#appShell>nav.tabs .tab.active{
-  background:linear-gradient(105deg,#167c70,#21a58e)!important;color:#fff!important;
-  box-shadow:0 4px 10px rgba(22,124,112,.18)!important
- }
+ .service-page-header .service-back-btn{position:static!important;flex:0 0 44px!important;width:44px!important;height:44px!important}
+ #appShell .service-page-header .service-back-btn{display:flex!important;align-items:center!important;justify-content:center!important;background:#1642c5!important;color:#fff!important;border:0!important;border-radius:13px!important;box-shadow:0 5px 12px rgba(22,66,197,.15)!important}
+ #appShell>nav.tabs{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;align-items:center!important;gap:7px!important;width:100%!important;max-width:840px!important;margin:0 0 4px!important;padding:5px!important;background:#fff!important;border:1px solid #dce8e1!important;border-radius:15px!important;box-shadow:0 4px 16px rgba(24,59,58,.045)!important}
+ #appShell>nav.tabs .tabs-in{display:grid!important;width:100%!important;max-width:none!important;margin:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+ #appShell>nav.tabs .tab{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-width:0!important;height:46px!important;min-height:46px!important;padding:6px 9px!important;border:0!important;border-radius:11px!important;background:transparent!important;color:#71817c!important;font-family:inherit!important;font-size:14px!important;line-height:1.2!important;font-weight:700!important;text-align:center!important}
+ #appShell>nav.tabs .tab[aria-current="page"],#appShell>nav.tabs .tab.active{background:linear-gradient(105deg,#167c70,#21a58e)!important;color:#fff!important;box-shadow:0 4px 10px rgba(22,124,112,.18)!important}
  #appShell>nav.tabs .tab[aria-current="page"] *,#appShell>nav.tabs .tab.active *{color:#fff!important}
  #appShell>nav.tabs .tab svg{width:19px!important;height:19px!important;flex:0 0 19px!important}
- #appShell .cols,#appShell .main,#appShell #serviceView,#appShell #historyView,#appShell #settingsView{
-  width:100%!important;max-width:840px!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important
- }
+ #appShell>nav.tabs>.service-notify-btn{display:flex!important;align-items:center!important;justify-content:center!important;justify-self:end!important;position:static!important;order:initial!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important;background:#1642c5!important;color:#fff!important;border:0!important;border-radius:13px!important;box-shadow:0 5px 12px rgba(22,66,197,.15)!important}
+ #appShell>nav.tabs>.service-notify-btn svg{width:23px!important;height:23px!important}
+ #appShell .cols,#appShell .main,#appShell #serviceView,#appShell #historyView,#appShell #settingsView{width:100%!important;max-width:840px!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important}
  #appShell .service-form-panel,#appShell .panel,#appShell #historyView .layout{width:100%!important;max-width:840px!important}
  #appShell .service-form-panel>h2,#appShell .panel>h2{font-family:inherit!important;font-size:25px!important;line-height:1.2!important;font-weight:800!important;letter-spacing:-.03em!important}
  #appShell .field-label{font-family:inherit!important;font-size:16px!important;font-weight:700!important}
  #appShell input,#appShell select,#appShell textarea{font-family:inherit!important}
  #appShell .form-actions,#appShell .service-form-panel .form-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
- #appShell .form-actions>button,#appShell .service-form-panel .form-actions>button{
-  width:100%!important;height:48px!important;min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;
-  gap:8px!important;font-family:inherit!important;font-size:14px!important;line-height:1.2!important;font-weight:700!important
- }
+ #appShell .form-actions>button,#appShell .service-form-panel .form-actions>button{width:100%!important;height:48px!important;min-height:48px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;font-family:inherit!important;font-size:14px!important;line-height:1.2!important;font-weight:700!important}
  #appShell .form-actions>button svg{width:19px!important;height:19px!important;flex:0 0 19px!important}
 }
 </style>
