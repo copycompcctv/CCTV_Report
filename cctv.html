@@ -4428,3 +4428,48 @@ body{position:static!important;inset:auto!important;padding:0!important}
   #appRoot #cctvFormTabs{margin-bottom:13px!important}
 }
 </style>
+
+
+<style id="cctv-restore-full-page-heading">
+/* Kembalikan identitas header CCTV: ikon, label modul, judul, dan petunjuk singkat */
+#appRoot .cctv-page-heading{
+  align-items:center!important;
+  gap:13px!important;
+  margin:0 auto 17px!important;
+}
+#appRoot .cctv-page-icon{
+  display:grid!important;
+  width:58px!important;height:58px!important;flex:0 0 58px!important;
+  place-items:center!important;border-radius:19px!important;
+  background:#fff!important;color:#1642c5!important;
+  box-shadow:0 7px 19px rgba(24,57,111,.08)!important;
+}
+#appRoot .cctv-page-icon svg{
+  display:block!important;width:34px!important;height:34px!important;
+}
+#appRoot .cctv-page-copy{display:block!important;min-width:0!important}
+#appRoot .cctv-page-copy>span{
+  display:block!important;margin:0 0 3px!important;
+  color:#00a995!important;font-size:11px!important;
+  font-weight:800!important;letter-spacing:.16em!important;
+}
+#appRoot .cctv-page-copy h1{
+  display:block!important;margin:0!important;
+  color:#142f63!important;font-size:clamp(22px,2.5vw,29px)!important;
+  line-height:1.2!important;font-weight:800!important;
+}
+#appRoot .cctv-page-copy p{
+  display:block!important;margin:4px 0 0!important;
+  color:#7186a8!important;font-size:13px!important;line-height:1.4!important;
+}
+@media(max-width:700px){
+  #appRoot .cctv-page-heading{gap:9px!important;margin-bottom:14px!important}
+  #appRoot .cctv-page-icon{
+    width:49px!important;height:49px!important;flex-basis:49px!important;
+    border-radius:16px!important;
+  }
+  #appRoot .cctv-page-icon svg{width:29px!important;height:29px!important}
+  #appRoot .cctv-page-copy h1{font-size:21px!important}
+  #appRoot .cctv-page-copy p{font-size:11px!important}
+}
+</style>
