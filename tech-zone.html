@@ -766,7 +766,7 @@ body.cc-tech-zone-page #techZone .tz-grid .tz-card .tz-action{align-self:center!
 </section>
 </main>
 <nav class="cc-bottom-nav" aria-label="Navigasi utama">
-  <a class="is-active" href="#menuPanel" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 10 9-7 9 7" fill="none" stroke="#00bfae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Beranda</span></a>
+  <a class="is-active" href="./index.html" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 10 9-7 9 7" fill="none" stroke="#00bfae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Beranda</span></a>
   <a href="./tech-zone.html" aria-label="Tech Zone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="#00bfae" stroke-width="1.8"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="#00bfae" stroke-width="1.8"/><rect x="14" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Tech Zone</span></a>
   <a id="menuChatShortcut" href="./servisan/app.html#inbox" aria-label="Kotak Surat" title="Kotak Surat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 7 9 7 9-7" fill="none" stroke="#00bfae" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Kotak Surat</span><span id="menuChatUnreadBadge" class="menu-chat-unread-badge" hidden>0</span></a>
 
@@ -1348,7 +1348,7 @@ window.addEventListener('online',refresh);
   document.querySelectorAll('.cc-bottom-nav a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#menuPanel')});
  }
  document.querySelectorAll('#menuPanel a[href="./cctv.html"],#menuPanel a[href="cctv.html"]').forEach(function(a){a.addEventListener('click',openCctv)});
- document.querySelector('.cc-bottom-nav a[href="#menuPanel"]')?.addEventListener('click',goHome);
+
  window.addEventListener('message',function(ev){if(ev.origin!==location.origin)return;if(ev.data&&ev.data.type==='cc-dashboard-home')goHome();if(ev.data&&ev.data.type==='cc-dashboard-auth-required'){console.warn('CCTV belum menerima sesi aplikasi; dashboard tetap aktif.')}});
 })();
 </script>
