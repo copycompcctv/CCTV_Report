@@ -541,7 +541,27 @@ body.cc-tech-zone-page .cc-tz-page-copy strong{display:block;color:#172b4d;font-
 body.cc-tech-zone-page .cc-tz-page-copy small{display:block;margin-top:3px;color:#73829b;font-size:12px;line-height:1.35}
 body.cc-tech-zone-page #techZone .tz-heading{display:none!important}body.cc-tech-zone-page #techZone{margin:0!important}
 body.cc-tech-zone-page #techZone .tz-shell{padding:16px}
-body.cc-tech-zone-page .cc-bottom-nav,body.cc-tech-zone-page .menu-toolbar{display:none!important}
+body.cc-tech-zone-page .menu-toolbar{display:none!important}
+body.cc-tech-zone-page .cc-bottom-nav{
+ display:grid!important;position:fixed!important;z-index:1200!important;
+ left:0!important;right:0!important;bottom:0!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ min-height:70px!important;padding:8px 14px calc(8px + env(safe-area-inset-bottom))!important;
+ background:#fff!important;border-top:1px solid rgba(28,66,125,.10)!important;
+ box-shadow:0 -4px 18px rgba(31,67,125,.06)!important;backdrop-filter:none!important
+}
+body.cc-tech-zone-page>main{padding-bottom:100px!important}
+@media(min-width:761px){
+ body.cc-tech-zone-page .cc-bottom-nav{
+  left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+  width:min(840px,100vw)!important;max-width:840px!important;
+  border-radius:0!important
+ }
+ body.cc-tech-zone-page>main{padding-bottom:100px!important}
+}
+@media(max-width:760px){
+ body.cc-tech-zone-page>main{padding-bottom:104px!important}
+}
 @media(min-width:761px){body.cc-tech-zone-page>main{max-width:840px!important;padding:18px 0 30px!important}}
 @media(max-width:760px){body.cc-tech-zone-page>main{padding:12px 12px 24px!important}body.cc-tech-zone-page .cc-tz-page-header{min-height:56px;margin-bottom:12px}body.cc-tech-zone-page .cc-tz-back,body.cc-tech-zone-page .cc-tz-page-mark{width:40px;height:40px;flex-basis:40px}body.cc-tech-zone-page .cc-tz-page-copy strong{font-size:18px}body.cc-tech-zone-page .cc-tz-page-copy small{font-size:11px}body.cc-tech-zone-page #techZone .tz-shell{padding:12px}}
 </style><style id="cc-tech-zone-match-cctv-header-and-center-cards">
