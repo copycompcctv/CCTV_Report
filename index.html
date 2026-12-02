@@ -526,6 +526,24 @@ body.app-menu-view .cc-coco-mark svg{width:34px!important;height:34px!important;
  body.app-menu-view.cc-module-open main{position:fixed!important;inset:0!important;width:100vw!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important}
  body.app-menu-view.cc-module-open .cc-bottom-nav{display:none!important}
 }
+</style><style id="cc-tech-zone-standalone-page">
+body.cc-tech-zone-page{background:var(--cc-bg,#f4f7fc)!important;overflow-x:hidden}
+body.cc-tech-zone-page>main{width:100%!important;max-width:none!important;margin:0 auto!important;padding:18px 16px 30px!important}
+body.cc-tech-zone-page>main>*:not(#ccTechZoneStandalone){display:none!important}
+body.cc-tech-zone-page .cc-tech-zone-standalone{display:block!important;width:100%;max-width:840px;margin:0 auto}
+body.cc-tech-zone-page .cc-tz-page-header{display:flex;align-items:center;gap:12px;min-height:64px;margin:0 0 14px;padding:0;background:transparent}
+body.cc-tech-zone-page .cc-tz-back{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border:0;border-radius:12px;background:#1768d5;color:#fff;text-decoration:none}
+body.cc-tech-zone-page .cc-tz-back svg{width:21px;height:21px}
+body.cc-tech-zone-page .cc-tz-page-mark{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:12px;background:#eaf2ff;color:#1768d5}
+body.cc-tech-zone-page .cc-tz-page-mark svg{width:25px;height:25px}
+body.cc-tech-zone-page .cc-tz-page-copy{min-width:0}
+body.cc-tech-zone-page .cc-tz-page-copy strong{display:block;color:#172b4d;font-size:20px;line-height:1.2;font-weight:800}
+body.cc-tech-zone-page .cc-tz-page-copy small{display:block;margin-top:3px;color:#73829b;font-size:12px;line-height:1.35}
+body.cc-tech-zone-page #techZone{margin:0!important}
+body.cc-tech-zone-page #techZone .tz-shell{padding:16px}
+body.cc-tech-zone-page .cc-bottom-nav,body.cc-tech-zone-page .menu-toolbar{display:none!important}
+@media(min-width:761px){body.cc-tech-zone-page>main{max-width:840px!important;padding:18px 0 30px!important}}
+@media(max-width:760px){body.cc-tech-zone-page>main{padding:12px 12px 24px!important}body.cc-tech-zone-page .cc-tz-page-header{min-height:56px;margin-bottom:12px}body.cc-tech-zone-page .cc-tz-back,body.cc-tech-zone-page .cc-tz-page-mark{width:40px;height:40px;flex-basis:40px}body.cc-tech-zone-page .cc-tz-page-copy strong{font-size:18px}body.cc-tech-zone-page .cc-tz-page-copy small{font-size:11px}body.cc-tech-zone-page #techZone .tz-shell{padding:12px}}
 </style></head>
 <body class="app-booting login-view">
 <main>
@@ -564,7 +582,7 @@ body.app-menu-view .cc-coco-mark svg{width:34px!important;height:34px!important;
 <a class="module" href="./nota.html" aria-label="Buat Nota"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7" stroke="#00bfae"/></svg></span><span><h2>Nota</h2><small class="module-caption">Buat & lihat nota</small></span></a>
 <a class="module" href="./jadwal.html" aria-label="Jadwal Pekerjaan"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18" stroke="#00bfae"/><path d="M7 14h3M14 14h3M7 17h3"/></svg></span><span><h2>Jadwal</h2><small class="module-caption">Pekerjaan & agenda</small></span></a>
 <a class="module" href="./absensi.html" aria-label="Absensi Teknisi"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" stroke="#00bfae"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1" stroke="#1642c5"/></svg></span><span><h2>Absensi</h2><small class="module-caption">Presensi teknisi</small></span></a>
-<a class="module" href="#ccMoreModulesContent" aria-label="Lainnya"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="#00bfae"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="#00bfae"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><h2>Lainnya</h2><small class="module-caption">Tools & Tech Zone</small></span></a>
+<a class="module" href="./tech-zone.html" aria-label="Tech Zone"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8a4 4 0 0 1 3.8 2.8l1.1 4.1a2.4 2.4 0 0 1-4 2.3L14.8 14H9.2l-2.1 2.2a2.4 2.4 0 0 1-4-2.3l1.1-4.1A4 4 0 0 1 8 7Z"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01" stroke="#00bfae"/></svg></span><span><h2>Tech Zone</h2><small class="module-caption">Belajar, bermain & tools teknis</small></span></a>
 </nav>
 <a class="cc-coco-banner" href="./coco-ai.html" aria-label="Buka Coco AI"><span class="cc-coco-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v5" stroke="#00bfae" stroke-width="3"/><circle cx="24" cy="4" r="2.5" fill="#00bfae" stroke="none"/><rect x="8" y="12" width="32" height="26" rx="9" fill="#1642c5" stroke="#1642c5" stroke-width="1.8"/><path d="M15 22a3.5 3.5 0 0 1 7 0v2h-7zM26 22a3.5 3.5 0 0 1 7 0v2h-7z" fill="#fff" stroke="#fff" stroke-width="1.2"/><path d="M17 31h14" stroke="#00d0b7" stroke-width="3"/><path d="M4 20v10M44 20v10" stroke="#00bfae" stroke-width="2.5"/></svg></span><span class="cc-coco-copy"><strong>Coco AI</strong><small>Smart Assistant\nCopy Computer</small></span><span class="cc-coco-cta">Chat Sekarang ›</span></a>
 <section class="cc-home-panels" aria-label="Ringkasan dan jadwal">
@@ -684,7 +702,7 @@ body.app-menu-view .cc-coco-mark svg{width:34px!important;height:34px!important;
 </main>
 <nav class="cc-bottom-nav" aria-label="Navigasi utama">
   <a class="is-active" href="#menuPanel" aria-label="Beranda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 10 9-7 9 7" fill="none" stroke="#00bfae" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Beranda</span></a>
-  <a href="./servisan/" aria-label="Layanan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="#00bfae" stroke-width="1.8"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="#00bfae" stroke-width="1.8"/><rect x="14" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Layanan</span></a>
+  <a href="./tech-zone.html" aria-label="Tech Zone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="14" y="4" width="6" height="6" rx="1" fill="none" stroke="#00bfae" stroke-width="1.8"/><rect x="4" y="14" width="6" height="6" rx="1" fill="none" stroke="#00bfae" stroke-width="1.8"/><rect x="14" y="14" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Tech Zone</span></a>
   <a id="menuChatShortcut" href="./servisan/app.html#inbox" aria-label="Kotak Surat" title="Kotak Surat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 7l9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 7 9 7 9-7" fill="none" stroke="#00bfae" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Kotak Surat</span><span id="menuChatUnreadBadge" class="menu-chat-unread-badge" hidden>0</span></a>
 
 </nav>
@@ -706,7 +724,7 @@ var menuChatUnreadTimer=null,menuChatUnreadBusy=false;
 async function refreshMenuChatUnread(){if(menuChatUnreadBusy||!sb)return;menuChatUnreadBusy=true;try{var result=await sb.rpc('staff_service_chat_unread_counts');if(result.error)throw result.error;var total=(result.data||[]).reduce(function(sum,row){return sum+(Number(row.unread_count)||0)},0);var badge=$('menuChatUnreadBadge');if(badge){badge.textContent=total>99?'99+':String(total);badge.hidden=total<=0}}catch(e){console.warn('Penghitung chat menu utama:',e)}finally{menuChatUnreadBusy=false}}
 function startMenuChatUnreadPolling(){if(menuChatUnreadTimer)clearInterval(menuChatUnreadTimer);refreshMenuChatUnread();menuChatUnreadTimer=setInterval(refreshMenuChatUnread,5000)}
 function stopMenuChatUnreadPolling(){if(menuChatUnreadTimer){clearInterval(menuChatUnreadTimer);menuChatUnreadTimer=null}var badge=$('menuChatUnreadBadge');if(badge)badge.hidden=true}
-function showMenu(){document.body.classList.remove('app-booting','login-view');document.body.classList.add('app-menu-view');login.hidden=true;menu.hidden=false;sessionStorage.setItem('cc_app_unlocked','1');localStorage.setItem('cc_last_activity',String(Date.now()));startMenuChatUnreadPolling()}
+function showMenu(){document.body.classList.remove('app-booting','login-view');document.body.classList.add('app-menu-view');login.hidden=true;menu.hidden=false;sessionStorage.setItem('cc_app_unlocked','1');localStorage.setItem('cc_last_activity',String(Date.now()));if(new URLSearchParams(location.search).get('view')==='tech-zone'&&window.CC_activateTechZonePage)window.CC_activateTechZonePage();else startMenuChatUnreadPolling()}
 async function lock(message){if(locking)return;locking=true;stopMenuChatUnreadPolling();sessionStorage.removeItem('cc_app_unlocked');localStorage.removeItem('cc_last_activity');try{await sb.auth.signOut({scope:'local'})}catch(e){}showLogin(message||'Sesi berakhir setelah 5 menit tidak aktif. Masukkan password kembali.');locking=false}
 function activity(){if(sessionStorage.getItem('cc_app_unlocked')==='1'){var now=Date.now();if(now-lastTouch>900){localStorage.setItem('cc_last_activity',String(now));lastTouch=now}}}
 function checkIdle(){if(sessionStorage.getItem('cc_app_unlocked')==='1'){var last=Number(localStorage.getItem('cc_last_activity'))||0;if(!last||Date.now()-last>=IDLE_LIMIT)lock()}}
@@ -1331,6 +1349,23 @@ window.addEventListener('online',refresh);
  }
  window.addEventListener('focus',refresh);
  window.addEventListener('online',refresh);
+})();
+</script><script id="cc-tech-zone-standalone-controller">
+(function(){
+ function activate(){
+  var root=document.getElementById('techZone');if(!root)return;
+  var main=document.querySelector('body>main');if(!main)return;
+  var wrap=document.getElementById('ccTechZoneStandalone');
+  if(!wrap){wrap=document.createElement('section');wrap.id='ccTechZoneStandalone';wrap.className='cc-tech-zone-standalone';
+   wrap.innerHTML='<header class="cc-tz-page-header"><a class="cc-tz-back" href="./index.html" aria-label="Kembali ke dashboard" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6M9 12h12"/></svg></a><span class="cc-tz-page-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7h8a4 4 0 0 1 3.8 2.8l1.1 4.1a2.4 2.4 0 0 1-4 2.3L14.8 14H9.2l-2.1 2.2a2.4 2.4 0 0 1-4-2.3l1.1-4.1A4 4 0 0 1 8 7Z"/><path d="M8 10v4M6 12h4M16 11h.01M18 13h.01"/></svg></span><span class="cc-tz-page-copy"><strong>Tech Zone</strong><small>Belajar, bermain, dan tingkatkan skill teknis</small></span></header>';
+   main.appendChild(wrap);
+  }
+  wrap.appendChild(root);document.body.classList.add('cc-tech-zone-page');
+  var more=document.getElementById('ccMoreModulesContent');if(more)more.hidden=true;
+  var bottom=document.querySelector('.cc-bottom-nav');if(bottom)bottom.hidden=true;
+ }
+ window.CC_activateTechZonePage=activate;
+ if(new URLSearchParams(location.search).get('view')==='tech-zone'){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',activate,{once:true});else activate();}
 })();
 </script></body>
 </html>
