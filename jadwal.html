@@ -409,7 +409,7 @@ header .nav-icon:active{background:#1768e8!important;border-color:#1768e8!import
 <div class="field"><label for="visitDate">Tanggal janji temu</label><input id="visitDate" type="date" required></div>
 <div class="field"><label for="visitTime">Jam kunjungan</label><div class="time-picker-wrap"><input id="visitTime" type="text" inputmode="none" placeholder="Pilih jam" readonly required><button type="button" class="time-picker-trigger" aria-label="Pilih jam kunjungan" title="Pilih jam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button></div></div>
 <div class="field"><label for="customerName">Nama pelanggan</label><input id="customerName" required placeholder="Nama pelanggan"></div>
-<div class="field"><label for="jobType">Jenis pekerjaan</label><input id="jobType" required placeholder="Contoh: Pasang CCTV, servis laptop"></div>
+<div class="field full"><label for="jobType">Jenis pekerjaan</label><input id="jobType" required placeholder="Contoh: Pasang CCTV, servis laptop"></div>
 <div class="field full"><label for="customerAddress">Alamat kunjungan</label><textarea id="customerAddress" placeholder="Alamat lengkap pelanggan"></textarea></div>
 <div class="field full"><label>Teknisi yang ditugaskan (bisa lebih dari satu)</label><div class="checks" id="technicianChecks">
 <label class="check"><input type="checkbox" value="Huda"> Huda</label><label class="check"><input type="checkbox" value="Arif"> Arif</label><label class="check"><input type="checkbox" value="Hermanto"> Hermanto</label><label class="check"><input type="checkbox" value="Yazid"> Yazid</label>
@@ -873,6 +873,19 @@ header.schedule-page-header .nav-icon svg{width:22px!important;height:22px!impor
  flex:0 0 auto!important;width:auto!important;height:40px!important;min-height:40px!important;max-height:40px!important;
  padding:0 12px!important;border:0!important;border-radius:8px!important;background:#1642c5!important;color:#fff!important;
  font-size:13px!important;font-weight:700!important;white-space:nowrap!important;cursor:pointer!important;
+}
+</style>
+
+<style id="jadwal-align-form-columns">
+@media screen and (min-width:761px){
+ #scheduleForm{box-sizing:border-box!important;width:100%!important;max-width:796px!important;margin:0 auto!important}
+ #scheduleForm .grid2{box-sizing:border-box!important;width:100%!important;max-width:100%!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #scheduleForm .grid2>.field{box-sizing:border-box!important;min-width:0!important}
+ #scheduleForm .grid2>.field.full{grid-column:1/-1!important;width:100%!important}
+ #scheduleForm .grid2>.field input,
+ #scheduleForm .grid2>.field select,
+ #scheduleForm .grid2>.field textarea,
+ #scheduleForm .grid2>.field .time-picker-wrap{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important}
 }
 </style>
 </body></html>
