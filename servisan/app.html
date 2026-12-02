@@ -1013,3 +1013,107 @@ body{background:#edf4ff!important;color:#142f63!important;padding:14px 20px 34px
 #appShell .service-page-title p{font-size:11px!important}
 }
 </style>
+
+<style id="service-cctv-layout-polish-v3">
+/* Header satu baris: kembali, ikon modul, judul, notifikasi */
+#appShell .service-page-header{
+ display:grid!important;
+ grid-template-columns:44px 52px minmax(0,1fr) 44px!important;
+ align-items:center!important;justify-content:initial!important;
+ column-gap:12px!important;row-gap:0!important;
+ min-height:86px!important;height:auto!important;
+ padding:10px 14px!important;flex-wrap:nowrap!important;
+}
+#appShell .service-page-header .service-back-btn{grid-column:1;grid-row:1;order:initial!important}
+#appShell .service-page-header .service-page-icon{
+ grid-column:2;grid-row:1;order:initial!important;
+ width:52px!important;height:52px!important;min-width:52px!important;
+ flex:none!important;border-radius:16px!important;
+}
+#appShell .service-page-header .service-page-icon svg{width:32px!important;height:32px!important}
+#appShell .service-page-header .service-page-title{
+ grid-column:3;grid-row:1;order:initial!important;
+ min-width:0!important;width:auto!important;flex:none!important;
+ align-self:center!important;text-align:left!important;
+}
+#appShell .service-page-header .service-page-title h1{
+ margin:0!important;font-size:clamp(20px,2.2vw,27px)!important;
+ line-height:1.16!important;white-space:nowrap!important;
+}
+#appShell .service-page-header .service-page-title p{
+ margin:4px 0 0!important;font-size:12px!important;
+ line-height:1.3!important;overflow-wrap:anywhere!important;
+}
+#appShell .service-page-header .service-notify-btn{
+ grid-column:4;grid-row:1;order:initial!important;
+ width:44px!important;height:44px!important;min-width:44px!important;
+ margin:0!important;justify-self:end!important;align-self:center!important;
+}
+@media(max-width:700px){
+ #appShell .service-page-header{
+  grid-template-columns:42px 48px minmax(0,1fr) 42px!important;
+  column-gap:9px!important;min-height:82px!important;
+  padding:9px 10px!important;
+ }
+ #appShell .service-page-header .service-back-btn,
+ #appShell .service-page-header .service-notify-btn{
+  width:42px!important;height:42px!important;min-width:42px!important;
+ }
+ #appShell .service-page-header .service-page-icon{
+  width:48px!important;height:48px!important;min-width:48px!important;
+ }
+ #appShell .service-page-header .service-page-icon svg{width:29px!important;height:29px!important}
+ #appShell .service-page-header .service-page-title h1{font-size:20px!important}
+ #appShell .service-page-header .service-page-title p{font-size:11px!important;line-height:1.25!important}
+}
+@media(max-width:390px){
+ #appShell .service-page-header{grid-template-columns:40px 43px minmax(0,1fr) 40px!important;column-gap:7px!important;padding:8px!important}
+ #appShell .service-page-header .service-back-btn,
+ #appShell .service-page-header .service-notify-btn{width:40px!important;height:40px!important;min-width:40px!important}
+ #appShell .service-page-header .service-page-icon{width:43px!important;height:43px!important;min-width:43px!important}
+ #appShell .service-page-header .service-page-icon svg{width:27px!important;height:27px!important}
+ #appShell .service-page-header .service-page-title h1{font-size:18px!important}
+ #appShell .service-page-header .service-page-title p{font-size:10px!important}
+}
+/* Tab aktif hijau, semua teks dan ikon putih; ikon tanpa kotak latar */
+#appShell nav.tabs .tab svg{
+ background:transparent!important;background-color:transparent!important;
+ padding:0!important;border-radius:0!important;
+ color:#168477!important;stroke:#168477!important;
+}
+#appShell nav.tabs .tab[aria-current="page"],
+#appShell nav.tabs .tab.active{
+ background:#168477!important;color:#fff!important;
+ box-shadow:0 3px 9px rgba(22,132,119,.2)!important;
+}
+#appShell nav.tabs .tab[aria-current="page"] *,
+#appShell nav.tabs .tab.active *{color:#fff!important}
+#appShell nav.tabs .tab[aria-current="page"] svg,
+#appShell nav.tabs .tab.active svg{
+ background:transparent!important;background-color:transparent!important;
+ color:#fff!important;stroke:#fff!important;
+}
+/* Footer mobile: Reset dan Simpan sama lebar dan tinggi */
+#appShell .form-actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:9px!important;
+}
+#appShell .form-actions>*{
+ width:100%!important;min-width:0!important;min-height:48px!important;
+ height:48px!important;box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:8px 6px!important;gap:6px!important;font-size:14px!important;
+}
+#appShell .form-actions .reset-action{
+ background:#e1f4ed!important;color:#168477!important;border:1px solid #cce9df!important;
+}
+#appShell .form-actions .save-action{
+ background:#168477!important;color:#fff!important;border:1px solid #168477!important;
+}
+#appShell .form-actions svg{width:19px!important;height:19px!important;flex:0 0 19px!important}
+@media(max-width:480px){
+ #appShell .form-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #appShell .form-actions>*{width:100%!important;height:46px!important;min-height:46px!important;font-size:13px!important;padding:7px 4px!important}
+ #appShell .form-actions svg{width:18px!important;height:18px!important;flex-basis:18px!important}
+}
+</style>
