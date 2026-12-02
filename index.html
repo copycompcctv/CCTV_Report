@@ -455,7 +455,28 @@ body.app-menu-view .cc-coco-mark svg{width:34px!important;height:34px!important;
 @keyframes ccServiceMetricIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.cc-service-summary{margin-top:11px;padding-top:10px}.cc-service-summary-grid{gap:7px}.cc-service-metric{min-height:66px;padding:9px 9px;gap:8px;border-radius:11px}.cc-service-metric-icon{width:32px;height:32px;min-width:32px}.cc-service-metric-copy small{font-size:10px}.cc-service-metric-copy strong{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.cc-service-metric{animation:none!important}.cc-service-metric-copy strong{transition:none!important}}
-</style></head>
+</style><style id="cc-dashboard-header-fullwidth-desktop">
+/* Desktop dashboard header stretches edge-to-edge like the fixed bottom navigation. */
+@media screen and (min-width:761px){
+  body.app-menu-view:not(.cc-module-open) .welcome-brand{
+    position:fixed!important;
+    z-index:1100!important;
+    top:0!important;
+    left:50%!important;
+    right:auto!important;
+    transform:translateX(-50%)!important;
+    width:100vw!important;
+    max-width:100vw!important;
+    min-height:68px!important;
+    height:68px!important;
+    margin:0!important;
+    padding:8px 48px!important;
+    border-radius:0!important;
+    box-sizing:border-box!important;
+  }
+}
+</style>
+</head>
 <body class="app-booting login-view">
 <main>
 <section class="welcome-brand" aria-label="Identitas Copy Computer">
