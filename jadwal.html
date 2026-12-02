@@ -392,10 +392,10 @@ header .nav-icon:active{background:#1768e8!important;border-color:#1768e8!import
 @media screen and (min-width:761px){html,body{width:100%;max-width:100%;min-width:0;overflow-x:hidden}*,*::before,*::after{box-sizing:border-box}.wrap,.shell,main,.container,#appRoot,#appShell,.status-main{width:min(100%,820px)!important;max-width:820px!important;min-width:0!important;margin-left:auto!important;margin-right:auto!important}header,.top,.service-header{max-width:820px!important;margin-left:auto!important;margin-right:auto!important}img,video,canvas,svg{max-width:100%}input,select,textarea,button{max-width:100%;min-width:0}.grid,.layout,.cols,.fieldgrid,.form-two,.structured-grid{min-width:0}.grid>*,.layout>*,.cols>*,.fieldgrid>*{min-width:0}h1{font-size:clamp(18px,2.4vw,25px);line-height:1.25;overflow-wrap:anywhere}}
 </style>
 </head><body>
-<header>
-<img class="brand-logo" src="logo-copy-computer.PNG" alt="Copy Computer">
-<div class="brand-copy"><strong>COPY COMPUTER</strong><small>Operasional Teknisi</small></div>
-<a class="nav-icon" href="./" aria-label="Kembali ke menu utama" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+<header class="schedule-page-header">
+<a class="nav-icon" href="./" aria-label="Kembali ke menu utama" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
+<span class="schedule-header-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>
+<div class="schedule-header-copy"><strong>Jadwal Pekerjaan</strong><small>Atur kunjungan dan agenda teknisi</small></div>
 </header>
 <main class="wrap">
 <nav class="tabs" aria-label="Menu halaman"><a class="tab active" id="tabForm" href="#jadwal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Jadwal Pekerjaan</a><a class="tab" id="tabHistory" href="#history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a></nav>
@@ -712,5 +712,95 @@ setInterval(()=>{if(navigator.onLine&&!document.hidden)refreshPageData().catch(e
   text-align:center!important;gap:7px!important;line-height:1.15!important;padding:6px 8px!important;
 }
 .form-actions>button svg{display:block!important;flex:0 0 19px!important}
+</style>
+
+<style id="cc-jadwal-page-standard-840">
+/* Halaman Jadwal Pekerjaan mengikuti lebar dan skala standar CCTV */
+@media screen and (min-width:761px){
+ html,body{width:100%;max-width:100%;overflow-x:hidden}
+ body{padding:14px 0 34px!important}
+ header.schedule-page-header,main.wrap{
+  width:min(840px,calc(100% - 32px))!important;
+  max-width:840px!important;min-width:0!important;
+  margin-left:auto!important;margin-right:auto!important;
+ }
+}
+header.schedule-page-header{
+ min-height:82px!important;display:flex!important;align-items:center!important;
+ gap:12px!important;padding:12px 16px!important;
+ background:#fff!important;border:1px solid #dce7ff!important;
+ border-radius:14px!important;box-shadow:0 3px 12px rgba(24,78,160,.045)!important;
+}
+header.schedule-page-header .nav-icon{
+ order:0!important;width:44px!important;height:44px!important;
+ min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;
+ display:grid!important;place-items:center!important;padding:0!important;
+ border:1px solid #1642c5!important;border-radius:12px!important;
+ background:#1642c5!important;color:#fff!important;
+}
+header.schedule-page-header .nav-icon svg{width:21px!important;height:21px!important;stroke:#fff!important}
+.schedule-header-icon{
+ width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+ border-radius:13px;background:#edf4ff;color:#1768e8;
+}
+.schedule-header-icon svg{width:26px;height:26px;stroke:currentColor}
+.schedule-header-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.schedule-header-copy strong{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#10265a}
+.schedule-header-copy small{font-size:13px;line-height:1.35;font-weight:500;color:#6879a0}
+main.wrap{width:min(840px,100%)!important;max-width:840px!important;margin:14px auto 0!important;gap:12px!important}
+main.wrap>.tabs{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ width:100%!important;gap:8px!important;margin:0 0 12px!important;
+ padding:0!important;background:transparent!important;border:0!important;
+}
+main.wrap>.tabs>.tab{
+ width:100%!important;height:46px!important;min-height:46px!important;max-height:46px!important;
+ margin:0!important;padding:5px 8px!important;border-radius:9px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;font-size:14px!important;font-weight:650!important;line-height:1.15!important;
+}
+main.wrap>.tabs>.tab svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
+#scheduleView>.panel{padding:16px!important;border-radius:12px!important;margin-bottom:12px!important}
+#scheduleView> .panel:first-child>h1{display:none!important}
+#scheduleForm .grid2{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 12px!important}
+#scheduleForm .field{min-width:0!important;margin-bottom:12px!important}
+#scheduleForm .field.full{grid-column:1/-1!important}
+#scheduleForm label{font-size:13px!important;font-weight:650!important;margin-bottom:5px!important}
+#scheduleForm input:not([type=checkbox]),#scheduleForm select,#scheduleForm textarea{
+ width:100%!important;min-width:0!important;min-height:44px!important;
+ font-size:15px!important;border-radius:9px!important;padding:10px 12px!important;
+}
+#scheduleForm textarea{min-height:76px!important}
+#scheduleForm .form-actions{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;margin:8px -16px -16px!important;
+ padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))!important;
+ background:#fff!important;border-top:1px solid #dce7ff!important;border-radius:0 0 12px 12px!important;
+}
+#scheduleForm .form-actions>button{
+ width:100%!important;height:48px!important;min-height:48px!important;max-height:48px!important;
+ border-radius:9px!important;font-size:14px!important;font-weight:650!important;
+}
+#scheduleForm .form-actions>.btn.light{background:#fff!important;color:#536477!important;border:1px solid #dfe6e2!important}
+#scheduleForm .form-actions>#saveSchedule{background:#16845b!important;color:#fff!important;border:1px solid #16845b!important}
+@media(max-width:760px){
+ body{padding:10px 12px 28px!important}
+ header.schedule-page-header{min-height:70px!important;padding:8px 10px!important;gap:9px!important;border-radius:12px!important}
+ header.schedule-page-header .nav-icon{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}
+ .schedule-header-icon{width:44px;height:44px;flex-basis:44px;border-radius:11px}
+ .schedule-header-icon svg{width:23px;height:23px}
+ .schedule-header-copy strong{font-size:18px}
+ .schedule-header-copy small{font-size:12px}
+ main.wrap{width:100%!important;max-width:840px!important;margin:12px auto 0!important;padding:0!important}
+ main.wrap>.tabs{gap:7px!important}
+ #scheduleView>.panel{padding:12px!important}
+ #scheduleForm .grid2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 8px!important}
+ #scheduleForm .field.full{grid-column:1/-1!important}
+ #scheduleForm .form-actions{margin:8px -12px -12px!important;padding:9px 12px calc(9px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:420px){
+ #scheduleForm .grid2{grid-template-columns:1fr!important}
+ #scheduleForm .field.full{grid-column:auto!important}
+}
 </style>
 </body></html>
