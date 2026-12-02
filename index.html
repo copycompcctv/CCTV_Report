@@ -742,6 +742,21 @@ body.cc-tech-zone-page .cc-bottom-nav,body.cc-tech-zone-page .menu-toolbar{displ
   left:50%!important;right:auto!important;transform:translateX(-50%)!important
  }
 }
+</style><style id="cc-dashboard-header-precise-footer-alignment">
+@media screen and (min-width:761px){
+ body.app-menu-view:not(.cc-module-open) .welcome-brand{
+  position:fixed!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(796px,calc(100vw - 32px))!important;
+  max-width:796px!important;box-sizing:border-box!important;
+  padding-left:16px!important;padding-right:16px!important;
+  margin:0!important
+ }
+ body.app-menu-view:not(.cc-module-open) .menu-toolbar{
+  position:fixed!important;
+  right:max(16px,calc((100vw - 796px)/2 + 16px))!important
+ }
+}
 </style></head>
 <body class="app-booting login-view">
 <main>
