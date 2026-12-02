@@ -3,8 +3,8 @@
   --cc-module-blue:#0A6C8B;
   --cc-module-blue-dark:#07536D;
   --cc-module-blue-soft:#E3F1F5;
-  --cc-module-green:#16845B;
-  --cc-module-green-dark:#116B49;
+  --cc-module-green:#08BCA9;
+  --cc-module-green-dark:#079887;
   --cc-module-green-soft:#E5F4EC;
   --cc-module-bg:#F1F4F6;
   --cc-module-ink:#13202B;
@@ -128,3 +128,11 @@
   .tab,.source-tabs button{min-height:42px!important;font-size:13px!important;padding:7px 5px!important}
 }
 @media(prefers-reduced-motion:reduce){section:not([hidden]){animation:none!important}*,*::before,*::after{transition:none!important}}
+
+
+/* Brand accent for every selected tab in standardized module pages */
+.tab.active,.tabs .tab.active,.tabs-in .tab.active,.source-tabs button.active,
+button.tab.active,[role="tab"][aria-selected="true"]{
+ background:#08bca9!important;border-color:#08bca9!important;color:#fff!important;
+ box-shadow:0 2px 6px rgba(8,188,169,.18)!important;
+}
