@@ -4520,10 +4520,14 @@ body{position:static!important;inset:auto!important;padding:0!important}
 #form .form-actions [data-act="save-report"]{background:#16845b!important;color:#fff!important;border:1px solid #16845b!important}
 </style>
 
-<style id="cctv-standalone-desktop-header-footer-visibility">
-/* Perbaikan terbatas: tampilkan kembali header dan footer bawaan CCTV di desktop. */
+
+<style id="cctv-desktop-840px-no-brand-header">
+/* Desktop CCTV: hilangkan bar logo atas yang bertumpuk; konten utama dibatasi 840px. */
 @media screen and (min-width:761px){
- #appRoot>.top{display:flex!important}
+ #appRoot>.top{display:none!important}
  #appRoot>.tabs{display:block!important}
+ #appRoot>.cols{padding:22px 24px 104px!important}
+ #appRoot>.cols>.main{width:100%!important;max-width:840px!important;margin:0 auto!important}
+ #appRoot #cctvFormTabs{width:100%!important;max-width:840px!important;margin-left:auto!important;margin-right:auto!important}
 }
 </style>
