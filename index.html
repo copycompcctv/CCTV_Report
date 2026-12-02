@@ -1205,10 +1205,9 @@ window.addEventListener('online',refresh);
  frame.addEventListener('load',function(){enforceEmbeddedShell();sendDashboardSession()});
  function openCctv(e){
   if(e)e.preventDefault();
-  if(!frame.src||!frame.src.includes('cctv.html?embed=dashboard'))frame.src='./cctv.html?embed=dashboard';
-  else sendDashboardSession();
-  host.hidden=false;menu.hidden=false;document.body.classList.add('cc-module-open');
-  document.querySelectorAll('.cc-bottom-nav a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('href')==='#menuPanel')});
+  // CCTV dibuka sebagai dokumen mandiri, bukan iframe dashboard.
+  // Header, navigasi, dan tinggi halaman CCTV memakai viewport browser penuh.
+  location.href='./cctv.html';
  }
  function goHome(e){
   if(e)e.preventDefault();
