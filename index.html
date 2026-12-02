@@ -1245,7 +1245,6 @@ window.addEventListener('online',refresh);
    var statuses=settings?settings.payload.statuses:(JSON.parse(localStorage.getItem('cc_service_statuses_v1')||'null')||DEFAULT_STATUSES);
    var values=count(jobs,statuses),signature=JSON.stringify(values);
    if(signature!==lastSignature){lastSignature=signature;paint(values)}
-   try{localStorage.setItem('cc_servisan_demo_v1',JSON.stringify(jobs));localStorage.setItem('cc_service_statuses_v1',JSON.stringify(statuses))}catch(e){}
   }catch(e){console.warn('Ringkasan Servisan belum dapat diperbarui:',e)}
   finally{busy=false}
  }
