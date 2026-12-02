@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta http-equiv="refresh" content="0;url=app.html">
 <title>Manajemen Servis | Copy Computer</title>
-<script>location.replace('app.html'+location.hash);</script>
+<script>
+(function(){
+  var target='app.html'+(window.location.hash||'');
+  window.location.replace(target);
+})();
+</script>
 <link rel="stylesheet" href="../design-system.css?v=20261130c">\n</head>
 <body>
-<p>Membuka Manajemen Servis… <a href="app.html">Lanjutkan</a></p>
+<p>Membuka Manajemen Servis… <a href="app.html#inbox">Lanjutkan</a></p>
 </body>
 </html>
