@@ -4363,3 +4363,68 @@ body{padding:0!important;position:fixed!important;inset:0!important}
 }
 </style>
 
+
+
+<style id="cctv-normal-flow-header-tabs-fix">
+/* CCTV: header lalu tab dalam alur dokumen; tidak ada tab yang mengambang di viewport */
+html,body{
+  width:100%!important;height:auto!important;min-height:100%!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:auto!important;
+}
+body{position:static!important;inset:auto!important;padding:0!important}
+#appRoot.wrap{
+  position:relative!important;inset:auto!important;
+  display:block!important;width:100%!important;height:auto!important;
+  min-height:100dvh!important;max-height:none!important;
+  margin:0 auto!important;overflow:visible!important;
+}
+#appRoot>.top{display:none!important}
+#appRoot>.cols{
+  position:relative!important;inset:auto!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:14px 18px 28px!important;
+  overflow:visible!important;overscroll-behavior: auto!important;
+  -webkit-overflow-scrolling:auto!important;
+}
+#appRoot>.cols>.main{
+  position:relative!important;display:block!important;
+  width:100%!important;max-width:1080px!important;min-width:0!important;
+  min-height:0!important;margin:0 auto!important;
+  padding-top:0!important;overflow:visible!important;
+}
+#appRoot .cctv-page-heading{
+  position:relative!important;display:flex!important;
+  align-items:center!important;gap:12px!important;
+  margin:0 auto 14px!important;padding:0!important;
+}
+#appRoot .cctv-page-icon,
+#appRoot .cctv-page-copy>span,
+#appRoot .cctv-page-copy p{display:none!important}
+#appRoot .cctv-page-copy h1{
+  display:block!important;margin:0!important;
+  color:#142f63!important;font-size:23px!important;
+  line-height:1.2!important;font-weight:800!important;
+}
+#appRoot .cctv-page-back{
+  display:grid!important;position:static!important;
+  width:44px!important;height:44px!important;flex:0 0 44px!important;
+}
+#appRoot #cctvFormTabs{
+  position:static!important;inset:auto!important;top:auto!important;left:auto!important;right:auto!important;
+  transform:none!important;z-index:auto!important;isolation:auto!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  width:100%!important;max-width:1080px!important;
+  margin:0 auto 15px!important;padding:5px!important;
+  border:1px solid #dce7f8!important;border-radius:15px!important;
+  background:#fff!important;box-shadow:0 4px 14px rgba(24,57,111,.07)!important;
+}
+#appRoot #cctvFormTabs[hidden]{display:none!important}
+@media(max-width:700px){
+  #appRoot>.cols{padding:13px 12px 24px!important}
+  #appRoot .cctv-page-heading{gap:10px!important;margin-bottom:12px!important}
+  #appRoot .cctv-page-back{width:42px!important;height:42px!important;flex-basis:42px!important}
+  #appRoot .cctv-page-copy h1{font-size:22px!important}
+  #appRoot #cctvFormTabs{margin-bottom:13px!important}
+}
+</style>
