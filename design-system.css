@@ -166,3 +166,9 @@ header .nav-icon,header .icon-btn#backBtn,header .service-back-btn{
 header .nav-icon svg,header .icon-btn#backBtn svg,header .service-back-btn svg{
  width:21px!important;height:21px!important;stroke:#fff!important;
 }
+
+/* Final layout alignment: back control precedes page/form icon */
+header .service-header .nav-icon{order:-1}
+header:has(.brand-logo) .nav-icon{order:-1}
+header:has(.brand-copy) .nav-icon{order:-1}
+header:has(.service-brand) .nav-icon{order:-1}
