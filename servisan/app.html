@@ -1233,3 +1233,39 @@ nav.tabs .tabs-in .tab:not([aria-current="page"]):not(.active):active{
  .service-form-panel .form-actions>button svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
 }
 </style>
+<style id="service-tabs-remove-blue-at-source-v6">
+/* Override legacy #appShell blue active/hover/pressed selectors at equal-or-higher specificity */
+html body #appShell nav.tabs .tabs-in>.tab,
+html body #appShell nav.tabs .tabs-in>.tab:hover,
+html body #appShell nav.tabs .tabs-in>.tab:active,
+html body #appShell nav.tabs .tabs-in>.tab:focus,
+html body #appShell nav.tabs .tabs-in>.tab:focus-visible{
+ -webkit-tap-highlight-color:transparent!important;transition:none!important;
+}
+html body #appShell nav.tabs .tabs-in>.tab[aria-current="page"],
+html body #appShell nav.tabs .tabs-in>.tab.active,
+html body #appShell nav.tabs .tabs-in>.tab[aria-current="page"]:hover,
+html body #appShell nav.tabs .tabs-in>.tab.active:hover,
+html body #appShell nav.tabs .tabs-in>.tab[aria-current="page"]:active,
+html body #appShell nav.tabs .tabs-in>.tab.active:active,
+html body #appShell nav.tabs .tabs-in>.tab[aria-current="page"]:focus,
+html body #appShell nav.tabs .tabs-in>.tab.active:focus,
+html body #appShell nav.tabs .tabs-in>.tab[aria-current="page"]:focus-visible,
+html body #appShell nav.tabs .tabs-in>.tab.active:focus-visible{
+ background:#168477!important;background-color:#168477!important;background-image:none!important;
+ color:#fff!important;border-color:#168477!important;box-shadow:0 3px 9px rgba(22,132,119,.18)!important;
+}
+html body #appShell nav.tabs .tabs-in>.tab[aria-current="page"] *,
+html body #appShell nav.tabs .tabs-in>.tab.active *{color:#fff!important}
+html body #appShell nav.tabs .tabs-in>.tab[aria-current="page"] svg,
+html body #appShell nav.tabs .tabs-in>.tab.active svg{
+ background:transparent!important;background-color:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;padding:0!important;color:#fff!important;stroke:#fff!important;
+}
+html body #appShell nav.tabs .tabs-in>.tab:not([aria-current="page"]):not(.active),
+html body #appShell nav.tabs .tabs-in>.tab:not([aria-current="page"]):not(.active):hover,
+html body #appShell nav.tabs .tabs-in>.tab:not([aria-current="page"]):not(.active):active{
+ background:#edf4ff!important;background-color:#edf4ff!important;color:#174a9c!important;border-color:#dce7ff!important;
+}
+html body #appShell nav.tabs .tabs-in>.tab:not([aria-current="page"]):not(.active) svg{color:#168477!important;stroke:#168477!important}
+</style>
