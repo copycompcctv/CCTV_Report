@@ -941,7 +941,7 @@ async function refreshServiceChatUnreadCounts(){
  }catch(e){console.error('Notifikasi chat servis:',e)}
 }
 function startServiceChatUnreadPolling(){if(serviceChatUnreadTimer)clearInterval(serviceChatUnreadTimer);serviceChatCountsInitialized=false;refreshServiceChatUnreadCounts();serviceChatUnreadTimer=setInterval(refreshServiceChatUnreadCounts,5000)}
-let serviceChatInboxRows=[],serviceChatInboxTimer=null,staffChatReturnToInbox=false;
+let serviceChatInboxRows=[],serviceChatInboxTimer=null,staffChatReturnToInbox=false,staffChatCanReply=true;
 function closeServiceChatInbox(){if(serviceChatInboxTimer){clearInterval(serviceChatInboxTimer);serviceChatInboxTimer=null}document.getElementById('staffChatInboxModal')?.remove()}
 function renderServiceChatInbox(){
  const modal=$('staffChatInboxModal');if(!modal)return;
@@ -971,20 +971,21 @@ async function openServiceChatInbox(){
  $('serviceInboxBack').addEventListener('click',()=>{closeServiceChatInbox();location.href='../'});
  $('serviceInboxRefresh').addEventListener('click',refreshServiceChatInbox);
  $('serviceInboxSearch').addEventListener('input',renderServiceChatInbox);
- modal.addEventListener('click',e=>{const button=e.target.closest('[data-inbox-ticket]');if(button){const job=jobs.find(x=>x.ticket===button.getAttribute('data-inbox-ticket'));if(job){staffChatReturnToInbox=true;openServiceChat(job.id,true)}}});
+ modal.addEventListener('click',e=>{const button=e.target.closest('[data-inbox-ticket]');if(button){const job=jobs.find(x=>x.ticket===button.getAttribute('data-inbox-ticket'));if(job){staffChatReturnToInbox=true;openServiceChat(job.id,true)}else{staffChatReturnToInbox=true;openServiceChat(button.getAttribute('data-inbox-ticket'),true)}}});
  await refreshServiceChatInbox();
  serviceChatInboxTimer=setInterval(refreshServiceChatInbox,8000);
 }
 function openServiceChat(id,fromInbox){
- const j=jobs.find(x=>String(x.id)===String(id));if(!j)return;
- staffChatReturnToInbox=!!fromInbox;staffChatTicket=j.ticket;staffChatClosed=j.status==='Sudah diambil';
+ const key=String(id),realJob=jobs.find(x=>String(x.id)===key)||jobs.find(x=>String(x.ticket)===key),inboxRow=serviceChatInboxRows.find(x=>String(x.ticket)===key),j=realJob||inboxRow;
+ if(!j)return;
+ staffChatReturnToInbox=!!fromInbox;staffChatTicket=j.ticket;staffChatCanReply=!!realJob;staffChatClosed=realJob&&realJob.status==='Sudah diambil';
  if(staffChatTimer){clearInterval(staffChatTimer);staffChatTimer=null}
  closeServiceChatInbox();
  const modal=document.createElement('div');modal.id='staffChatModal';modal.className='service-chat-page';
  modal.innerHTML='<section class="service-chat-shell"><header class="service-chat-header"><button type="button" class="service-chat-back" onclick="closeServiceChat()" aria-label="Kembali"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><div class="service-chat-heading"><b>'+esc(j.nama||'Pelanggan')+'</b><small>'+esc(j.ticket)+' · '+esc(j.jenis||'Servisan')+'</small></div><span class="service-chat-online">Chat Servis</span></header><div id="staffChatMessages" class="service-chat-messages"></div><div id="staffChatClosedNote" class="service-chat-closed" style="display:none">Servisan sudah diambil. Pelanggan tidak dapat mengirim pesan lagi.</div><div id="staffChatReply" class="service-chat-reply"><label for="staffChatName">Nama pengirim</label><select id="staffChatName"><option value="">Pilih nama Anda</option><option>Hermanto</option><option>Yazid</option><option>Admin</option></select><div class="service-chat-compose"><textarea id="staffChatInput" maxlength="2000" rows="2" placeholder="Tulis balasan..."></textarea><button type="button" id="staffChatSend" onclick="sendStaffChat()" aria-label="Kirim balasan"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg></button></div><small id="staffChatInfo"></small></div></section>';
  document.body.appendChild(modal);
  const saved=localStorage.getItem('cc_chat_staff_name')||'';if(saved)$('staffChatName').value=saved;
- if(staffChatClosed){$('staffChatReply').style.display='none';$('staffChatClosedNote').style.display='block'}
+ if(staffChatClosed){$('staffChatReply').style.display='none';$('staffChatClosedNote').style.display='block'}else if(!staffChatCanReply){$('staffChatReply').style.display='none';$('staffChatClosedNote').textContent='Percakapan lama. Data tiket servis belum tersinkron, sehingga balasan belum dapat dikirim.';$('staffChatClosedNote').style.display='block'}
  loadStaffChat();staffChatTimer=setInterval(loadStaffChat,5000);
 }
 function closeServiceChat(){
