@@ -135,3 +135,12 @@ body:has(.shell) .hero p{color:var(--cc-muted)!important}
   }
 }
 
+
+
+/* Copy Computer brand accent: active tabs across modules */
+:root{--cc-tab-active:#08bca9;--cc-tab-active-ink:#fff}
+.tab.active,.tabs .tab.active,.tabs button.active,.tabs-in .tab.active,.source-tabs button.active,
+button.tab.active,[role="tab"][aria-selected="true"]{
+ background:#08bca9!important;border-color:#08bca9!important;color:#fff!important;
+ box-shadow:0 2px 6px rgba(8,188,169,.18)!important;
+}
