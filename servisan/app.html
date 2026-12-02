@@ -1117,3 +1117,64 @@ body{background:#edf4ff!important;color:#142f63!important;padding:14px 20px 34px
  #appShell .form-actions svg{width:18px!important;height:18px!important;flex-basis:18px!important}
 }
 </style>
+
+<style id="service-cctv-final-tab-footer-fix-v4">
+/* Force the selected service tab to use the same teal tile as CCTV */
+html body #appShell nav.tabs .tab.active,
+html body #appShell nav.tabs .tab[aria-current="page"],
+html body #appRoot nav.tabs .tab.active,
+html body #appRoot nav.tabs .tab[aria-current="page"]{
+ background:#168477!important;background-color:#168477!important;
+ background-image:none!important;color:#fff!important;
+ border-color:#168477!important;
+ box-shadow:0 3px 9px rgba(22,132,119,.2)!important;
+}
+html body #appShell nav.tabs .tab.active *,
+html body #appShell nav.tabs .tab[aria-current="page"] *,
+html body #appRoot nav.tabs .tab.active *,
+html body #appRoot nav.tabs .tab[aria-current="page"] *{
+ color:#fff!important;
+}
+html body #appShell nav.tabs .tab.active svg,
+html body #appShell nav.tabs .tab[aria-current="page"] svg,
+html body #appRoot nav.tabs .tab.active svg,
+html body #appRoot nav.tabs .tab[aria-current="page"] svg{
+ background:transparent!important;background-color:transparent!important;
+ background-image:none!important;padding:0!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;
+ color:#fff!important;stroke:#fff!important;
+}
+/* Both service forms: equal 50/50 footer actions, overriding old 1:1.45 rule */
+html body #appShell .service-form-panel .actions.form-actions,
+html body #appRoot .service-form-panel .actions.form-actions{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ width:100%!important;gap:10px!important;align-items:stretch!important;
+}
+html body #appShell .service-form-panel .actions.form-actions button,
+html body #appRoot .service-form-panel .actions.form-actions button{
+ display:flex!important;width:100%!important;min-width:0!important;
+ height:48px!important;min-height:48px!important;max-height:48px!important;
+ box-sizing:border-box!important;margin:0!important;padding:8px 6px!important;
+ align-items:center!important;justify-content:center!important;
+ gap:7px!important;white-space:nowrap!important;
+}
+html body #appShell .service-form-panel .actions.form-actions button svg,
+html body #appRoot .service-form-panel .actions.form-actions button svg{
+ width:19px!important;height:19px!important;flex:0 0 19px!important;
+}
+@media(max-width:480px){
+ html body #appShell .service-form-panel .actions.form-actions,
+ html body #appRoot .service-form-panel .actions.form-actions{
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;
+ }
+ html body #appShell .service-form-panel .actions.form-actions button,
+ html body #appRoot .service-form-panel .actions.form-actions button{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  font-size:13px!important;padding:7px 3px!important;gap:5px!important;
+ }
+ html body #appShell .service-form-panel .actions.form-actions button svg,
+ html body #appRoot .service-form-panel .actions.form-actions button svg{
+  width:18px!important;height:18px!important;flex-basis:18px!important;
+ }
+}
+</style>
