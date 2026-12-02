@@ -4519,3 +4519,16 @@ body{position:static!important;inset:auto!important;padding:0!important}
 #form .form-actions [data-act="reset-form"]{background:#fff!important;color:#536477!important;border:1px solid #dfe6e2!important}
 #form .form-actions [data-act="save-report"]{background:#16845b!important;color:#fff!important;border:1px solid #16845b!important}
 </style>
+
+<style id="cctv-standalone-desktop-shell-final">
+/* Halaman CCTV mandiri di desktop: pulihkan header dan navigasi bawah milik CCTV. */
+@media screen and (min-width:761px){
+ html,body{width:100%!important;min-height:100%!important;height:auto!important;overflow-x:hidden!important;overflow-y:auto!important}
+ body{position:static!important;padding:0!important}
+ #appRoot.wrap{position:relative!important;width:100%!important;max-width:none!important;height:auto!important;min-height:100vh!important;margin:0!important;padding:0!important;overflow:visible!important}
+ #appRoot>.top{display:flex!important;position:fixed!important;inset:0 0 auto 0!important;z-index:100!important;height:76px!important;min-height:76px!important}
+ #appRoot>.tabs{display:block!important;position:fixed!important;inset:auto 0 0 0!important;z-index:100!important;height:76px!important}
+ #appRoot>.cols{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding:94px 24px 104px!important;overflow:visible!important}
+ #appRoot>.cols>.main{width:100%!important;max-width:1180px!important;margin:0 auto!important}
+}
+</style>
