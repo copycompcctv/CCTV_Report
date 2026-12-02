@@ -2036,7 +2036,7 @@ function render(){
    +r.sections.map(function(sec,index){return sectionHTML(sec,index)}).join('')
    +'<div class="stack form-note pin-note"><label class="field-label" for="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5.5 4 4L9 19l-5 1 1-5 9.5-9.5Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m12.5 7.5 4 4M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Catatan</label><textarea id="note" data-f="note" rows="2" placeholder="Masukkan catatan...">'+esc(r.note||'')+'</textarea></div>'
    +'</div>'
-   +'<div class="form-actions"><button type="button" class="btn ghost" data-act="reset-form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset</span></button><button type="button" class="btn save-report-btn" data-act="save-report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h14l3 3v15H3V3h1Zm3 0v7h10V3M7 21v-8h10v8" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 3h6v5H9z" fill="#fff"/></svg><span>Simpan Laporan</span></button></div>';
+   +'<div class="form-actions"><button type="button" class="btn ghost" data-act="reset-form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.6 6.4M3 4v7h7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset</span></button><button type="button" class="btn save-report-btn" data-act="save-report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h14l3 3v15H3V3h1Zm3 0v7h10V3M7 21v-8h10v8" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><path d="M9 3h6v5H9z" fill="#fff"/></svg><span>Simpan</span></button></div>';
   if(isReadOnly){
     var banner=document.createElement('div');banner.className='card';banner.style.cssText='border-color:#0b7895;background:#eef8fb;color:#075b73';
     banner.innerHTML='<strong>Mode lihat laporan</strong><div class="hint">Laporan tersimpan ditampilkan hanya untuk dibaca. Data tidak bisa diubah dari tampilan ini.</div><button type="button" class="btn ghost" data-act="view" data-v="riwayat">Kembali ke riwayat</button>';
@@ -4475,12 +4475,11 @@ body{position:static!important;inset:auto!important;padding:0!important}
 </style>
 
 <style id="cc-cctv-form-control-standard">
-@media(min-width:521px){
  .top .hbtns{display:contents!important}
  .top #backBtn{order:0}
  .top .brand{order:1}
  .top #logoutBtn,.top #installBtn{order:2}
-}
+
 #form .form-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
 #form .form-actions>*{width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;box-sizing:border-box!important}
 #form .form-actions [data-act="reset-form"]{background:#fff!important;color:#536477!important;border:1px solid #dfe6e2!important}
