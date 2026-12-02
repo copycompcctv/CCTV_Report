@@ -618,7 +618,30 @@ body.cc-tech-zone-page #techZone .tz-grid .tz-card .tz-action{align-self:center!
   border:1px solid #e4eaf3!important;border-radius:0!important
  }
 }
-</style></head>
+</style>
+<style id="cc-tech-zone-footer-match-dashboard-exact">
+/* Sama persis dengan footer dashboard desktop */
+@media screen and (min-width:761px){
+ body.cc-tech-zone-page .cc-bottom-nav{
+  display:grid!important;position:fixed!important;z-index:1000!important;
+  left:50%!important;right:auto!important;bottom:10px!important;
+  transform:translateX(-50%)!important;
+  width:min(840px,calc(100% - 32px))!important;max-width:840px!important;
+  min-height:64px!important;padding:7px 14px!important;
+  box-sizing:border-box!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;
+  border:1px solid #e4eaf3!important;border-radius:15px!important;
+  background:rgba(255,255,255,.97)!important;
+  box-shadow:0 8px 24px rgba(27,55,96,.10)!important;
+  backdrop-filter:blur(12px)!important;
+ }
+ body.cc-tech-zone-page .cc-bottom-nav a{min-height:48px!important;gap:3px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+ body.cc-tech-zone-page .cc-bottom-nav svg{width:21px!important;height:21px!important}
+ body.cc-tech-zone-page .cc-bottom-nav span{font-size:10px!important;line-height:1.2!important}
+ body.cc-tech-zone-page .cc-bottom-nav .is-active{color:#123fc4!important}
+}
+</style>
+</head>
 <body class="app-booting login-view">
 <main>
 <section class="welcome-brand" aria-label="Identitas Copy Computer">
