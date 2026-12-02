@@ -437,6 +437,24 @@ body.app-menu-view #menuPanel>.menu>.module .symbol svg{overflow:visible}
 body.app-menu-view .cc-coco-mark{background:#fff!important;border-radius:50%!important;box-shadow:0 8px 20px rgba(22,55,110,.10)!important}
 body.app-menu-view .cc-coco-mark svg{width:34px!important;height:34px!important;display:block}
 @media(max-width:760px){body.app-menu-view .cc-coco-mark svg{width:28px!important;height:28px!important}}
+</style><style id="cc-dashboard-servisan-summary-v1">
+.cc-service-summary{margin-top:13px;padding-top:12px;border-top:1px solid #e6edf7}
+.cc-service-summary-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+.cc-service-summary-heading>span{color:#71839d;font-size:9px;font-weight:850;letter-spacing:1.25px}
+.cc-service-summary-heading>small{display:flex;align-items:center;gap:5px;color:#71839d;font-size:9px;font-weight:650}
+.cc-service-summary-heading i{width:6px;height:6px;border-radius:50%;background:#16a36a;box-shadow:0 0 0 3px rgba(22,163,106,.12)}
+.cc-service-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cc-service-metric{display:flex;align-items:center;gap:10px;min-width:0;min-height:68px;padding:10px 11px;border:1px solid #e2eaf4;border-radius:12px;background:linear-gradient(145deg,#fff 0%,#f8fbff 100%);box-shadow:0 3px 10px rgba(24,57,111,.045);animation:ccServiceMetricIn .38s ease both}
+.cc-service-metric:nth-child(2){animation-delay:.045s}.cc-service-metric:nth-child(3){animation-delay:.09s}.cc-service-metric:nth-child(4){animation-delay:.135s}
+.cc-service-metric-icon{width:34px;height:34px;min-width:34px;display:grid;place-items:center;border-radius:10px;background:#e0f3ed;color:#128b7e}
+.cc-service-metric-icon svg{width:19px;height:19px;display:block}
+.cc-service-metric-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cc-service-metric-copy small{color:#657892;font-size:10px;font-weight:650;line-height:1.2}
+.cc-service-metric-copy strong{color:#173365;font-size:20px;font-weight:850;line-height:1.05;font-variant-numeric:tabular-nums;transition:transform .22s ease,color .22s ease}
+.cc-service-metric.is-updating .cc-service-metric-copy strong{color:#128b7e;transform:translateY(-1px)}
+@keyframes ccServiceMetricIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.cc-service-summary{margin-top:11px;padding-top:10px}.cc-service-summary-grid{gap:7px}.cc-service-metric{min-height:66px;padding:9px 9px;gap:8px;border-radius:11px}.cc-service-metric-icon{width:32px;height:32px;min-width:32px}.cc-service-metric-copy small{font-size:10px}.cc-service-metric-copy strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.cc-service-metric{animation:none!important}.cc-service-metric-copy strong{transition:none!important}}
 </style></head>
 <body class="app-booting login-view">
 <main>
@@ -483,6 +501,15 @@ body.app-menu-view .cc-coco-mark svg{width:34px!important;height:34px!important;
 <div class="cc-summary-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5h8v2M3 12h18"/></svg><strong>5 Menu</strong><small>Operasional</small></div>
 <div class="cc-summary-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg><strong>3 Tools</strong><small>Teknis</small></div>
 <div class="cc-summary-stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M5.6 5.6 7 7M3 12h2M5.6 18.4 7 17M12 19v2M18.4 18.4 17 17M19 12h2M18.4 5.6 17 7"/><circle cx="12" cy="12" r="5"/></svg><strong>4 Fitur</strong><small>Tech Zone</small></div>
+</div>
+<div class="cc-service-summary" aria-label="Ringkasan status servisan">
+  <div class="cc-service-summary-heading"><span>STATUS SERVISAN</span><small><i></i> Data realtime</small></div>
+  <div class="cc-service-summary-grid" id="ccServiceSummary" aria-live="polite">
+    <div class="cc-service-metric" data-metric="total"><span class="cc-service-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h3"/></svg></span><span class="cc-service-metric-copy"><small>Total Masuk</small><strong data-count="total">0</strong></span></div>
+    <div class="cc-service-metric" data-metric="wait"><span class="cc-service-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="cc-service-metric-copy"><small>Menunggu</small><strong data-count="wait">0</strong></span></div>
+    <div class="cc-service-metric" data-metric="work"><span class="cc-service-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a5 5 0 0 0-6.7 6.7L3 18l3 3 4.8-4.8a5 5 0 0 0 6.7-6.7L14 13l-3-3z"/></svg></span><span class="cc-service-metric-copy"><small>Dikerjakan</small><strong data-count="work">0</strong></span></div>
+    <div class="cc-service-metric" data-metric="done"><span class="cc-service-metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg></span><span class="cc-service-metric-copy"><small>Siap Diambil</small><strong data-count="done">0</strong></span></div>
+  </div>
 </div></article>
 <article class="cc-home-panel"><div class="cc-panel-heading"><div class="cc-panel-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4M17 2v4M3 9h18"/></svg>Jadwal Hari Ini</div><a href="./jadwal.html?view=upcoming#history">Lihat semua ›</a></div><div id="ccTodayAgenda" class="cc-agenda-items" aria-live="polite"><div class="cc-agenda-loading">Memuat jadwal hari ini…</div></div></article>
 </section>
@@ -1172,7 +1199,71 @@ window.addEventListener('online',refresh);
  window.addEventListener('message',function(ev){if(ev.origin!==location.origin)return;if(ev.data&&ev.data.type==='cc-dashboard-home')goHome();if(ev.data&&ev.data.type==='cc-dashboard-auth-required'){console.warn('CCTV belum menerima sesi aplikasi; dashboard tetap aktif.')}});
 })();
 </script>
-</body>
+<script id="cc-dashboard-servisan-summary-data-v1">
+(function(){
+ 'use strict';
+ var root=document.getElementById('ccServiceSummary');
+ if(!root)return;
+ var client=window.CC_TechSupabase,channel=null,busy=false,lastSignature='',current={total:0,wait:0,work:0,done:0};
+ var DEFAULT_STATUSES=['Menunggu pemeriksaan','Sedang dikerjakan'];
+ function readLocal(){
+  try{
+   var jobs=JSON.parse(localStorage.getItem('cc_servisan_demo_v1')||'[]');
+   var statuses=JSON.parse(localStorage.getItem('cc_service_statuses_v1')||'null')||DEFAULT_STATUSES;
+   paint(count(jobs,statuses));
+  }catch(e){}
+ }
+ function count(jobs,statuses){
+  jobs=Array.isArray(jobs)?jobs:[];
+  statuses=Array.isArray(statuses)&&statuses.length?statuses:DEFAULT_STATUSES;
+  return {total:jobs.length,wait:jobs.filter(function(j){return j.status===statuses[0]}).length,work:jobs.filter(function(j){return j.status===statuses[1]}).length,done:jobs.filter(function(j){return /siap diambil/i.test(String(j.status||''))}).length};
+ }
+ function animateValue(node,to){
+  var from=Number(node.textContent)||0,toValue=Number(to)||0;
+  if(from===toValue)return;
+  var start=performance.now(),duration=420,card=node.closest('.cc-service-metric');
+  card.classList.add('is-updating');
+  function frame(now){
+   var p=Math.min(1,(now-start)/duration),eased=1-Math.pow(1-p,3);
+   node.textContent=String(Math.round(from+(toValue-from)*eased));
+   if(p<1)requestAnimationFrame(frame);else{node.textContent=String(toValue);card.classList.remove('is-updating')}
+  }
+  requestAnimationFrame(frame);
+ }
+ function paint(values){
+  current=values;
+  Object.keys(values).forEach(function(key){var node=root.querySelector('[data-count="'+key+'"]');if(node)animateValue(node,values[key])});
+ }
+ async function refresh(){
+  if(busy||!client||!navigator.onLine)return;
+  busy=true;
+  try{
+   var result=await client.from('service_records').select('record_type,payload').in('record_type',['service','service_settings']);
+   if(result.error)throw result.error;
+   var rows=result.data||[],jobs=rows.filter(function(r){return r.record_type==='service'&&r.payload}).map(function(r){return r.payload});
+   var settings=rows.find(function(r){return r.record_type==='service_settings'&&r.payload&&Array.isArray(r.payload.statuses)});
+   var statuses=settings?settings.payload.statuses:(JSON.parse(localStorage.getItem('cc_service_statuses_v1')||'null')||DEFAULT_STATUSES);
+   var values=count(jobs,statuses),signature=JSON.stringify(values);
+   if(signature!==lastSignature){lastSignature=signature;paint(values)}
+   try{localStorage.setItem('cc_servisan_demo_v1',JSON.stringify(jobs));localStorage.setItem('cc_service_statuses_v1',JSON.stringify(statuses))}catch(e){}
+  }catch(e){console.warn('Ringkasan Servisan belum dapat diperbarui:',e)}
+  finally{busy=false}
+ }
+ function start(){
+  if(!client)return;
+  refresh();
+  if(!channel)channel=client.channel('cc-dashboard-servisan-summary').on('postgres_changes',{event:'*',schema:'public',table:'service_records'},refresh).subscribe();
+ }
+ readLocal();
+ var menu=document.getElementById('menuPanel');
+ if(menu){
+  new MutationObserver(function(){if(!menu.hidden)start()}).observe(menu,{attributes:true,attributeFilter:['hidden']});
+  if(!menu.hidden)start();
+ }
+ window.addEventListener('focus',refresh);
+ window.addEventListener('online',refresh);
+})();
+</script></body>
 </html>
 
 
