@@ -10,9 +10,9 @@
 :root{color-scheme:dark;--navy:#061735;--panel:#0a2452;--cyan:#55dcff;--brown:#9b603c;--cream:#f7e6d4;--muted:#9bb8d7}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#061735;color:#eef8ff}
-body{min-height:100vh;min-height:100svh;background:radial-gradient(ellipse at 12% 0%,rgba(20,107,183,.30),transparent 42%),radial-gradient(ellipse at 90% 18%,rgba(139,77,43,.24),transparent 38%),linear-gradient(145deg,#06142f,#071d43 58%,#081832);padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+body{height:100%;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 12% 0%,rgba(20,107,183,.30),transparent 42%),radial-gradient(ellipse at 90% 18%,rgba(139,77,43,.24),transparent 38%),linear-gradient(145deg,#06142f,#071d43 58%,#081832);padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
 button,textarea{font:inherit}
-.shell{width:min(900px,100%);margin:0 auto;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:14px 0 12px}
+.shell{width:min(900px,100%);height:100vh;height:100svh;min-height:0;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;padding:14px 0 12px}
 .topbar{display:flex;align-items:center;gap:12px;padding:4px 2px 16px}
 .back{width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(112,193,255,.25);border-radius:13px;background:rgba(6,34,78,.8);color:#dff7ff;text-decoration:none;font-size:23px;flex:none}
 .brandmark{width:56px;height:56px;display:grid;place-items:center;flex:none;border-radius:50%;background:transparent;border:0;box-shadow:none}
@@ -30,7 +30,7 @@ button,textarea{font:inherit}
 .quick{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 12px;scrollbar-width:none}
 .quick::-webkit-scrollbar{display:none}
 .quick button{flex:none;border:1px solid rgba(105,191,242,.28);border-radius:999px;background:rgba(9,43,91,.75);color:#c8eaff;padding:9px 12px;font-size:11px;font-weight:650;cursor:pointer}
-.chat{flex:1;min-height:280px;display:flex;flex-direction:column;gap:13px;padding:14px 3px 18px;overflow:auto}
+.chat{flex:1;min-height:0;display:flex;flex-direction:column;gap:13px;padding:14px 3px 18px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto}
 .msg{display:flex;gap:9px;align-items:flex-start;max-width:91%}
 .msg.user{align-self:flex-end;flex-direction:row-reverse}
 .avatar{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#1b8ebd,#1550a0);color:#fff;border:1px solid rgba(97,217,255,.4);font-size:12px;font-weight:900}
