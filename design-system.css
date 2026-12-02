@@ -144,3 +144,25 @@ button.tab.active,[role="tab"][aria-selected="true"]{
  background:#08bca9!important;border-color:#08bca9!important;color:#fff!important;
  box-shadow:0 2px 6px rgba(8,188,169,.18)!important;
 }
+
+
+/* Copy Computer UI standard: selected tabs cyan, unselected tabs white */
+:root{--cc-tab-active:#08BCA9}
+.tab,.tabs .tab,.tabs-in .tab,.source-tabs button,.service-tab{
+ background:#fff!important;color:#536477!important;border:1px solid #e2e8ee!important;
+}
+.tab.active,.tabs .tab.active,.tabs-in .tab.active,.source-tabs button.active,
+button.tab.active,[role="tab"][aria-selected="true"],.service-tab.active{
+ background:#08BCA9!important;border-color:#08BCA9!important;color:#fff!important;
+ box-shadow:0 2px 6px rgba(8,188,169,.16)!important;
+}
+/* Standard back control: blue square, white arrow */
+header .nav-icon,header .icon-btn#backBtn,header .service-back-btn{
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ flex:0 0 44px!important;padding:0!important;border:1px solid #1642c5!important;
+ border-radius:12px!important;background:#1642c5!important;color:#fff!important;
+ display:inline-grid!important;place-items:center!important;
+}
+header .nav-icon svg,header .icon-btn#backBtn svg,header .service-back-btn svg{
+ width:21px!important;height:21px!important;stroke:#fff!important;
+}
