@@ -563,6 +563,7 @@ body{padding:14px 20px 112px!important}
 <main class="wrap" id="appShell" style="display:none">
 <header class="top service-page-header">
 <button type="button" class="icon-btn service-back-btn" onclick="if(history.length>1)history.back();else location.href='../'" aria-label="Kembali" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<span class="service-page-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="16" height="21" rx="2.5" stroke="#1642c5" stroke-width="2.1"/><path d="M10 11h7M10 15h7M10 19h4" stroke="#1642c5" stroke-width="2"/><path d="m18 23 7.5-7.5 3 3L21 26l-4 1z" fill="#00bfae" stroke="#00bfae" stroke-width="1.2"/><path d="m23.5 17.5 3 3" stroke="#fff" stroke-width="1.2"/></svg></span>
 <div class="service-page-title"><h1>Form Servis</h1><p>Terima dan kelola perbaikan perangkat pelanggan</p></div>
 <button type="button" class="icon-btn notify-btn service-notify-btn" id="servicePushButton" onclick="enableServiceChatNotifications()" aria-label="Aktifkan notifikasi chat" title="Aktifkan notifikasi chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></button>
 </header>
@@ -982,4 +983,33 @@ body{background:#edf4ff!important;color:#142f63!important;padding:14px 20px 34px
 #appShell .reset-action svg,#appShell .save-action svg{width:21px!important;height:21px!important;flex:none!important}
 @media(max-width:700px){body{padding:10px 12px 28px!important}#appShell.wrap{gap:12px!important}#appShell .service-page-header{min-height:70px!important;padding:8px 10px!important;gap:10px!important;border-radius:15px!important}#appShell .service-back-btn,#appShell .service-notify-btn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}#appShell .service-page-title h1{font-size:21px!important}#appShell .service-page-title p{font-size:11px!important}#appShell .tabs{padding:4px!important}#appShell .tabs-in{gap:5px!important}#appShell .tab{min-height:46px!important;font-size:12px!important;gap:5px!important;padding:7px 4px!important}#appShell .tab svg{width:17px!important;height:17px!important;flex-basis:17px!important}#appShell .service-form-panel,#appShell #historyView>.panel,#appShell #settingsView{padding:14px!important;border-radius:15px!important}#appShell .service-form-panel h2{font-size:18px!important}#appShell .field label{font-size:13px!important}#appShell input,#appShell textarea,#appShell select{min-height:44px!important;font-size:14px!important;padding:9px 11px!important}#appShell .actions,#appShell .service-form-panel .form-actions{gap:8px!important}#appShell .actions button,#appShell .service-form-panel .form-actions button{min-height:46px!important;font-size:14px!important}}
 @media(max-width:380px){#appShell .service-page-title h1{font-size:19px!important}#appShell .service-page-header{gap:8px!important}#appShell .tab{font-size:11px!important}}
+</style>
+<style id="service-cctv-heading-tabs-match-v2">
+#appShell .service-page-header{gap:12px!important;min-height:88px!important;padding:10px 14px!important}
+#appShell .service-back-btn{order:0!important;flex:0 0 44px!important}
+#appShell .service-page-icon{order:1!important;display:grid!important;place-items:center!important;width:58px!important;height:58px!important;flex:0 0 58px!important;border-radius:19px!important;background:#e1f4ed!important;box-shadow:none!important}
+#appShell .service-page-icon svg{display:block!important;width:36px!important;height:36px!important}
+#appShell .service-page-title{order:2!important;flex:1 1 auto!important;min-width:0!important}
+#appShell .service-page-title h1{font-size:clamp(22px,2.5vw,29px)!important;line-height:1.2!important;font-weight:800!important;letter-spacing:-.035em!important}
+#appShell .service-page-title p{font-size:14px!important;line-height:1.4!important;margin-top:4px!important}
+#appShell .service-notify-btn{order:3!important;flex:0 0 44px!important;margin-left:auto!important}
+#appShell .tab[aria-current="page"]{background:#168477!important;color:#fff!important;box-shadow:0 3px 9px rgba(22,132,119,.2)!important}
+#appShell .tab[aria-current="page"] svg{background:rgba(255,255,255,.18)!important;color:#fff!important;stroke:#fff!important}
+#appShell .tab[aria-current="page"] strong,#appShell .tab[aria-current="page"] span,#appShell .tab[aria-current="page"] i{color:#fff!important}
+@media(max-width:700px){
+#appShell .service-page-header{min-height:88px!important;padding:9px 10px!important;gap:9px!important}
+#appShell .service-back-btn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}
+#appShell .service-page-icon{width:49px!important;height:49px!important;flex-basis:49px!important;border-radius:16px!important}
+#appShell .service-page-icon svg{width:31px!important;height:31px!important}
+#appShell .service-page-title h1{font-size:22px!important;line-height:1.2!important}
+#appShell .service-page-title p{font-size:12px!important;line-height:1.35!important;margin-top:4px!important}
+#appShell .service-notify-btn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}
+}
+@media(max-width:390px){
+#appShell .service-page-header{gap:7px!important;padding-left:8px!important;padding-right:8px!important}
+#appShell .service-page-icon{width:45px!important;height:45px!important;flex-basis:45px!important}
+#appShell .service-page-icon svg{width:28px!important;height:28px!important}
+#appShell .service-page-title h1{font-size:20px!important}
+#appShell .service-page-title p{font-size:11px!important}
+}
 </style>
