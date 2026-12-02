@@ -1142,7 +1142,27 @@ function render(){let q=$('search').value.toLowerCase(),f=$('filter').value;let 
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 updateDeviceFields();renderStatusFilter();render();restoreServiceSession();
 setTimeout(syncServicePushButtonState,1200);
-</script></body></html>
+</script>
+<style id="cc-unified-control-dimensions-v7">
+/* Shared module alignment: tabs 46px; form Reset/Save 48px */
+html body #appShell nav.tabs .tabs-in>.tab,
+html body #appRoot nav.tabs .tabs-in>.tab{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;gap:7px!important;line-height:1.15!important;
+}
+html body #appShell nav.tabs .tabs-in>.tab svg,
+html body #appRoot nav.tabs .tabs-in>.tab svg{display:block!important;flex:0 0 18px!important}
+html body #appShell .service-form-panel .form-actions>button,
+html body #appRoot .service-form-panel .form-actions>button{
+  height:48px!important;min-height:48px!important;max-height:48px!important;
+  box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;gap:7px!important;line-height:1.15!important;padding:6px 8px!important;
+}
+html body #appShell .service-form-panel .form-actions>button svg,
+html body #appRoot .service-form-panel .form-actions>button svg{display:block!important;flex:0 0 18px!important}
+</style>
+</body></html>
 <style id="service-cctv-unified-theme-v1">
 body{background:#edf4ff!important;color:#142f63!important;padding:14px 20px 34px!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
 #appShell.wrap{max-width:1120px!important;gap:14px!important}
