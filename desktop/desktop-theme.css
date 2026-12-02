@@ -40,3 +40,10 @@ body[data-copy-computer-desktop] .desktop-tool-module .symbol{font-size:36px!imp
 body[data-copy-computer-desktop] .desktop-tool-module h2{font-size:15px!important}
 body[data-copy-computer-desktop] .cc-desktop-back{margin:0 0 20px;padding:11px 16px;border:1px solid rgba(18,216,232,.35);border-radius:12px;background:#102944;color:#dff8ff;font:600 14px "Segoe UI",sans-serif;cursor:pointer}
 body[data-copy-computer-desktop] #techZone[hidden],body[data-copy-computer-desktop] .cc-tool-group[hidden]{display:none!important}
+
+/* Unified desktop content width: dashboard and every embedded menu page */
+@media screen and (min-width:761px){
+ body[data-copy-computer-desktop] main{width:min(820px,calc(100% - 32px))!important;max-width:820px!important}
+ body[data-copy-computer-desktop] .welcome-brand{max-width:820px!important}
+ body[data-copy-computer-desktop] .menu-toolbar{right:max(16px,calc((100vw - 820px)/2 + 16px))!important}
+}
