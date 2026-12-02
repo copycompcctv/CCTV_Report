@@ -238,10 +238,10 @@ header .nav-icon:active{background:#1768e8!important;border-color:#1768e8!import
 }
 </style>
 </head><body>
-<header>
-<img class="brand-logo" src="logo-copy-computer.PNG" alt="Copy Computer">
-<div class="brand-copy"><strong>COPY COMPUTER</strong><small>Operasional Teknisi</small></div>
-<a class="nav-icon" href="./" aria-label="Kembali ke menu utama" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></a>
+<header class="attendance-page-header">
+<a class="nav-icon" href="./" aria-label="Kembali ke menu utama" title="Kembali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg></a>
+<span class="attendance-header-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h3m-3 4h8m-2-5 1.5 1.5L18 11"/></svg></span>
+<div class="attendance-header-copy"><strong>Absensi Teknisi</strong><small>Catat waktu kedatangan dan kepulangan teknisi</small></div>
 </header>
 <main class="wrap">
 <nav class="tabs" aria-label="Menu halaman"><a class="tab active" id="tabForm" href="#absensi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/></svg>Absensi</a><a class="tab" id="tabHistory" href="#history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</a></nav>
@@ -457,5 +457,39 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPag
   text-align:center!important;gap:7px!important;line-height:1.15!important;padding:6px 8px!important;
 }
 .form-actions>button svg{display:block!important;flex:0 0 19px!important}
+</style>
+<style id="attendance-page-standard-840">
+body{background:#f1f5fb!important;color:#10265a!important;padding:16px 22px 34px!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important}
+header.attendance-page-header{box-sizing:border-box!important;width:min(840px,100%)!important;max-width:840px!important;min-height:82px!important;margin:0 auto 14px!important;padding:12px 16px!important;display:flex!important;align-items:center!important;gap:12px!important;background:#fff!important;border:1px solid #dce7ff!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(24,78,160,.045)!important}
+header.attendance-page-header .nav-icon{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex:0 0 44px!important;padding:0!important;display:grid!important;place-items:center!important;border:1px solid #1642c5!important;border-radius:12px!important;background:#1642c5!important;color:#fff!important}
+header.attendance-page-header .nav-icon svg{width:21px!important;height:21px!important;stroke:#fff!important}
+.attendance-header-icon{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border-radius:13px;background:#edf4ff;color:#1768e8}
+.attendance-header-icon svg{width:26px;height:26px;stroke:currentColor}
+.attendance-header-copy{min-width:0;display:flex;flex-direction:column;gap:3px}
+.attendance-header-copy strong{font-size:23px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#10265a}
+.attendance-header-copy small{font-size:13px;line-height:1.35;font-weight:500;color:#6879a0}
+main.wrap{box-sizing:border-box!important;width:min(840px,100%)!important;max-width:840px!important;margin:14px auto 0!important;padding:0!important;display:grid!important;gap:12px!important}
+main.wrap>.tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:8px!important;margin:0 0 2px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+main.wrap>.tabs>.tab{width:100%!important;height:46px!important;min-height:46px!important;max-height:46px!important;margin:0!important;padding:5px 8px!important;border-radius:9px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;font-size:14px!important;font-weight:650!important;line-height:1.15!important}
+main.wrap>.tabs>.tab svg{width:18px!important;height:18px!important;flex:0 0 18px!important}
+#attendanceView>.panel{box-sizing:border-box!important;width:100%!important;margin:0 0 12px!important;padding:16px!important;border:1px solid #dce7ff!important;border-radius:12px!important;box-shadow:0 4px 16px rgba(24,78,160,.045)!important}
+#attendanceView h1{font-size:20px!important;line-height:1.25!important;margin:0 0 12px!important;gap:8px!important}
+#attendanceView h1 svg{width:23px!important;height:23px!important}
+#attendanceView h2{font-size:16px!important;line-height:1.25!important;margin:0 0 10px!important}
+#attendanceView label{font-size:13px!important;font-weight:650!important;margin:0 0 5px!important}
+#attendanceView input:not([type=checkbox]):not([type=radio]):not([type=hidden]),#attendanceView select,#attendanceView textarea{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:44px!important;padding:10px 12px!important;border-radius:9px!important;font-size:15px!important;line-height:1.4!important}
+#attendanceView .field{margin-bottom:10px!important}
+#attendanceView .notice{font-size:13px!important;line-height:1.45!important;margin:9px 0 12px!important;padding:10px 12px!important;border-radius:9px!important}
+#attendanceCards{gap:10px!important}
+#attendanceCards .person{padding:14px!important;border-radius:12px!important}
+#attendanceCards .person-name{font-size:16px!important}
+#attendanceCards .person-sub{font-size:12px!important}
+#attendanceView .history-detail,#attendanceView .history-compact{border-radius:10px!important}
+#attendanceCards .punches{gap:24px!important;padding:12px 4px 16px!important}
+#attendanceCards .punch{width:112px!important;height:112px!important;min-height:112px!important;flex:0 0 112px!important;border-radius:50%!important}
+#attendanceCards .punch.done{border-color:#9de8df!important;background:radial-gradient(circle at 36% 27%,#8ce9dc 0%,#36c9b8 43%,#129b91 78%,#08756f 100%)!important;box-shadow:inset 0 5px 8px rgba(255,255,255,.55),inset 0 -7px 9px rgba(0,70,65,.24),0 5px 0 #08756f,0 9px 14px rgba(12,130,120,.18)!important}
+#attendanceCards .punch:disabled:not(.done){filter:grayscale(.45)!important;opacity:.62!important}
+@media(max-width:760px){body{padding:10px 12px 28px!important}header.attendance-page-header{min-height:70px!important;padding:8px 10px!important;gap:9px!important;border-radius:12px!important}header.attendance-page-header .nav-icon{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}.attendance-header-icon{width:44px;height:44px;flex-basis:44px;border-radius:11px}.attendance-header-icon svg{width:23px;height:23px}.attendance-header-copy strong{font-size:18px}.attendance-header-copy small{font-size:12px}main.wrap{width:100%!important;max-width:840px!important;margin:12px auto 0!important}#attendanceView>.panel{padding:12px!important}#attendanceCards .punches{gap:20px!important}#attendanceCards .punch{width:106px!important;height:106px!important;min-height:106px!important;flex-basis:106px!important}}
+@media(max-width:420px){main.wrap>.tabs{gap:7px!important}main.wrap>.tabs>.tab{font-size:12px!important;padding:5px 4px!important}#attendanceCards .punches{gap:16px!important}#attendanceCards .punch{width:98px!important;height:98px!important;min-height:98px!important;flex-basis:98px!important}}
 </style>
 </body></html>
