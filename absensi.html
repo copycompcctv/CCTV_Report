@@ -560,4 +560,9 @@ main.wrap>.tabs>.tab svg{width:18px!important;height:18px!important;flex:0 0 18p
  #attendanceCards.attendance-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
 }
 </style>
+
+<style id="fix-attendance-history-hidden-panels">
+/* Atribut hidden harus menang atas aturan display layout panel absensi */
+#attendanceView>.panel[hidden]{display:none!important}
+</style>
 </body></html>
