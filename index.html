@@ -1762,6 +1762,63 @@ window.addEventListener('online',refresh);
  window.CC_activateGalleryPage=activate;
  window.CC_loadDashboardGallery=load;
 })();
+</script><script id="cc-gallery-recovery-bridge">
+(function(){
+ 'use strict';
+ var timer=null,slideTimer=null;
+ function el(id){return document.getElementById(id)}
+ function openPage(){
+  var main=document.querySelector('body>main')||document.querySelector('main'),wrap=el('ccGalleryStandalone');
+  if(!main||!wrap)return false;
+  if(wrap.parentElement!==main)main.appendChild(wrap);
+  document.body.classList.add('cc-gallery-page');
+  var more=el('ccMoreModulesContent');if(more)more.hidden=true;
+  var nav=document.querySelector('.cc-bottom-nav');
+  if(nav){nav.hidden=false;nav.querySelectorAll('a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('aria-label')==='Galeri')})}
+  return true;
+ }
+ window.CC_activateGalleryPage=openPage;
+ function closePage(){
+  document.body.classList.remove('cc-gallery-page');
+  var more=el('ccMoreModulesContent');if(more)more.hidden=false;
+  var nav=document.querySelector('.cc-bottom-nav');
+  if(nav){nav.querySelectorAll('a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('aria-label')==='Beranda')})}
+  history.replaceState(null,'',location.pathname+location.hash);
+ }
+ function draw(rows,db){
+  var track=el('ccGalleryTrack');if(!track)return;
+  var items=(rows||[]).filter(function(x){return x.is_active!==false});
+  if(!items.length){track.innerHTML='<div class="cc-gallery-empty">Belum ada gambar aktif di Galeri.</div>';return}
+  track.innerHTML=items.map(function(x){var u=db.storage.from('dashboard-gallery').getPublicUrl(x.storage_path).data.publicUrl;return '<button class="cc-gallery-item" type="button" data-gallery-bridge-preview="'+String(x.id).replace(/["&<>]/g,'')+'"><img loading="lazy" src="'+u.replace(/"/g,'%22')+'" alt="Foto Galeri"><span>'+(x.title||x.category||'Copy Computer')+'</span></button>'}).join('');
+  if(slideTimer)clearInterval(slideTimer);
+  slideTimer=setInterval(function(){var first=track.firstElementChild;if(!first||items.length<2)return;var step=first.getBoundingClientRect().width+10;if(track.scrollLeft+track.clientWidth>=track.scrollWidth-8)track.scrollTo({left:0,behavior:'smooth'});else track.scrollBy({left:step,behavior:'smooth'})},5000);
+ }
+ async function refresh(){
+  var db=window.CC_TechSupabase,track=el('ccGalleryTrack');if(!db||!track)return;
+  try{
+   var res=await db.from('dashboard_gallery').select('id,title,category,storage_path,is_active,sort_order,created_at').order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+   if(res.error)throw res.error;
+   draw(res.data||[],db);
+  }catch(err){track.innerHTML='<div class="cc-gallery-empty">Galeri gagal dimuat: '+String(err.message||err)+'</div>';console.error('Gallery recovery:',err)}
+ }
+ document.addEventListener('click',function(e){
+  var link=e.target&&e.target.closest?e.target.closest('a[aria-label="Galeri"],a[href*="view=gallery"],.cc-gallery-heading a'):null;
+  if(link){e.preventDefault();e.stopImmediatePropagation();history.replaceState(null,'',location.pathname+'?view=gallery');openPage();refresh();return}
+  var back=e.target&&e.target.closest?e.target.closest('.cc-gallery-back,.cc-bottom-nav a[aria-label="Beranda"]'):null;
+  if(back&&document.body.classList.contains('cc-gallery-page')){e.preventDefault();e.stopImmediatePropagation();closePage()}
+  var preview=e.target&&e.target.closest?e.target.closest('[data-gallery-bridge-preview]'):null;
+  if(preview){var db=window.CC_TechSupabase;var rowId=preview.getAttribute('data-gallery-bridge-preview');var img=preview.querySelector('img');var modal=el('ccGalleryLightbox'),large=el('ccGalleryLightboxImage');if(img&&modal&&large){large.src=img.src;modal.classList.add('is-open')}}
+ },true);
+ function tick(){
+  if(document.body.classList.contains('app-menu-view')){
+   if(location.search.indexOf('view=gallery')!==-1){openPage();refresh()}
+   else if(!document.body.classList.contains('cc-gallery-page'))refresh();
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick,{once:true});else tick();
+ timer=setInterval(tick,4000);
+ window.addEventListener('focus',refresh);
+})();
 </script></body>
 </html>
 
