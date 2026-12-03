@@ -1765,7 +1765,7 @@ window.addEventListener('online',refresh);
 </script><script id="cc-gallery-recovery-bridge">
 (function(){
  'use strict';
- var timer=null,slideTimer=null;
+ var timer=null,slideTimer=null,lastSignature='';
  function el(id){return document.getElementById(id)}
  function openPage(){
   var main=document.querySelector('body>main')||document.querySelector('main'),wrap=el('ccGalleryStandalone');
@@ -1788,6 +1788,9 @@ window.addEventListener('online',refresh);
  function draw(rows,db){
   var track=el('ccGalleryTrack');if(!track)return;
   var items=(rows||[]).filter(function(x){return x.is_active!==false});
+  var signature=items.map(function(x){return [x.id,x.storage_path,x.title,x.is_active].join('|')}).join('||');
+  if(signature===lastSignature&&track.children.length)return;
+  lastSignature=signature;
   if(!items.length){track.innerHTML='<div class="cc-gallery-empty">Belum ada gambar aktif di Galeri.</div>';return}
   track.innerHTML=items.map(function(x){var u=db.storage.from('dashboard-gallery').getPublicUrl(x.storage_path).data.publicUrl;return '<button class="cc-gallery-item" type="button" data-gallery-bridge-preview="'+String(x.id).replace(/["&<>]/g,'')+'"><img loading="lazy" src="'+u.replace(/"/g,'%22')+'" alt="Foto Galeri"><span>'+(x.title||x.category||'Copy Computer')+'</span></button>'}).join('');
   if(slideTimer)clearInterval(slideTimer);
@@ -1811,8 +1814,8 @@ window.addEventListener('online',refresh);
  },true);
  function tick(){
   if(document.body.classList.contains('app-menu-view')){
-   if(location.search.indexOf('view=gallery')!==-1){openPage();refresh()}
-   else if(!document.body.classList.contains('cc-gallery-page'))refresh();
+   if(location.search.indexOf('view=gallery')!==-1)openPage();
+   if(!lastSignature||Date.now()-window.ccGalleryLastRefresh>20000){window.ccGalleryLastRefresh=Date.now();refresh()}
   }
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',tick,{once:true});else tick();
