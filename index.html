@@ -764,7 +764,21 @@ body.cc-tech-zone-page .cc-bottom-nav{display:grid!important;visibility:visible!
   right:max(16px,calc((100vw - 796px)/2 + 16px))!important
  }
 }
-</style></head>
+</style><style id="cc-tech-zone-content-centering">
+/* Tech Zone: pusatkan hanya ikon, teks, dan tombol; ukuran/desain kartu tetap */
+#techZone .tz-card>.tz-card-art{
+  margin-left:auto!important;margin-right:auto!important;
+}
+#techZone .tz-card>h3,
+#techZone .tz-card>p{
+  width:100%!important;text-align:center!important;
+}
+#techZone .tz-card>button,
+#techZone .tz-card>.tz-action{
+  margin-left:auto!important;margin-right:auto!important;
+}
+</style>
+</head>
 <body class="app-booting login-view">
 <main>
 <section class="welcome-brand" aria-label="Identitas Copy Computer">
