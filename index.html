@@ -1673,7 +1673,7 @@ window.addEventListener('online',refresh);
    var path='uploads/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
    var up=await client.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:mime});
    if(up.error){failed.push(file.name+': gagal upload — '+up.error.message);continue}
-   var title=file.name.replace(/\\.[^.]+$/,'').replace(/[-_]+/g,' ');
+   var title=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
    var category=(prompt('Kategori untuk '+file.name+'? Ketik Banner, Dokumentasi, atau SOP.','Dokumentasi')||'Dokumentasi').trim();
    var safeCategory=/^banner$/i.test(category)?'Banner':/^sop$/i.test(category)?'SOP':'Dokumentasi';
    var ins=await client.from(table).insert({title:title,category:safeCategory,storage_path:path,sort_order:rows.length+succeeded,is_active:true});
