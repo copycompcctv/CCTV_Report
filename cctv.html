@@ -1383,6 +1383,54 @@ html,body{height:100%!important;min-height:0!important;overflow:hidden!important
  #appRoot .cctv-page-copy p{font-size:12px!important;margin-top:4px!important}
 }
 </style>
+<style id="cc-cctv-header-match-servis-final">
+/* Samakan header CCTV dengan header Form Servis */
+#appRoot .cctv-page-heading{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:12px!important;width:100%!important;max-width:840px!important;
+ min-height:86px!important;height:auto!important;box-sizing:border-box!important;
+ margin:0 auto 14px!important;padding:10px 14px!important;
+ background:#fff!important;border:1px solid #dce7f8!important;
+ border-radius:17px!important;box-shadow:0 4px 15px rgba(24,57,111,.055)!important;
+}
+#appRoot .cctv-page-back{
+ display:grid!important;place-items:center!important;position:static!important;
+ flex:0 0 44px!important;width:44px!important;height:44px!important;
+ min-width:44px!important;min-height:44px!important;box-sizing:border-box!important;
+ padding:0!important;border:0!important;border-radius:13px!important;
+ background:#1642c5!important;color:#fff!important;
+ box-shadow:0 5px 12px rgba(22,66,197,.15)!important;
+}
+#appRoot .cctv-page-back svg{display:block!important;width:23px!important;height:23px!important;stroke:#fff!important;stroke-width:2.2!important}
+#appRoot .cctv-page-icon{
+ display:grid!important;place-items:center!important;flex:0 0 52px!important;
+ width:52px!important;height:52px!important;min-width:52px!important;min-height:52px!important;
+ box-sizing:border-box!important;border:0!important;border-radius:16px!important;
+ background:#e1f4ed!important;color:#168477!important;box-shadow:none!important;
+}
+#appRoot .cctv-page-icon svg{display:block!important;width:32px!important;height:32px!important}
+#appRoot .cctv-page-copy{display:block!important;flex:1 1 auto!important;min-width:0!important}
+#appRoot .cctv-page-copy>span{display:block!important;margin:0 0 5px!important;font-size:13px!important;line-height:1.15!important;font-weight:850!important;letter-spacing:.14em!important;color:#08a995!important}
+#appRoot .cctv-page-copy h1{display:block!important;margin:0!important;font-size:clamp(20px,2.2vw,27px)!important;line-height:1.16!important;font-weight:800!important;letter-spacing:-.025em!important;color:#142f63!important}
+#appRoot .cctv-page-copy p{display:block!important;margin:4px 0 0!important;font-size:12px!important;line-height:1.3!important;color:#7186a8!important}
+@media(max-width:700px){
+ #appRoot .cctv-page-heading{gap:9px!important;min-height:82px!important;margin-bottom:12px!important;padding:9px 10px!important;border-radius:15px!important}
+ #appRoot .cctv-page-back{flex-basis:42px!important;width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+ #appRoot .cctv-page-icon{flex-basis:48px!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+ #appRoot .cctv-page-icon svg{width:29px!important;height:29px!important}
+ #appRoot .cctv-page-copy h1{font-size:20px!important}
+ #appRoot .cctv-page-copy>span{font-size:10px!important;margin-bottom:4px!important}
+ #appRoot .cctv-page-copy p{font-size:11px!important;line-height:1.25!important}
+}
+@media(max-width:390px){
+ #appRoot .cctv-page-heading{gap:7px!important;padding:8px!important}
+ #appRoot .cctv-page-back{flex-basis:40px!important;width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important}
+ #appRoot .cctv-page-icon{flex-basis:43px!important;width:43px!important;height:43px!important;min-width:43px!important;min-height:43px!important}
+ #appRoot .cctv-page-icon svg{width:27px!important;height:27px!important}
+ #appRoot .cctv-page-copy h1{font-size:18px!important}
+ #appRoot .cctv-page-copy p{font-size:10px!important}
+}
+</style>
 </head>
 <body>
 <div class="wrap" id="appRoot" hidden>
