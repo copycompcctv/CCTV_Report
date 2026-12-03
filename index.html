@@ -1947,7 +1947,14 @@ window.addEventListener('online',refresh);
 /* Tech Zone dashboard: pusatkan isi empat tombol aksi tanpa mengubah ukuran kartu. */
 #techZone .tz-grid > .tz-card > button[data-tz-toggle],
 #techZone .tz-grid > .tz-card > a.tz-action{
-  display:inline-flex!important;
+  display:flex!important;
+  width:max-content!important;
+  max-width:100%!important;
+  align-self:center!important;
+  justify-self:center!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  float:none!important;
   align-items:center!important;
   justify-content:center!important;
   text-align:center!important;
