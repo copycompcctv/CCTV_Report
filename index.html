@@ -1639,7 +1639,7 @@ window.addEventListener('online',refresh);
  var client=window.CC_TechSupabase,table='dashboard_gallery',bucket='dashboard-gallery',rows=[],timer=null,track=document.getElementById('ccGalleryTrack'),list=document.getElementById('ccGalleryManageList');
  function $(id){return document.getElementById(id)}
  function esc(v){return String(v||'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
- function url(path){return client.storage.from(bucket).getPublicUrl(path).data.publicUrl}
+ function url(path){var db=window.CC_TechSupabase||client;if(!db||!path)return '';return db.storage.from(bucket).getPublicUrl(path).data.publicUrl}
  function status(msg){var n=$('ccGalleryAdminStatus');if(n)n.textContent=msg}
  function activeRows(){return rows.filter(function(x){return x.is_active!==false})}
  function renderCarousel(){
@@ -1653,6 +1653,7 @@ window.addEventListener('online',refresh);
  }
  async function load(){
   var db=window.CC_TechSupabase||client;
+  if(db)client=db;
   if(!db){if(track)track.innerHTML='<div class="cc-gallery-empty">Menghubungkan Galeri…</div>';if(list)list.innerHTML='<div class="cc-gallery-empty">Menghubungkan Galeri…</div>';return}
   var res=await db.from(table).select('id,title,category,storage_path,is_active,sort_order,created_at').order('sort_order',{ascending:true}).order('created_at',{ascending:false});
   if(res.error){
@@ -1712,7 +1713,7 @@ window.addEventListener('online',refresh);
   var upd=await client.from(table).update({is_active:!item.is_active}).eq('id',id);if(upd.error){status('Gagal memperbarui: '+upd.error.message);return}await load();
  }
  function activate(){
-  var main=document.querySelector('body>main'),wrap=$('ccGalleryStandalone');
+  var main=document.querySelector('body>main')||document.querySelector('main'),wrap=$('ccGalleryStandalone');
   if(!main||!wrap){console.error('Galeri: elemen halaman tidak ditemukan',!!main,!!wrap);return false}
   document.body.classList.add('cc-gallery-page');
   if(wrap.parentElement!==main)main.appendChild(wrap);
@@ -1759,6 +1760,7 @@ window.addEventListener('online',refresh);
  }
  if((window.CC_galleryPending||new URLSearchParams(location.search).get('view')==='gallery')&&document.body.classList.contains('app-menu-view'))activate();
  window.CC_activateGalleryPage=activate;
+ window.CC_loadDashboardGallery=load;
 })();
 </script></body>
 </html>
