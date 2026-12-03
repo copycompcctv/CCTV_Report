@@ -1689,7 +1689,7 @@ window.addEventListener('online',refresh);
   var succeeded=0,failed=[];
   for(var i=0;i<files.length;i++){
    var file=files[i],mime=(file.type||'').toLowerCase();
-   if(!/^image\\/(jpeg|png|webp|avif)$/.test(mime)){
+   if(!/^image\/(jpeg|png|webp|avif)$/.test(mime)){
     failed.push(file.name+': format '+(mime||'tidak dikenali')+' belum didukung. Gunakan JPG/JPEG, PNG, WebP, atau AVIF.');
     continue;
    }
