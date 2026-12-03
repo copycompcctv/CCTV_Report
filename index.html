@@ -1686,7 +1686,7 @@ window.addEventListener('online',refresh);
  function activate(){
   var main=document.querySelector('body>main'),wrap=$('ccGalleryStandalone');if(!main||!wrap)return;
   document.body.classList.add('cc-gallery-page');main.appendChild(wrap);var more=$('ccMoreModulesContent');if(more)more.hidden=true;
-  var bottom=document.querySelector('.cc-bottom-nav');if(bottom){bottom.hidden=false;bottom.querySelectorAll('a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('aria-label')==='Galeri')})}
+  var bottom=document.querySelector('.cc-bottom-nav');if(bottom){bottom.hidden=false;bottom.querySelectorAll('a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('aria-label')==='Galeri')});var home=bottom.querySelector('a[aria-label="Beranda"]');if(home){home.setAttribute('href','./index.html');if(!home.dataset.ccGalleryHomeBound){home.dataset.ccGalleryHomeBound='1';home.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();window.location.assign('./index.html')},true)}}}
   load();
  }
  if($('ccGalleryUploadInput'))$('ccGalleryUploadInput').addEventListener('change',function(e){uploadFiles(Array.from(e.target.files||[]))});
