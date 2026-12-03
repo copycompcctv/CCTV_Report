@@ -783,7 +783,7 @@ body.cc-tech-zone-page .cc-bottom-nav{display:grid!important;visibility:visible!
 .cc-dashboard-gallery{margin:14px 0 16px;padding:13px;border:1px solid var(--cc-line);border-radius:14px;background:#fff;box-shadow:0 2px 7px rgba(20,42,73,.03);overflow:hidden}
 .cc-gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.cc-gallery-heading strong{display:block;color:#344967;font-size:13px;font-weight:800}.cc-gallery-heading small{display:block;margin-top:3px;color:#8794a7;font-size:9px}.cc-gallery-heading>a{flex:none;color:var(--cc-blue);font-size:10px;font-weight:750;text-decoration:none}
 .cc-gallery-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;scroll-behavior:smooth}.cc-gallery-track::-webkit-scrollbar{display:none}
-.cc-gallery-item{position:relative;flex:0 0 154px;height:274px;overflow:hidden;border-radius:11px;background:#eaf0f8;scroll-snap-align:start}.cc-gallery-item img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}.cc-gallery-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,22,48,.65));pointer-events:none}.cc-gallery-item span{position:absolute;z-index:1;left:10px;right:10px;bottom:10px;color:#fff;font-size:10px;font-weight:750;text-shadow:0 1px 3px #14233b}
+.cc-gallery-item{position:relative;flex:0 0 154px;height:274px;overflow:hidden;padding:0!important;border:0!important;outline:0!important;box-shadow:none!important;border-radius:11px;background:#eaf0f8;scroll-snap-align:start;appearance:none;-webkit-appearance:none}.cc-gallery-item img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}.cc-gallery-item:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,22,48,.65));pointer-events:none}.cc-gallery-item span{position:absolute;z-index:1;left:10px;right:10px;bottom:10px;color:#fff;font-size:10px;font-weight:750;text-shadow:0 1px 3px #14233b}
 .cc-gallery-empty{width:100%;min-height:110px;display:grid;place-items:center;color:#8794a7;font-size:11px}.cc-gallery-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:9px}.cc-gallery-controls button{width:27px;height:27px;border:0;border-radius:8px;background:#eaf2ff;color:#1642c5;font-size:20px;line-height:1}.cc-gallery-dots{display:flex;align-items:center;gap:5px}.cc-gallery-dot{width:6px;height:6px;border-radius:50%;background:#cbd5e1}.cc-gallery-dot.is-active{width:17px;border-radius:6px;background:#1768d5}
 body.cc-gallery-page{position:static!important;width:100%!important;height:auto!important;min-height:100dvh!important;background:var(--cc-bg,#f4f7fc)!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain}body.cc-gallery-page>main{position:relative!important;width:100%!important;max-width:840px!important;height:auto!important;min-height:100dvh!important;overflow:visible!important;margin:0 auto!important;padding:0 16px calc(110px + env(safe-area-inset-bottom))!important}body.cc-gallery-page>main>*:not(#ccGalleryStandalone){display:none!important}
 #ccGalleryStandalone{display:none;width:100%;max-width:840px;margin:0 auto}body.cc-gallery-page #ccGalleryStandalone{display:block}
@@ -1715,11 +1715,12 @@ window.addEventListener('online',refresh);
  function activate(){
   var main=document.querySelector('body>main')||document.querySelector('main'),wrap=$('ccGalleryStandalone');
   if(!main||!wrap){console.error('Galeri: elemen halaman tidak ditemukan',!!main,!!wrap);return false}
-  document.body.classList.add('cc-gallery-page');
   if(wrap.parentElement!==main)main.appendChild(wrap);
+  document.body.classList.add('cc-gallery-page');
+  wrap.style.display='block';wrap.hidden=false;
   var more=$('ccMoreModulesContent');if(more)more.hidden=true;
   var bottom=document.querySelector('.cc-bottom-nav');if(bottom){bottom.hidden=false;bottom.querySelectorAll('a').forEach(function(a){a.classList.toggle('is-active',a.getAttribute('aria-label')==='Galeri')})}
-  load();
+  load().catch(function(err){console.error('Galeri load:',err);var target=$('ccGalleryManageList');if(target)target.innerHTML='<div class="cc-gallery-empty">Gagal memuat galeri. Muat ulang halaman.</div>'});
   return true;
  }
  function deactivate(){
