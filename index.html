@@ -1584,7 +1584,7 @@ window.addEventListener('online',refresh);
   }
   wrap.appendChild(root);document.body.classList.add('cc-tech-zone-page');
   var more=document.getElementById('ccMoreModulesContent');if(more)more.hidden=true;
-  var bottom=document.querySelector('.cc-bottom-nav');if(bottom){bottom.hidden=false;var home=bottom.querySelector('a[href="#menuPanel"]');if(home)home.setAttribute('href','./index.html');var tech=bottom.querySelector('a[aria-label="Tech Zone"]');if(tech)tech.classList.add('is-active');}
+  var bottom=document.querySelector('.cc-bottom-nav');if(bottom){bottom.hidden=false;var home=bottom.querySelector('a[aria-label="Beranda"]');if(home){home.setAttribute('href','./index.html');if(!home.dataset.ccHomeBound){home.dataset.ccHomeBound='1';home.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();window.location.assign('./index.html');},true);}}var tech=bottom.querySelector('a[aria-label="Tech Zone"]');if(tech)tech.classList.add('is-active');}
  }
  window.CC_activateTechZonePage=activate;if(window.CC_techZonePending&&document.body.classList.contains('app-menu-view'))activate();
  if(new URLSearchParams(location.search).get('view')==='tech-zone'&&document.body.classList.contains('app-menu-view'))activate();
