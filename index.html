@@ -840,7 +840,7 @@ html.cc-session-restore body.app-booting.login-view #loginPanel{display:none!imp
 <a class="module" href="./absensi.html" aria-label="Absensi Teknisi"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3" stroke="#00bfae"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1" stroke="#1642c5"/></svg></span><span><h2>Absensi</h2><small class="module-caption">Presensi teknisi</small></span></a>
 <a class="module" href="#ccMoreModulesContent" aria-label="Lainnya"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="#00bfae"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="#00bfae"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span><h2>Lainnya</h2><small class="module-caption">Tools & Tech Zone</small></span></a>
 </nav>
-<a class="cc-coco-banner" href="./coco-ai.html" aria-label="Buka Coco AI"><span class="cc-coco-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v5" stroke="#00bfae" stroke-width="3"/><circle cx="24" cy="4" r="2.5" fill="#00bfae" stroke="none"/><rect x="8" y="12" width="32" height="26" rx="9" fill="#1642c5" stroke="#1642c5" stroke-width="1.8"/><path d="M15 22a3.5 3.5 0 0 1 7 0v2h-7zM26 22a3.5 3.5 0 0 1 7 0v2h-7z" fill="#fff" stroke="#fff" stroke-width="1.2"/><path d="M17 31h14" stroke="#00d0b7" stroke-width="3"/><path d="M4 20v10M44 20v10" stroke="#00bfae" stroke-width="2.5"/></svg></span><span class="cc-coco-copy"><strong>Coco AI</strong><small>Smart Assistant\nCopy Computer</small></span><span class="cc-coco-cta">Chat Sekarang ›</span></a>
+<a class="cc-coco-banner" href="./coco-ai.html" aria-label="Buka Coco AI"><span class="cc-coco-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v5" stroke="#00bfae" stroke-width="3"/><circle cx="24" cy="4" r="2.5" fill="#00bfae" stroke="none"/><rect x="8" y="12" width="32" height="26" rx="9" fill="#1642c5" stroke="#1642c5" stroke-width="1.8"/><path d="M15 22a3.5 3.5 0 0 1 7 0v2h-7zM26 22a3.5 3.5 0 0 1 7 0v2h-7z" fill="#fff" stroke="#fff" stroke-width="1.2"/><path d="M17 31h14" stroke="#00d0b7" stroke-width="3"/><path d="M4 20v10M44 20v10" stroke="#00bfae" stroke-width="2.5"/></svg></span><span class="cc-coco-copy"><strong>Coco AI</strong><small>Smart Assistant<br>Copy Computer</small></span><span class="cc-coco-cta">Chat Sekarang ›</span></a>
 <section id="ccDashboardGallery" class="cc-dashboard-gallery" aria-label="Galeri Copy Computer">
  <div class="cc-gallery-heading"><div><strong>Galeri Copy Computer</strong><small>Dokumentasi, banner & panduan teknisi</small></div><a href="./index.html?view=gallery">Lihat semua ›</a></div>
  <div class="cc-gallery-track" id="ccGalleryTrack" aria-label="Slideshow galeri"><div class="cc-gallery-empty">Memuat galeri…</div></div>
@@ -1719,18 +1719,21 @@ window.addEventListener('online',refresh);
   if(location.search.indexOf('view=gallery')!==-1)history.replaceState(null,'',location.pathname+location.hash);
   if(typeof startMenuChatUnreadPolling==='function')startMenuChatUnreadPolling();
  }
- document.addEventListener('click',function(e){
-  var galleryLink=e.target.closest('a[href*="view=gallery"]');
+ window.addEventListener('click',function(e){
+  var target=e.target;
+  if(!target||!target.closest)return;
+  var galleryLink=target.closest('a[href*="view=gallery"]');
   if(galleryLink){e.preventDefault();e.stopImmediatePropagation();activate();return}
-  var homeLink=e.target.closest('.cc-gallery-back,.cc-bottom-nav a[aria-label="Beranda"]');
+  var homeLink=target.closest('.cc-gallery-back,.cc-bottom-nav a[aria-label="Beranda"]');
   if(homeLink&&document.body.classList.contains('cc-gallery-page')){e.preventDefault();e.stopImmediatePropagation();deactivate()}
  },true);
  if($('ccGalleryUploadInput'))$('ccGalleryUploadInput').addEventListener('change',function(e){uploadFiles(Array.from(e.target.files||[]))});
- document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-gallery-delete]');if(t){deleteItem(t.getAttribute('data-gallery-delete'));return}
-  t=e.target.closest('[data-gallery-toggle]');if(t){toggleItem(t.getAttribute('data-gallery-toggle'));return}
-  t=e.target.closest('[data-gallery-preview]');if(t){var x=rows.find(function(a){return a.id===t.getAttribute('data-gallery-preview')});if(x){$('ccGalleryLightboxImage').src=url(x.storage_path);$('ccGalleryLightbox').classList.add('is-open')}return}
- });
+ window.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('[data-gallery-delete],[data-gallery-toggle],[data-gallery-preview]'):null;if(!t)return;
+  if(t.hasAttribute('data-gallery-delete')){e.preventDefault();e.stopImmediatePropagation();deleteItem(t.getAttribute('data-gallery-delete'));return}
+  if(t.hasAttribute('data-gallery-toggle')){e.preventDefault();e.stopImmediatePropagation();toggleItem(t.getAttribute('data-gallery-toggle'));return}
+  if(t.hasAttribute('data-gallery-preview')){e.preventDefault();e.stopImmediatePropagation();var x=rows.find(function(a){return a.id===t.getAttribute('data-gallery-preview')});if(x){$('ccGalleryLightboxImage').src=url(x.storage_path);$('ccGalleryLightbox').classList.add('is-open')}return}
+ },true);
  $('ccGalleryLightboxClose')?.addEventListener('click',function(){$('ccGalleryLightbox').classList.remove('is-open')});
  $('ccGalleryLightbox')?.addEventListener('click',function(e){if(e.target===$('ccGalleryLightbox'))$('ccGalleryLightbox').classList.remove('is-open')});
  $('ccGalleryPrev')?.addEventListener('click',function(){track?.scrollBy({left:-(track.children[0]?.getBoundingClientRect().width+10||160),behavior:'smooth'})});
@@ -1739,6 +1742,7 @@ window.addEventListener('online',refresh);
  if(client){
   load();
   client.channel('cc-dashboard-gallery-live').on('postgres_changes',{event:'*',schema:'public',table:table},load).subscribe();
+  setInterval(function(){if(!document.hidden)load()},30000);
  }
  if((window.CC_galleryPending||new URLSearchParams(location.search).get('view')==='gallery')&&document.body.classList.contains('app-menu-view'))activate();
  window.CC_activateGalleryPage=activate;
