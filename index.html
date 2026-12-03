@@ -1658,22 +1658,41 @@ window.addEventListener('online',refresh);
  }
  async function uploadFiles(files){
   if(!client||!files.length)return;
-  var session=await client.auth.getSession();if(!session.data.session){status('Sesi login belum aktif. Silakan masuk kembali.');return}
+  var sessionResult=await client.auth.getSession(),session=sessionResult.data&&sessionResult.data.session;
+  if(sessionResult.error||!session){status('Upload gagal: sesi login tidak aktif. Kembali ke dashboard dan masuk lagi.');return}
+  var succeeded=0,failed=[];
   for(var i=0;i<files.length;i++){
-   var file=files[i];if(!/^image\/(jpeg|png|webp|avif)$/.test(file.type)){status('Format '+file.name+' tidak didukung.');continue}
-   if(file.size>15*1024*1024){status(file.name+' melebihi batas 15 MB.');continue}
+   var file=files[i],mime=(file.type||'').toLowerCase();
+   if(!/^image\\/(jpeg|png|webp|avif)$/.test(mime)){
+    failed.push(file.name+': format '+(mime||'tidak dikenali')+' belum didukung. Gunakan JPG/JPEG, PNG, WebP, atau AVIF.');
+    continue;
+   }
+   if(file.size>15*1024*1024){failed.push(file.name+': ukuran melebihi batas 15 MB.');continue}
    status('Mengunggah '+(i+1)+' dari '+files.length+'…');
    var ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
    var path='uploads/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
-   var up=await client.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
-   if(up.error){status('Gagal mengunggah '+file.name+': '+up.error.message);continue}
-   var title=file.name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ');
+   var up=await client.storage.from(bucket).upload(path,file,{cacheControl:'3600',upsert:false,contentType:mime});
+   if(up.error){failed.push(file.name+': gagal upload — '+up.error.message);continue}
+   var title=file.name.replace(/\\.[^.]+$/,'').replace(/[-_]+/g,' ');
    var category=(prompt('Kategori untuk '+file.name+'? Ketik Banner, Dokumentasi, atau SOP.','Dokumentasi')||'Dokumentasi').trim();
    var safeCategory=/^banner$/i.test(category)?'Banner':/^sop$/i.test(category)?'SOP':'Dokumentasi';
-   var ins=await client.from(table).insert({title:title,category:safeCategory,storage_path:path,sort_order:rows.length+i,is_active:true});
-   if(ins.error){await client.storage.from(bucket).remove([path]);status('File terunggah tetapi data galeri gagal disimpan: '+ins.error.message)}
+   var ins=await client.from(table).insert({title:title,category:safeCategory,storage_path:path,sort_order:rows.length+succeeded,is_active:true});
+   if(ins.error){
+    await client.storage.from(bucket).remove([path]);
+    failed.push(file.name+': file terunggah tetapi gagal dicatat ke galeri — '+ins.error.message);
+    continue;
+   }
+   succeeded++;
   }
-  status('Upload selesai. Galeri telah diperbarui di perangkat lain.');if($('ccGalleryUploadInput'))$('ccGalleryUploadInput').value='';await load();
+  if($('ccGalleryUploadInput'))$('ccGalleryUploadInput').value='';
+  if(succeeded>0)await load();
+  if(failed.length){
+   status((succeeded?succeeded+' gambar berhasil diunggah. ':'Tidak ada gambar yang berhasil diunggah. ')+failed.join(' | '));
+  }else if(succeeded>0){
+   status(succeeded+' gambar berhasil diunggah dan sudah tersimpan di Galeri.');
+  }else{
+   status('Tidak ada gambar yang diunggah. Pilih file JPG, PNG, WebP, atau AVIF.');
+  }
  }
  async function deleteItem(id){
   var item=rows.find(function(x){return x.id===id});if(!item||!confirm('Hapus gambar '+(item.title||'ini')+' dari galeri?'))return;
