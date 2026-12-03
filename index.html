@@ -815,6 +815,21 @@ html.cc-session-restore body.app-booting.login-view #loginPanel{display:none!imp
 @media(max-width:760px){
  body.app-menu-view.cc-gallery-page main,body.app-menu-view.cc-gallery-page>main{width:100%!important;padding:9px 12px calc(94px + env(safe-area-inset-bottom))!important}
 }
+</style><style id="cc-gallery-scroll-final">
+html:has(body.cc-gallery-page){height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-gutter:stable}
+html:has(body.cc-gallery-page) body.cc-gallery-page{
+ position:relative!important;display:block!important;height:auto!important;min-height:100vh!important;max-height:none!important;
+ overflow-x:hidden!important;overflow-y:visible!important;overscroll-behavior:auto!important;
+}
+html:has(body.cc-gallery-page) body.cc-gallery-page>main,
+html:has(body.cc-gallery-page) body.cc-gallery-page main{
+ position:relative!important;display:block!important;height:auto!important;min-height:100vh!important;max-height:none!important;
+ overflow:visible!important;overflow-y:visible!important;transform:none!important;touch-action:pan-y!important;
+}
+html:has(body.cc-gallery-page) #ccGalleryStandalone,
+html:has(body.cc-gallery-page) #ccGalleryStandalone .cc-gallery-admin,
+html:has(body.cc-gallery-page) #ccGalleryManageList{height:auto!important;max-height:none!important;overflow:visible!important}
+html:has(body.cc-gallery-page) .cc-bottom-nav{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(840px,100%)!important;z-index:1000!important}
 </style></head>
 <body class="app-booting login-view">
 <main>
