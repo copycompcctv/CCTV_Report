@@ -1864,7 +1864,34 @@ window.addEventListener('online',refresh);
  timer=setInterval(tick,4000);
  window.addEventListener('focus',refresh);
 })();
-</script></body>
+</script>
+<style id="cc-dashboard-menu-icons-normalized-v1">
+/* Samakan kanvas ikon menu; file gambar asli tetap utuh dan tidak diubah. */
+body.app-menu-view #menuPanel>.menu>.module .symbol{
+  width:96px!important;height:96px!important;min-width:96px!important;
+  padding:0!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+  display:grid!important;place-items:center!important;overflow:visible!important;
+}
+body.app-menu-view #menuPanel>.menu>.module .symbol img.dashboard-menu-icon{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0!important;
+}
+body.app-menu-view #menuPanel>.menu>.module .symbol svg{
+  width:58px!important;height:58px!important;max-width:58px!important;max-height:58px!important;
+}
+@media(max-width:760px){
+ body.app-menu-view #menuPanel>.menu>.module .symbol{
+  width:84px!important;height:84px!important;min-width:84px!important;
+ }
+ body.app-menu-view #menuPanel>.menu>.module .symbol svg{
+  width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;
+ }
+}
+</style>
+</body>
 </html>
 
 
