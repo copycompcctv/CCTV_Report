@@ -831,6 +831,11 @@ html:has(body.cc-gallery-page) #ccGalleryStandalone .cc-gallery-admin,
 html:has(body.cc-gallery-page) #ccGalleryManageList{height:auto!important;max-height:none!important;overflow:visible!important}
 html:has(body.cc-gallery-page) .cc-bottom-nav{position:fixed!important;left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(840px,100%)!important;z-index:1000!important}
 </style><style id="cc-dashboard-menu-image-icons">#menuPanel>.menu>.module .symbol .dashboard-menu-icon{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;padding:0;margin:0}</style>
+
+<style id="cc-remove-dashboard-icon-white-circles">
+/* Hilangkan lingkaran putih di belakang lima ikon menu dashboard saja */
+body.app-menu-view #menuPanel>.menu>.module .symbol:has(.dashboard-menu-icon){background:transparent!important;box-shadow:none!important;border-radius:0!important}
+</style>
 </head>
 <body class="app-booting login-view">
 <main>
